@@ -77,12 +77,16 @@ test.describe("home page", () => {
 });
 
 test.describe("member pages", () => {
-  test("every developer member has Profile and Projects tabs", async ({
+  test("every developer member has Profile, Projects and Achievements tabs", async ({
     page,
   }) => {
     await page.goto("/members/cristhyan/");
     const tabs = page.getByRole("navigation", { name: "Cristhyan's spaces" });
-    await expect(tabs.getByRole("link")).toHaveText(["Profile", "Projects"]);
+    await expect(tabs.getByRole("link")).toHaveText([
+      "Profile",
+      "Projects",
+      "Achievements",
+    ]);
     // Projects live in their tab, not on the profile
     await expect(page.getByRole("region", { name: "Projects" })).toHaveCount(0);
   });
@@ -209,6 +213,43 @@ test.describe("project pages", () => {
     await page.goto("/projects/example-joint-project");
     await expect(page).toHaveURL(/\/projects\/example-joint-project\/$/);
   });
+});
+
+// NFR-3: nothing may push the page wider than a 360px phone (the header
+// once did, after a nav link was added). Sideways scrolling is only allowed
+// inside a component, like the member tab bar.
+for (const path of [
+  "/",
+  "/projects/",
+  "/achievements/",
+  "/members/israel/",
+  "/members/israel/kitchen/korean-meatballs/",
+  "/achievements/example-joint-achievement/",
+]) {
+  test(`${path} fits a 360px phone without sideways scrolling`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(path);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  });
+}
+
+test("on small phones the header shows the logo, still named for screen readers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/projects/");
+  await expect(
+    page.getByRole("navigation", { name: "Main" }).getByRole("link", {
+      name: "Casa Calderon",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Dark mode" }),
+  ).toBeInViewport();
 });
 
 test.describe("keyboard and navigation", () => {

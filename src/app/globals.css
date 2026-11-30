@@ -122,6 +122,30 @@ body {
   border-radius: 2px;
 }
 
+/*
+ * Sideways-scrolling bars (the member tabs): a soft shadow appears at an
+ * edge only while there's more to scroll that way. Pure CSS: the "cover"
+ * gradients scroll with the content (local) and hide the shadows (scroll)
+ * once you reach the end. Works in both themes through the tokens.
+ */
+.scroll-hint-x {
+  --scroll-shadow: color-mix(in oklab, var(--foreground) 22%, transparent);
+  background:
+    linear-gradient(to right, var(--background) 40%, transparent) left center /
+      2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--background) 40%, transparent) right center /
+      2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent)
+      left center / 0.75rem 100% no-repeat scroll,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        var(--scroll-shadow),
+        transparent
+      )
+      right center / 0.75rem 100% no-repeat scroll,
+    var(--background);
+}
+
 /* Markdown bodies (bios, project write-ups). Kept small on purpose. */
 .markdown > * + * {
   margin-top: 1rem;

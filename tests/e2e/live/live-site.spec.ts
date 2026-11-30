@@ -35,12 +35,17 @@ test("the browser tab icon is the site's own, not the Next.js default", async ({
   expect(await icon.text()).toContain("Casa Calderon browser tab icon");
 });
 
+test("achievements page shows the empty state", async ({ page }) => {
+  await page.goto("/achievements/");
+  await expect(page.getByText("No achievements published yet.")).toBeVisible();
+});
+
 test("projects page shows the empty state", async ({ page }) => {
   await page.goto("/projects/");
   await expect(page.getByText("No projects published yet.")).toBeVisible();
 });
 
-for (const path of ["/", "/projects/"]) {
+for (const path of ["/", "/projects/", "/achievements/"]) {
   test(`no draft names or placeholder text on ${path}`, async ({ page }) => {
     await page.goto(path);
     const html = await page.content();
@@ -55,6 +60,8 @@ for (const path of [
   "/members/israel/kitchen/",
   "/members/israel/kitchen/korean-meatballs/",
   "/members/israel/projects/",
+  "/members/israel/achievements/",
+  "/achievements/aws-ai-practitioner/",
   "/members/israel/photos/",
   "/members/israel/training/",
   "/projects/casa-calderon-website/",

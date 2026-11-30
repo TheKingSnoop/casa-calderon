@@ -1,6 +1,8 @@
 import * as path from "node:path";
 import { loadContent, type Content } from "./loader";
 import type {
+  Achievement,
+  AchievementType,
   Collective,
   Member,
   Project,
@@ -10,6 +12,8 @@ import type {
 
 export { ContentError, type ContentIssue } from "./loader";
 export type {
+  Achievement,
+  AchievementType,
   Collective,
   Member,
   Project,
@@ -90,6 +94,20 @@ export function createContentStore(options: {
         .filter(visible);
     },
 
+    /** Newest first. Filter by member (incl. joint ones) and/or type */
+    getAchievements(
+      filter: { member?: string; type?: AchievementType } = {},
+    ): Achievement[] {
+      return content()
+        .achievements.filter(visible)
+        .filter((a) => !filter.member || a.members.includes(filter.member))
+        .filter((a) => !filter.type || a.type === filter.type);
+    },
+
+    getAchievement(slug: string): Achievement | undefined {
+      return this.getAchievements().find((a) => a.slug === slug);
+    },
+
     getRecipe(member: string, slug: string): Recipe | undefined {
       return this.getRecipes(member).find((r) => r.slug === slug);
     },
@@ -110,4 +128,9 @@ export const getProject = (slug: string) => store.getProject(slug);
 export const getRecipes = (member: string) => store.getRecipes(member);
 export const getRecipe = (member: string, slug: string) =>
   store.getRecipe(member, slug);
+export const getAchievements = (filter?: {
+  member?: string;
+  type?: AchievementType;
+}) => store.getAchievements(filter);
+export const getAchievement = (slug: string) => store.getAchievement(slug);
 export const showDrafts = store.showDrafts;

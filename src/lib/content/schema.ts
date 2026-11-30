@@ -126,6 +126,17 @@ export const memberFrontmatterSchema = z.strictObject({
         date: isoDate.optional(),
         /** Verification link, e.g. a Credly badge */
         url: z.url().optional(),
+        /**
+         * The achievement that tells the story behind it (its file name in
+         * content/achievements/), shown as "Read the story" (FR-53)
+         */
+        story: z
+          .string()
+          .regex(
+            SLUG_PATTERN,
+            "Use the achievement's file name, e.g. aws-ai-practitioner",
+          )
+          .optional(),
       }),
     )
     .optional(),
@@ -267,5 +278,52 @@ export type Recipe = RecipeFrontmatter & {
   /** The member whose kitchen it's in */
   member: string;
   /** Markdown: "## Ingredients", "## Method", optionally more sections */
+  body: string;
+};
+
+// ── Achievement (content/achievements/<slug>.md, ADR-0007) ──────────────────
+
+export const ACHIEVEMENT_TYPES = [
+  "certification",
+  "award",
+  "sport",
+  "academic",
+  "other",
+] as const;
+export type AchievementType = (typeof ACHIEVEMENT_TYPES)[number];
+
+export const achievementFrontmatterSchema = z.strictObject({
+  title: nonEmpty,
+  /** Member slugs. 2+ = a joint achievement, e.g. a team award */
+  members: z.array(nonEmpty).min(1, "List at least one member"),
+  type: z.enum(ACHIEVEMENT_TYPES),
+  /** When it happened. Optional: leave it out if you don't remember */
+  date: isoDate.optional(),
+  /** Who awarded it: an organisation, an event, a university */
+  issuer: nonEmpty.optional(),
+  /** One line for cards (optional) */
+  summary: nonEmpty
+    .max(160, "Keep the summary to 160 characters or fewer")
+    .optional(),
+  /** A link, e.g. to verify a certificate or see the results */
+  url: z.url().optional(),
+  /** A photo of the medal, certificate or event. Made with `npm run images` */
+  image: z
+    .strictObject({
+      src: imageBasePath,
+      alt: nonEmpty.describe("Describe the photo for screen readers"),
+    })
+    .optional(),
+  /** Privacy sign-off (NFR-6): only `true` appears on the live site */
+  published: z.boolean().default(false),
+});
+
+export type AchievementFrontmatter = z.infer<
+  typeof achievementFrontmatterSchema
+>;
+
+export type Achievement = AchievementFrontmatter & {
+  slug: string;
+  /** Markdown: the story (why, what was hard, what's next) */
   body: string;
 };

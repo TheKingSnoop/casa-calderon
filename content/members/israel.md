@@ -113,6 +113,7 @@ certifications:
     issuer: Amazon Web Services
   - name: AWS Certified AI Practitioner
     issuer: Amazon Web Services
+    story: aws-ai-practitioner # content/achievements/aws-ai-practitioner.md
 interests: [Cooking, Photography, Gym]
 ---
 
