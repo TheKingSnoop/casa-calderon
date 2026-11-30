@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "content:check": "tsx scripts/check-content.ts",
+    "content:status": "tsx scripts/content-status.ts",
     "images": "tsx scripts/images.ts",
     "prebuild": "npm run content:check",
     "build": "next build",
