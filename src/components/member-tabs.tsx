@@ -1,36 +1,42 @@
 import Link from "next/link";
 import type { Member, Space } from "@/lib/content";
 
+/** Tabs every developer member has (ADR-0007) */
+export type StandardTab = "profile" | "projects";
+
 const SPACE_LABELS: Record<Space, string> = {
-  projects: "Projects",
   kitchen: "Kitchen",
   photos: "Photos",
   training: "Training",
 };
 
 /**
- * Tabs across a member's hub (FR-42, ADR-0006): their profile plus each space
- * they've switched on. Real links (each space is its own page), so they work
- * without JavaScript and can be shared. Hidden for members without spaces.
+ * Tabs across a member's hub (FR-42, ADR-0006/0007): the standard tabs every
+ * developer member has (Profile, Projects), then any optional spaces they've
+ * switched on. Real links (each tab is its own page), so they work without
+ * JavaScript and can be shared. Hidden when there's only one tab (e.g. a
+ * family member without spaces).
  */
 export function MemberTabs({
   member,
   current,
 }: {
   member: Member;
-  current: "profile" | Space;
+  current: StandardTab | Space;
 }) {
-  const spaces = member.spaces ?? [];
-  if (spaces.length === 0) return null;
-
+  const base = `/members/${member.slug}`;
   const tabs = [
-    { id: "profile", label: "Profile", href: `/members/${member.slug}/` },
-    ...spaces.map((space) => ({
+    { id: "profile", label: "Profile", href: `${base}/` },
+    ...(member.kind === "core"
+      ? [{ id: "projects", label: "Projects", href: `${base}/projects/` }]
+      : []),
+    ...(member.spaces ?? []).map((space) => ({
       id: space,
       label: SPACE_LABELS[space],
-      href: `/members/${member.slug}/${space}/`,
+      href: `${base}/${space}/`,
     })),
   ];
+  if (tabs.length < 2) return null;
   const firstName = member.name.split(" ")[0];
 
   return (

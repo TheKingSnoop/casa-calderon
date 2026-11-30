@@ -25,7 +25,6 @@ export default function HomePage() {
   const team = getMembers().filter((m) => m.kind === "core");
   const projects = getProjects();
   const featured = projects.filter((p) => p.featured);
-  const joint = projects.filter((p) => p.members.length > 1 && !p.featured);
 
   return (
     <>
@@ -75,17 +74,6 @@ export default function HomePage() {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               {featured.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          </Section>
-        )}
-
-        {/* FR-5: work done by two or more of us (not already featured) */}
-        {joint.length > 0 && (
-          <Section id="together" title="Built together">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {joint.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}
             </div>

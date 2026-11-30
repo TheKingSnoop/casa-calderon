@@ -13,7 +13,6 @@ test.describe("home page", () => {
       "What we offer",
       "Meet the team",
       "Featured work",
-      "Built together",
       "Our story",
       "Work with us",
     ]);
@@ -78,35 +77,28 @@ test.describe("home page", () => {
 });
 
 test.describe("member pages", () => {
-  test("show the member's projects", async ({ page }) => {
-    await page.goto("/members/cristhyan/");
-    const projects = page.getByRole("region", { name: "Projects" });
-    await expect(projects.getByRole("article")).toHaveCount(2);
-  });
-
-  test("Israel's projects are in their own tab, not on his profile", async ({
+  test("every developer member has Profile and Projects tabs", async ({
     page,
   }) => {
-    await page.goto("/members/israel/");
+    await page.goto("/members/cristhyan/");
+    const tabs = page.getByRole("navigation", { name: "Cristhyan's spaces" });
+    await expect(tabs.getByRole("link")).toHaveText(["Profile", "Projects"]);
+    // Projects live in their tab, not on the profile
     await expect(page.getByRole("region", { name: "Projects" })).toHaveCount(0);
+  });
+
+  test("the Projects tab shows the member's projects", async ({ page }) => {
+    await page.goto("/members/cristhyan/");
     await page
-      .getByRole("navigation", { name: "Israel's spaces" })
+      .getByRole("navigation", { name: "Cristhyan's spaces" })
       .getByRole("link", { name: "Projects" })
       .click();
-    await expect(page).toHaveURL(/\/members\/israel\/projects\/$/);
+    await expect(page).toHaveURL(/\/members\/cristhyan\/projects\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Projects",
     );
-    await expect(
-      page.getByRole("link", { name: "Casa Calderon website" }),
-    ).toBeVisible();
-  });
-
-  test("members without the projects space have no projects tab", async ({
-    page,
-  }) => {
-    const response = await page.goto("/members/cristhyan/projects/");
-    expect(response?.status()).toBe(404);
+    // Project cards are <article>s inside the page's own <article>
+    await expect(page.locator("main article article")).toHaveCount(2);
   });
 
   test("Israel's photo replaces his initials on his page and the home page", async ({
@@ -126,7 +118,7 @@ test.describe("member pages", () => {
   });
 
   test("show an empty state when there are no projects", async ({ page }) => {
-    await page.goto("/members/benjamin/");
+    await page.goto("/members/benjamin/projects/");
     await expect(
       page.getByText("No projects listed yet. Benjamin is working on it."),
     ).toBeVisible();

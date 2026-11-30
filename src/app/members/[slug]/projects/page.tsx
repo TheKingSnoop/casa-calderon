@@ -6,21 +6,21 @@ import { getMember, getMembers, getProjects } from "@/lib/content";
 import { pageTitle } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
-// Only members with the "projects" space have this tab; everyone else shows
-// their projects on the profile page.
+// A standard tab for every developer member (ADR-0007). Family members
+// (kind: family) don't list projects.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return withPlaceholder(
     getMembers()
-      .filter((m) => m.spaces?.includes("projects"))
+      .filter((m) => m.kind === "core")
       .map((m) => ({ slug: m.slug })),
   );
 }
 
 function owner(slug: string) {
   const member = getMember(slug);
-  return member?.spaces?.includes("projects") ? member : undefined;
+  return member?.kind === "core" ? member : undefined;
 }
 
 export async function generateMetadata({
@@ -34,7 +34,7 @@ export async function generateMetadata({
   };
 }
 
-/** A member's projects as their own tab (FR-13, ADR-0006) */
+/** A member's projects, as a standard tab (FR-13, ADR-0007) */
 export default async function MemberProjectsPage({
   params,
 }: PageProps<"/members/[slug]/projects">) {

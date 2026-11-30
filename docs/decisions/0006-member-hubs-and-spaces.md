@@ -1,6 +1,6 @@
 # 0006 · Member hubs and spaces
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [ADR-0007](0007-standard-member-tabs-and-achievements.md) (Profile, Projects and Achievements are now standard tabs for every member; spaces are optional extras)
 - **Date:** 2026-11-26
 - **Deciders:** Israel
 

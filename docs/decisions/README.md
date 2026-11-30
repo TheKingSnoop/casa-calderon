@@ -17,11 +17,12 @@ An ADR is a short note that captures **one** significant decision: the context, 
 
 ## Index
 
-| #    | Title                                                                                    | Status   |
-| ---- | ---------------------------------------------------------------------------------------- | -------- |
-| 0001 | [Record architecture decisions](0001-record-architecture-decisions.md)                   | Accepted |
-| 0002 | [Static site with Next.js and Git-based content](0002-static-site-nextjs-git-content.md) | Accepted |
-| 0003 | [Host on AWS (S3 + CloudFront, managed with CDK)](0003-hosting-on-aws.md)                | Accepted |
-| 0004 | [Toolchain and quality gates](0004-toolchain-and-quality-gates.md)                       | Accepted |
-| 0005 | [Content pipeline: Markdown files, own loader, published flag](0005-content-pipeline.md) | Accepted |
-| 0006 | [Member hubs and spaces](0006-member-hubs-and-spaces.md)                                 | Accepted |
+| #    | Title                                                                                    | Status                     |
+| ---- | ---------------------------------------------------------------------------------------- | -------------------------- |
+| 0001 | [Record architecture decisions](0001-record-architecture-decisions.md)                   | Accepted                   |
+| 0002 | [Static site with Next.js and Git-based content](0002-static-site-nextjs-git-content.md) | Accepted                   |
+| 0003 | [Host on AWS (S3 + CloudFront, managed with CDK)](0003-hosting-on-aws.md)                | Accepted                   |
+| 0004 | [Toolchain and quality gates](0004-toolchain-and-quality-gates.md)                       | Accepted                   |
+| 0005 | [Content pipeline: Markdown files, own loader, published flag](0005-content-pipeline.md) | Accepted                   |
+| 0006 | [Member hubs and spaces](0006-member-hubs-and-spaces.md)                                 | Accepted (amended by 0007) |
+| 0007 | [Standard member tabs and achievements](0007-standard-member-tabs-and-achievements.md)   | Accepted                   |

@@ -12,7 +12,7 @@ Priority uses **MoSCoW**: **M**ust / **S**hould / **C**ould / **W**on't (this re
 | FR-2 | Member cards linking to each individual page                                                            | M        |
 | FR-3 | Featured projects (curated, mixed across members)                                                       | M        |
 | FR-4 | "What we offer": services/capabilities aimed at prospective clients (e.g. web apps, APIs, cloud on AWS) | M        |
-| FR-5 | Joint projects section (work done by 2+ members)                                                        | S        |
+| FR-5 | Joint projects section (work done by 2+ members). **Removed 2026-11-30, to re-assess in M4** (ADR-0007) | S        |
 | FR-6 | Contact / "work with us" call to action                                                                 | M        |
 | FR-7 | "Our story": short, human section about the family (where we're from, what drives us)                   | S        |
 
@@ -36,12 +36,21 @@ Priority uses **MoSCoW**: **M**ust / **S**hould / **C**ould / **W**on't (this re
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
 | FR-40 | Creative CV on the member page: experience timeline with location and highlights, education, languages, certifications                                                   | S        |
 | FR-41 | "Download CV" and "View PDF" buttons for an ATS-friendly PDF the member uploads; a placeholder until they publish                                                        | S        |
-| FR-42 | Spaces as separate pages with a tab bar (`/members/<slug>/<space>/`), switched on per member in content                                                                  | S        |
+| FR-42 | A tab bar on every member page: standard tabs Profile, Projects, Achievements (ADR-0007), then optional spaces switched on per member (`/members/<slug>/<space>/`)       | S        |
 | FR-43 | Kitchen: recipe cards (ingredients, method, photos, date), own and family recipes. Tags, a servings scaler and recipe structured data later, once there are more recipes | C        |
 | FR-44 | Photos: a "photo of the week" series (metadata stripped, settings typed by hand)                                                                                         | C        |
 | FR-45 | Training: routine and progress charts, drawn at build time from a log in content                                                                                         | C        |
 | FR-46 | Family album: locked placeholder only; real access control later (no photos of the child in the repo or bucket)                                                          | C        |
 | FR-47 | English, Spanish and French versions of each page                                                                                                                        | W        |
+
+### Achievements ([ADR-0007](decisions/0007-standard-member-tabs-and-achievements.md))
+
+| ID    | Requirement                                                                                                                                     | Priority |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| FR-50 | One file per achievement (certification, award, sport, academic, other) with a story, date, issuer, optional link and image; joint achievements | S        |
+| FR-51 | Family page `/achievements/` with filters by member and type in the URL, linked from the header                                                 | S        |
+| FR-52 | A page per achievement, and an Achievements tab on every member's hub                                                                           | S        |
+| FR-53 | A certification on the CV can link to its achievement story (`story:`), validated at build time                                                 | C        |
 
 ### Projects
 
