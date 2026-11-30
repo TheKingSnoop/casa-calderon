@@ -38,12 +38,12 @@ You can't break the live site by accident: `main` only accepts PRs that pass CI,
 
 1. **The home page text:** the tagline, the pitch, the services we offer, and "Our story". Israel has drafted the tagline and pitch.
 2. **How clients contact us:** each person on their own page for now, or a shared address once we have a domain (M5).
-3. **The look (M4):** the logo is Israel's dog badge, and the font is Geist for now. Both are open to change.
-4. **Who does what next:** see the [Roadmap](04-roadmap.md). M4 is design, accessibility and SEO; M5 is our real content and the launch on our own domain.
+3. **The look:** the logo is Israel's dog badge, and the font is Geist. We agreed to keep the current design for now and revisit it after launch.
+4. **Who does what next:** see the [Roadmap](04-roadmap.md). M4 is our real content and publishing our pages; M5 is accessibility, SEO and the launch on our own domain.
 
 ## Where to find things
 
 - [CONTRIBUTING](../CONTRIBUTING.md): branches, commit messages, templates for members, projects and recipes, adding photos
 - [Development workflow](06-development-workflow.md): everyday commands and troubleshooting
 - [Decision records](decisions/): why things are the way they are
-- **AWS:** you'll get your own read-only access later (M4). Until then, Israel handles anything on AWS.
+- **AWS:** Israel handles anything on AWS for now; you don't need access to work on the site, because CI deploys on merge. Access comes later, Cristhyan first.

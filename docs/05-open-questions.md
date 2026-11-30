@@ -4,12 +4,12 @@
 
 ## Open
 
-| #   | Question                                                                                             | Blocking? | Owner       | Notes                                                  |
-| --- | ---------------------------------------------------------------------------------------------------- | --------- | ----------- | ------------------------------------------------------ |
-| Q4  | Custom domain: which one (e.g. `casacalderon.dev` / `.com`), and register via Route 53 or elsewhere? | No (M5)   | Israel      | Deferred to keep costs at $0; check availability early |
-| Q8  | Contact: shared "work with us" email/alias, per-member links, or both?                               | No (M3)   | Family      |                                                        |
-| Q9  | Privacy: what is each member comfortable publishing (photo, full name, location, email)?             | No (M5)   | Each member |                                                        |
-| Q10 | Design inspiration or brand colours? Keep the accent ("Calderón") in the logo?                       | No (M4)   | Family      |                                                        |
+| #   | Question                                                                                             | Blocking?  | Owner       | Notes                                                  |
+| --- | ---------------------------------------------------------------------------------------------------- | ---------- | ----------- | ------------------------------------------------------ |
+| Q4  | Custom domain: which one (e.g. `casacalderon.dev` / `.com`), and register via Route 53 or elsewhere? | No (M5)    | Israel      | Deferred to keep costs at $0; check availability early |
+| Q8  | Contact: shared "work with us" email/alias, per-member links, or both?                               | No (M3)    | Family      |                                                        |
+| Q9  | Privacy: what is each member comfortable publishing (photo, full name, location, email)?             | No (M5)    | Each member |                                                        |
+| Q10 | Design inspiration or brand colours? Keep the accent ("Calderón") in the logo?                       | No (later) | Family      | Current design kept for now (2026-11-30); after launch |
 
 ## Resolved
 
