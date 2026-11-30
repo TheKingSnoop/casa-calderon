@@ -243,10 +243,11 @@ The collective page's text lives in one shared file. It's validated the same way
 tagline: One-line headline (max 120 characters)
 pitch: One or two sentences introducing us (max 300 characters)
 published: false # a FAMILY decision: only when everyone agrees on this text
-services: # "What we offer", at least one
+showServices: false # show "What we offer"? Off until we're ready for clients
+services: # "What we offer" (optional while hidden), at least one
   - title: Web applications
     description: Full-stack web apps, from idea to deployed product.
-contact: How to start a conversation with us (optional)
+contact: Text for "Get in contact" (optional)
 cover: # optional full-width hero photo, made with `npm run images`
   src: /images/site/sajama-day # base path: no width or extension
   srcDark: /images/site/sajama-dusk # optional: shown in dark mode

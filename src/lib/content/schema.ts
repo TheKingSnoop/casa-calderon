@@ -162,33 +162,44 @@ export type Member = MemberFrontmatter & {
 
 // ── Collective (content/collective.md: the home page) ───────────────────────
 
-export const collectiveFrontmatterSchema = z.strictObject({
-  /** Hero headline under the site name */
-  tagline: nonEmpty.max(120, "Keep the tagline to 120 characters or fewer"),
-  /** One or two sentences under the tagline */
-  pitch: nonEmpty.max(300, "Keep the pitch to 300 characters or fewer"),
-  /** "What we offer" (FR-4) */
-  services: z
-    .array(z.strictObject({ title: nonEmpty, description: nonEmpty }))
-    .min(1, "List at least one service"),
-  /** "Work with us" (FR-6): text above the list of members */
-  contact: nonEmpty.optional(),
-  /**
-   * Full-width hero photo, prepared with `npm run images`. `src` is the base
-   * path without width/extension, e.g. "/images/site/cover"; the loader checks
-   * the files exist.
-   */
-  cover: z
-    .strictObject({
-      src: imageBasePath,
-      /** Optional dark-mode version, shown to visitors using dark mode */
-      srcDark: imageBasePath.optional(),
-      alt: nonEmpty.describe("Describe the photo for screen readers"),
-    })
-    .optional(),
-  /** Family sign-off: only `true` replaces "Coming soon" on the live site */
-  published: z.boolean().default(false),
-});
+export const collectiveFrontmatterSchema = z
+  .strictObject({
+    /** Hero headline under the site name */
+    tagline: nonEmpty.max(120, "Keep the tagline to 120 characters or fewer"),
+    /** One or two sentences under the tagline */
+    pitch: nonEmpty.max(300, "Keep the pitch to 300 characters or fewer"),
+    /** "What we offer" (FR-4). Kept here while hidden; see `showServices` */
+    services: z
+      .array(z.strictObject({ title: nonEmpty, description: nonEmpty }))
+      .min(1, "List at least one service")
+      .optional(),
+    /**
+     * Show "What we offer" on the home page. Off until the family is ready
+     * for client work (decided 2026-11-30); the site is a showcase first.
+     */
+    showServices: z.boolean().default(false),
+    /** "Get in contact" (FR-6): text above the list of members */
+    contact: nonEmpty.optional(),
+    /**
+     * Full-width hero photo, prepared with `npm run images`. `src` is the base
+     * path without width/extension, e.g. "/images/site/cover"; the loader checks
+     * the files exist.
+     */
+    cover: z
+      .strictObject({
+        src: imageBasePath,
+        /** Optional dark-mode version, shown to visitors using dark mode */
+        srcDark: imageBasePath.optional(),
+        alt: nonEmpty.describe("Describe the photo for screen readers"),
+      })
+      .optional(),
+    /** Family sign-off: only `true` replaces "Coming soon" on the live site */
+    published: z.boolean().default(false),
+  })
+  .refine((c) => !c.showServices || c.services, {
+    message: "showServices is true, so list at least one service",
+    path: ["services"],
+  });
 
 export type Collective = z.infer<typeof collectiveFrontmatterSchema> & {
   /** Markdown body: "Our story" (FR-7) */

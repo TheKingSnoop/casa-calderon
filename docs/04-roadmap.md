@@ -122,6 +122,7 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [ ] Israel: the real CV as a web version without the phone number (replaces the placeholder PDF when he publishes), the AI Practitioner date and story, the final bio
 - [ ] **Each member signs off on their own page** (NFR-6)
 - [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
+- [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first
 - [ ] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon"
 
 **Exit:** every member who wants to be on the site has signed off on their own page, and the home page is published (on the CloudFront URL).

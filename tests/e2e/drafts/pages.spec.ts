@@ -9,12 +9,12 @@ test.describe("home page", () => {
       "Casa Calderon",
     );
     const sections = page.getByRole("heading", { level: 2 });
+    // "What we offer" is hidden until we're ready for clients (showServices)
     await expect(sections).toHaveText([
-      "What we offer",
       "Meet the team",
       "Featured work",
       "Our story",
-      "Work with us",
+      "Get in contact",
     ]);
   });
 
@@ -57,9 +57,9 @@ test.describe("home page", () => {
     );
   });
 
-  test("'Work with us' jumps to the contact section", async ({ page }) => {
+  test("'Get in contact' jumps to the contact section", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Work with us" }).click();
+    await page.getByRole("link", { name: "Get in contact" }).click();
     await expect(page).toHaveURL(/#contact$/);
     await expect(
       page.getByRole("link", { name: "Contact Marcy" }),

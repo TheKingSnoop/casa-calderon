@@ -400,6 +400,27 @@ describe("collective.md", () => {
     });
   });
 
+  it("hides the services by default, and needs some to show them", () => {
+    expect(
+      loadContent(makeContent({ "collective.md": collective })).collective
+        ?.showServices,
+    ).toBe(false);
+    expect(
+      loadContent(
+        makeContent({ "collective.md": md("tagline: Hi\npitch: P", "Story") }),
+      ).collective?.services,
+    ).toBeUndefined();
+    expect(
+      errorsFor({
+        "collective.md": md("tagline: Hi\npitch: P\nshowServices: true"),
+      }),
+    ).toEqual([
+      expect.stringContaining(
+        "services: showServices is true, so list at least one service",
+      ),
+    ]);
+  });
+
   it("is optional (no file means no home page content yet)", () => {
     expect(loadContent(makeContent(validFiles)).collective).toBeNull();
   });

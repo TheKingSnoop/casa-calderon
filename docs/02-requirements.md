@@ -6,15 +6,15 @@ Priority uses **MoSCoW**: **M**ust / **S**hould / **C**ould / **W**on't (this re
 
 ### Collective (home) page
 
-| ID   | Requirement                                                                                             | Priority |
-| ---- | ------------------------------------------------------------------------------------------------------- | -------- |
-| FR-1 | Hero section introducing the family as a collective (name, tagline, short pitch)                        | M        |
-| FR-2 | Member cards linking to each individual page                                                            | M        |
-| FR-3 | Featured projects (curated, mixed across members)                                                       | M        |
-| FR-4 | "What we offer": services/capabilities aimed at prospective clients (e.g. web apps, APIs, cloud on AWS) | M        |
-| FR-5 | Joint projects section (work done by 2+ members). **Removed 2026-11-30, to re-assess in M4** (ADR-0007) | S        |
-| FR-6 | Contact / "work with us" call to action                                                                 | M        |
-| FR-7 | "Our story": short, human section about the family (where we're from, what drives us)                   | S        |
+| ID   | Requirement                                                                                                                                                                                                        | Priority |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| FR-1 | Hero section introducing the family as a collective (name, tagline, short pitch)                                                                                                                                   | M        |
+| FR-2 | Member cards linking to each individual page                                                                                                                                                                       | M        |
+| FR-3 | Featured projects (curated, mixed across members)                                                                                                                                                                  | M        |
+| FR-4 | "What we offer": services/capabilities aimed at prospective clients (e.g. web apps, APIs, cloud on AWS). **Hidden since 2026-11-30** until we're ready for client work (`showServices` in `content/collective.md`) | M        |
+| FR-5 | Joint projects section (work done by 2+ members). **Removed 2026-11-30, to re-assess in M4** (ADR-0007)                                                                                                            | S        |
+| FR-6 | Contact / "work with us" call to action                                                                                                                                                                            | M        |
+| FR-7 | "Our story": short, human section about the family (where we're from, what drives us)                                                                                                                              | S        |
 
 ### Member pages
 
