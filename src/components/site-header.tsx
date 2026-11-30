@@ -24,7 +24,7 @@ export function SiteHeader() {
         </Link>
         {/* Tighter padding and gaps on phones: with three links the header
             has little room at 360px, and Linux fonts render a few px wider
-            than Windows. The e2e test demands 8px to spare. */}
+            than Windows (about 10px here). The e2e test demands 4px spare. */}
         <div className="flex items-center gap-2 sm:gap-4">
           <ul className="flex items-center gap-3 text-sm sm:gap-6">
             <li>
