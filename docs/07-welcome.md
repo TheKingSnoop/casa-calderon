@@ -12,7 +12,7 @@ This is Casa Calderon: our family portfolio. It's a "studio" page for freelance 
 | **Your member page**      | Tabs: **Profile** (bio, skills, experience timeline, languages, certifications, interests, links, "Download CV" if you add one), **Projects**, **Achievements** |
 | **Projects**              | One page per project, joint projects credit everyone, confidential (NDA) projects show no links; a list with filters by member and type                         |
 | **Achievements**          | Certifications, awards, sport and academic milestones, each with its story; a family page with filters, and a tab on every member page                          |
-| **Member hub** (optional) | Optional extra tabs after the standard ones. Israel's is the pilot: Kitchen (recipe cards), plus Photos and Training as "coming soon" pages                     |
+| **Member hub** (optional) | Optional extra tabs after the standard ones. Israel's is the pilot: Kitchen (recipe cards). Photos and Training exist as "coming soon" pages, off for now       |
 | **Behind the scenes**     | Static site on AWS (S3 + CloudFront, about $0/month), deployed automatically when a PR is merged, with tests that stop drafts from ever going live              |
 
 Israel's hub shows **one** idea of what a member page can be. Yours can be similar, completely different, or just the standard page. It's your call.

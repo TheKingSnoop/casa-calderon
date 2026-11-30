@@ -6,7 +6,7 @@ published: false
 # 420px square, made with npm run images (metadata stripped)
 avatar: /images/israel/avatar-640.webp
 # Hub tabs next to the profile (ADR-0006). Recipes: content/members/israel/kitchen/
-spaces: [kitchen, photos, training]
+spaces: [kitchen]
 tagline: Cloud infrastructure, systems and software for government, healthcare and enterprise clients.
 links:
   linkedin: https://www.linkedin.com/in/israel-calderon-a2bb07432

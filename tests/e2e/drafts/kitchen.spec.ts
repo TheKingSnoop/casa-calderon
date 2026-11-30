@@ -12,8 +12,6 @@ test("the profile has tabs, and Kitchen opens the recipe list", async ({
     "Projects",
     "Achievements",
     "Kitchen",
-    "Photos",
-    "Training",
   ]);
   await expect(tabs.getByRole("link", { name: "Profile" })).toHaveAttribute(
     "aria-current",
@@ -116,24 +114,19 @@ test("the standard three tabs fit on a 360px phone", async ({ page }) => {
   expect(used).toBeLessThanOrEqual(available);
 });
 
-test("with more tabs than fit, the bar scrolls and every tab is reachable", async ({
+test("with an extra tab, every tab is reachable without the page scrolling sideways", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/members/israel/");
   const nav = page.getByRole("navigation", { name: "Israel's spaces" });
-  // Six tabs don't fit at 360px, so the bar scrolls sideways (not the page)
-  const { scrollWidth, clientWidth } = await nav.evaluate((n) => ({
-    scrollWidth: n.scrollWidth,
-    clientWidth: n.clientWidth,
-  }));
-  expect(scrollWidth).toBeGreaterThan(clientWidth);
+  // If the tabs don't fit, the bar scrolls sideways (never the page)
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
   // The last tab can still be reached and used
-  await nav.getByRole("link", { name: "Training" }).click();
-  await expect(page).toHaveURL(/\/members\/israel\/training\/$/);
+  await nav.getByRole("link", { name: "Kitchen" }).click();
+  await expect(page).toHaveURL(/\/members\/israel\/kitchen\/$/);
 });

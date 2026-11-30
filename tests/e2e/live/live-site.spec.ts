@@ -62,8 +62,6 @@ for (const path of [
   "/members/israel/projects/",
   "/members/israel/achievements/",
   "/achievements/aws-ai-practitioner/",
-  "/members/israel/photos/",
-  "/members/israel/training/",
   "/projects/casa-calderon-website/",
 ]) {
   test(`draft page ${path} doesn't exist on the live site`, async ({
