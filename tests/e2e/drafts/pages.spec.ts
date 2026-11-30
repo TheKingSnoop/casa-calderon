@@ -240,6 +240,32 @@ for (const path of [
   });
 }
 
+// Fonts render a few px wider on Linux (CI) than on Windows, so "just fits"
+// locally can overflow in CI. Demand real spare room instead.
+test("the header has room to spare on a 360px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/achievements/");
+  const spare = await page
+    .getByRole("navigation", { name: "Main" })
+    .evaluate((nav) => {
+      // Flexbox squeezes and spreads the items to fill the bar, so measure
+      // their natural width: no shrinking, packed to the left
+      const style = getComputedStyle(nav);
+      const inner =
+        nav.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      nav.style.justifyContent = "flex-start";
+      for (const child of nav.querySelectorAll<HTMLElement>("*")) {
+        child.style.flexShrink = "0";
+      }
+      const first = nav.firstElementChild!.getBoundingClientRect();
+      const last = nav.lastElementChild!.getBoundingClientRect();
+      return inner - (last.right - first.left);
+    });
+  expect(spare).toBeGreaterThanOrEqual(8);
+});
+
 test("on small phones the header shows the logo, still named for screen readers", async ({
   page,
 }) => {
