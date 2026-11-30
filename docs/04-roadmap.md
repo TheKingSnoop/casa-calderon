@@ -12,8 +12,8 @@ Every milestone has **exit criteria**. We don't move on until they're met. Each 
 | M3        | Core Pages + sibling showcase   | Israel | ✅ Done        |
 | M3.5      | Member hub pilot (Israel)       | Israel | ✅ Done        |
 | M3.6      | Standard tabs + Achievements    | Israel | ✅ Done        |
-| M4        | Design, Accessibility & SEO     | Family | ⚪ Not started |
-| M5        | Content Collection & Launch     | Family | ⚪ Not started |
+| M4        | Real content & publishing       | Family | ⚪ Not started |
+| M5        | Launch essentials & domain      | Family | ⚪ Not started |
 | M6+       | Post-launch Enhancements        | Family | ⚪ Backlog     |
 
 ---
@@ -56,7 +56,7 @@ Every milestone has **exit criteria**. We don't move on until they're met. Each 
 
 **Exit:** merging a PR to `main` automatically deploys a "hello world" page to the CloudFront URL, with no AWS keys stored in GitHub. ✅
 
-**Deferred hardening (decided 2026-11-23):** scope down the CDK bootstrap CloudFormation execution role (currently `AdministratorAccess`, the CDK default) **before anyone else gets infrastructure-deploy access** (M4 at the earliest). Today only Israel (already admin) can deploy infrastructure, so it adds no extra risk yet.
+**Deferred hardening (decided 2026-11-23):** scope down the CDK bootstrap CloudFormation execution role (currently `AdministratorAccess`, the CDK default) **before anyone else gets infrastructure-deploy access** (now in the backlog, see M6+). Today only Israel (already admin) can deploy infrastructure, so it adds no extra risk yet.
 
 ### M2: Content Model & Data Layer
 
@@ -112,30 +112,39 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 
 **Exit:** every member page has Profile | Projects | Achievements; nothing personal on the live site until each member publishes.
 
-### M4: Design, Accessibility & SEO
+### M4: Real content & publishing
 
-- [ ] Before giving siblings AWS access: give them their own permission sets (read-only by default, **never admin by default**), and do the deferred bootstrap hardening from M1 if any of them will deploy infrastructure
+**Re-planned 2026-11-30.** After the showcase the family agreed to keep the current design and focus on getting real profiles, projects and achievements in so the site can be published. Content collection moved here from M5; the launch essentials from the old M4 moved to M5; visual identity and sibling AWS access moved to the backlog.
 
-- [ ] Visual identity (wordmark, palette, typography) based on the chosen brand name
-- [ ] Responsive polish, dark mode (optional)
-- [ ] Accessibility audit (WCAG 2.2 AA)
-- [ ] Metadata, OG images, sitemap, structured data
-
-**Exit:** Lighthouse ≥ 90 across the board on key pages (NFR-1).
-
-### M5: Content Collection & Launch
-
-- [ ] Each member writes their real content (via PR)
+- [ ] A "ready to publish" checklist in CONTRIBUTING: what to fill in (profile, CV, projects, achievements), what to leave out (phone, home address), and how sign-off works (each member sets their own `published: true` in their own PR)
+- [ ] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone)
+- [ ] Each member writes their real content (via PR): profile, projects, achievements, and spaces if they want any
+- [ ] Israel: the real CV as a web version without the phone number (replaces the placeholder PDF when he publishes), the AI Practitioner date and story, the final bio
 - [ ] **Each member signs off on their own page** (NFR-6)
-- [ ] Domain in Route 53, ACM certificate, DNS → CloudFront
-- [ ] Privacy-friendly analytics (or CloudFront logs)
+- [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
+- [ ] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon"
+
+**Exit:** every member who wants to be on the site has signed off on their own page, and the home page is published (on the CloudFront URL).
+
+### M5: Launch essentials & domain
+
+Kept small: what matters for a public launch, not a redesign.
+
+- [ ] Accessibility: axe checks (`@axe-core/playwright`) in the e2e tests, so CI fails on new WCAG issues, plus a manual keyboard pass; fix what they find (WCAG 2.2 AA, NFR-2)
+- [ ] SEO basics: page titles and descriptions, a sitemap of published pages only, robots, OG images for link previews, Person/Organization structured data (NFR-4). The site URL lives in one config value, so it moves to the domain in one change
+- [ ] Responsive check from 360px up (NFR-3)
+- [ ] Revisit Dependabot alerts (NFR-7)
+- [ ] Domain in Route 53, ACM certificate, DNS → CloudFront. **The first recurring cost:** about $0.50/month for the hosted zone plus about $10 to $15/year for a .com; needs Israel's OK before anything is bought (Q4)
+- [ ] Privacy-friendly analytics (or CloudFront logs; check the cost first)
 - [ ] Launch 🚀
 
-**Exit:** live on the custom domain with all members' approval.
+**Exit:** Lighthouse ≥ 90 across the board on key pages (NFR-1), live on the custom domain with all members' approval.
 
 ### M6+: Backlog (unprioritised)
 
 - Parent pages (`kind: "family"`)
+- Visual identity (wordmark, palette, typography). The family is happy with the current design (dog-badge logo, Geist, the starter palette) for now; revisit after launch (Q10)
+- AWS access for siblings, Cristhyan first (he knows AWS and can help administer it). Before anyone gets access: their own permission sets (read-only by default, **never admin by default**), and the deferred bootstrap hardening from M1 if they'll deploy infrastructure. Until then Israel alone runs the infrastructure
 - "Ask the family" AI assistant on Amazon Bedrock (AI Practitioner practice)
 - Contact form (API Gateway + Lambda + SES)
 - PR preview environments on AWS
