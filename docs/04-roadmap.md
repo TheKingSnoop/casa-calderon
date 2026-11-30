@@ -116,8 +116,8 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 
 **Re-planned 2026-11-30.** After the showcase the family agreed to keep the current design and focus on getting real profiles, projects and achievements in so the site can be published. Content collection moved here from M5; the launch essentials from the old M4 moved to M5; visual identity and sibling AWS access moved to the backlog.
 
-- [ ] A "ready to publish" checklist in CONTRIBUTING: what to fill in (profile, CV, projects, achievements), what to leave out (phone, home address), and how sign-off works (each member sets their own `published: true` in their own PR)
-- [ ] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone)
+- [x] A "ready to publish" checklist in CONTRIBUTING: what to fill in (profile, CV, projects, achievements), what to leave out (phone, home address), and how sign-off works (each member sets their own `published: true` in their own PR)
+- [x] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone). Plus a guard: `content:check` fails if anything published still has placeholder text
 - [ ] Each member writes their real content (via PR): profile, projects, achievements, and spaces if they want any
 - [ ] Israel: the real CV as a web version without the phone number (replaces the placeholder PDF when he publishes), the AI Practitioner date and story, the final bio
 - [ ] **Each member signs off on their own page** (NFR-6)

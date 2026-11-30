@@ -53,6 +53,34 @@ Every file starts as a **draft** (`published: false`). Drafts appear only on you
 - **On joint projects**, you're only named once your own page is published. Until then the credit reads "and 1 other".
 - **Your email** (if you add one under `links`) is never written into the page's HTML. Visitors see a "Show email" button, which keeps it away from simple scrapers.
 
+### Ready to publish
+
+Run `npm run content:status` first. It lists, for each of us, every file that is still a draft, every line that still has placeholder text (`Placeholder`, `PLACEHOLDER` or `DRAFT`), and the optional profile fields that aren't filled in. It only reads files, so run it as often as you like.
+
+**1. Write your content** (in one or more PRs, all still `published: false`):
+
+- [ ] **Profile** (`content/members/<you>.md`): role, tagline, bio, skills, experience, links. Avatar and status are optional. See the [member template](#member-template).
+- [ ] **CV PDF** (optional): a web version without your phone number or address. It goes in at publish time (step 3), not before. See [Your CV as a PDF](#your-cv-as-a-pdf).
+- [ ] **Projects**: one file each. Replace or delete the example projects. NDA work gets `confidential: true`.
+- [ ] **Achievements**: certifications with a story, awards, sporting results. Replace or delete the example.
+- [ ] **Extra tabs** (optional): `spaces: [kitchen]` and recipes, if you want them.
+
+**2. Check it before you publish:**
+
+- [ ] `npm run content:status` shows no placeholder text in your files. `content:check` (and so the build) **fails if anything published still has placeholder text**, so it can't reach the live site by accident.
+- [ ] `npm run dev` and read your page as a stranger would, on a phone too.
+- [ ] **Leave out:** phone number, home address, your exact location, your children, anyone else's details without their OK, and NDA specifics. Check photos for other people and (via `npm run images`) metadata.
+- [ ] **Joint items:** everyone credited on a joint project or achievement agrees with the text before it's published.
+
+**3. Publish (your sign-off), in its own PR:**
+
+- [ ] Set `published: true` on your profile, and on each project, achievement or recipe you want live. Only ever on your own files.
+- [ ] Add your real CV PDF here, if you have one.
+- [ ] **Update the live tests** in `tests/e2e/live/live-site.spec.ts`. They check that nothing personal is on the live site, so they'll fail on purpose when you publish. Change them to expect your page; ask Israel (or the AI assistant) if you're unsure.
+- [ ] After the merge, check your page on the live site.
+
+**The home page** (`content/collective.md`) is published last, once the family agrees on its text. It's what replaces "Coming soon".
+
 ### Member template
 
 ```markdown

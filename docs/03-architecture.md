@@ -72,7 +72,7 @@ flowchart LR
   S -->|drafts too<br/>npm run dev| P
 ```
 
-- **Validation runs before every build** (`prebuild` → `npm run content:check`) and in CI (a test loads the real `content/`). It covers **drafts too**.
+- **Validation runs before every build** (`prebuild` → `npm run content:check`) and in CI (a test loads the real `content/`). It covers **drafts too**. It also fails if anything **published** still contains placeholder text (`Placeholder`, `PLACEHOLDER`, `DRAFT`, or the placeholder CV PDF), so unfinished text can't reach the live site; `npm run content:status` shows the same checks as a per-member to-do list (`src/lib/content/status.ts`).
 - **Strict:** unknown keys (typos) are errors; URLs and emails are validated; project `members` must exist; confidential projects can't have links.
 - **Drafts:** `published: false` (the default) is shown only in `npm run dev` (or with `SHOW_DRAFTS=true`). The live site shows only `published: true` (NFR-6 sign-off).
 - **Pages read content only through** `getMembers()`, `getMember(slug)`, `getProjects({ member, type })`, `getProject(slug)` in `src/lib/content`. Never `fs` directly.

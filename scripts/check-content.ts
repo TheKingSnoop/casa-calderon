@@ -1,15 +1,29 @@
 /**
  * Validates every file in content/ (drafts included).
  * Runs automatically before `npm run build` (the "prebuild" script), and on
- * its own with `npm run content:check`. Exits with code 1 on any problem.
+ * its own with `npm run content:check`. Exits with code 1 on any problem,
+ * including placeholder text in anything published.
  */
 import * as path from "node:path";
 import { ContentError, loadContent } from "../src/lib/content/loader";
+import { contentStatus, publishProblems } from "../src/lib/content/status";
 
 try {
-  const { collective, members, projects, recipes, achievements } = loadContent(
-    path.join(process.cwd(), "content"),
-  );
+  const rootDir = path.join(process.cwd(), "content");
+  const content = loadContent(rootDir);
+  const { collective, members, projects, recipes, achievements } = content;
+
+  // Published = live: no placeholder text may slip through (NFR-6)
+  const problems = publishProblems(contentStatus(rootDir, content));
+  if (problems.length) {
+    console.error(
+      [
+        "✖ Published content isn't finished:",
+        ...problems.map((p) => `  - ${p}`),
+      ].join("\n"),
+    );
+    process.exit(1);
+  }
   const items = [
     ...(collective ? [collective] : []),
     ...members,
