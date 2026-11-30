@@ -248,6 +248,7 @@ services: # "What we offer" (optional while hidden), at least one
   - title: Web applications
     description: Full-stack web apps, from idea to deployed product.
 contact: Text for "Get in contact" (optional)
+email: our-shared-inbox@example.com # optional: on /contact/, behind "Show email"
 cover: # optional full-width hero photo, made with `npm run images`
   src: /images/site/sajama-day # base path: no width or extension
   srcDark: /images/site/sajama-dusk # optional: shown in dark mode

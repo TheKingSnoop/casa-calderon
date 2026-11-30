@@ -57,13 +57,15 @@ test.describe("home page", () => {
     );
   });
 
-  test("'Get in contact' jumps to the contact section", async ({ page }) => {
+  test("'Get in contact' and 'Contact us' lead to the contact page", async ({
+    page,
+  }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Get in contact" }).click();
-    await expect(page).toHaveURL(/#contact$/);
-    await expect(
-      page.getByRole("link", { name: "Contact Marcy" }),
-    ).toBeInViewport();
+    await expect(page).toHaveURL(/\/contact\/$/);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Contact us" }).click();
+    await expect(page).toHaveURL(/\/contact\/$/);
   });
 
   test("member cards link to member pages", async ({ page }) => {
@@ -222,6 +224,7 @@ for (const path of [
   "/",
   "/projects/",
   "/achievements/",
+  "/contact/",
   "/members/israel/",
   "/members/israel/kitchen/korean-meatballs/",
   "/achievements/example-joint-achievement/",

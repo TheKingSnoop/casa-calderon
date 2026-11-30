@@ -181,6 +181,11 @@ export const collectiveFrontmatterSchema = z
     /** "Get in contact" (FR-6): text above the list of members */
     contact: nonEmpty.optional(),
     /**
+     * The family's shared inbox, shown on /contact/ behind a "Show email"
+     * button (never written into the HTML)
+     */
+    email: z.email().optional(),
+    /**
      * Full-width hero photo, prepared with `npm run images`. `src` is the base
      * path without width/extension, e.g. "/images/site/cover"; the loader checks
      * the files exist.

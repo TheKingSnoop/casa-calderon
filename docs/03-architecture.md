@@ -102,10 +102,11 @@ family-portfolio/
 
 ## Routes
 
-| Route              | Page                             |
-| ------------------ | -------------------------------- |
-| `/`                | Collective landing page          |
-| `/members/[slug]`  | Individual member page           |
-| `/projects`        | All projects, filterable         |
-| `/projects/[slug]` | Project detail                   |
-| `/#contact`        | Contact section on the home page |
+| Route              | Page                                                        |
+| ------------------ | ----------------------------------------------------------- |
+| `/`                | Collective landing page                                     |
+| `/members/[slug]`  | Individual member page                                      |
+| `/projects`        | All projects, filterable                                    |
+| `/projects/[slug]` | Project detail                                              |
+| `/achievements`    | All achievements, filterable                                |
+| `/contact`         | Contact: shared inbox (behind "Show email") and each member |

@@ -45,7 +45,17 @@ test("projects page shows the empty state", async ({ page }) => {
   await expect(page.getByText("No projects published yet.")).toBeVisible();
 });
 
-for (const path of ["/", "/projects/", "/achievements/"]) {
+test("contact page says 'coming soon', with no shared email yet", async ({
+  page,
+}) => {
+  await page.goto("/contact/");
+  await expect(
+    page.getByText("Contact details are coming soon."),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show email" })).toHaveCount(0);
+});
+
+for (const path of ["/", "/projects/", "/achievements/", "/contact/"]) {
   test(`no draft names or placeholder text on ${path}`, async ({ page }) => {
     await page.goto(path);
     const html = await page.content();

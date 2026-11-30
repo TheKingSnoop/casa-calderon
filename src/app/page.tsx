@@ -92,25 +92,19 @@ export default function HomePage() {
           </Section>
         )}
 
-        {/* FR-6: contact. Per member for now; a shared address comes with the domain (M5). */}
+        {/* FR-6: contact. The details live on /contact/ */}
         <Section id="contact" title="Get in contact">
           {collective.contact && (
             <p className="max-w-2xl text-lg">{collective.contact}</p>
           )}
-          {team.length > 0 && (
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {team.map((member) => (
-                <li key={member.slug}>
-                  <Link
-                    href={`/members/${member.slug}/`}
-                    className="text-accent underline underline-offset-2"
-                  >
-                    Contact {member.name.split(" ")[0]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p>
+            <Link
+              href="/contact/"
+              className="inline-block rounded-md bg-accent px-5 py-2.5 font-medium text-accent-foreground"
+            >
+              Contact us
+            </Link>
+          </p>
         </Section>
       </div>
     </>

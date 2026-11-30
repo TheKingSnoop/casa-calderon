@@ -30,6 +30,9 @@ export function SiteHeader() {
             <li>
               <NavLink href="/achievements/">Achievements</NavLink>
             </li>
+            <li>
+              <NavLink href="/contact/">Contact</NavLink>
+            </li>
           </ul>
           <ThemeToggle />
         </div>

@@ -15,6 +15,9 @@ services:
   - title: Cloud on AWS
     description: "Placeholder: secure, low-cost infrastructure defined as code."
 contact: "Reach out to us if you are interested in collaborating or learning more about us."
+# The family's shared inbox, on the Contact page behind a "Show email"
+# button (never written into the HTML). Agreed to be public (2026-11-30).
+email: calderonscode@gmail.com
 # Hero background: Israel's photos of the Bolivian altiplano from Sajama,
 # by day in light mode and at sunset in dark mode. Made with
 # `npm run images` (metadata stripped).
@@ -24,8 +27,8 @@ cover:
   alt: "Snow-capped volcanoes rising above the Bolivian altiplano, seen from Sajama"
 ---
 
-Our roots are in La Paz, and our home is London. Israel and Cristhyan moved to the UK from Bolivia as children in 1997; Marcy and Benjamin were born here. Growing up, we lived between two cultures, and we're proud of both. We still go back to La Paz often, and Israel lived and worked there as an English teacher from 2016 to 2019.
+_Our roots are in La Paz, and our home is London. Israel and Cristhyan moved to the UK from Bolivia as children in 1997; Marcy and Benjamin were born here. Growing up, we lived between two cultures, and we're proud of both. We still go back to La Paz often, and Israel lived and worked there as an English teacher from 2016 to 2019._
 
-In 2021 we noticed something we'd always had in common: we think logically, and we love technology. Learning to code brought the two together. Israel and Marcy started teaching themselves, Cristhyan soon followed, and Benjamin is taking the classic route, with Computer Science at A level and soon at university.
+_In 2021 we noticed something we'd always had in common: we think logically, and we love technology. Learning to code brought the two together. Israel and Marcy started teaching themselves, Cristhyan soon followed, and Benjamin is taking the classic route, with Computer Science at A level and soon at university._
 
-This site brings together what we've built, learned and achieved, and it lets each of us see what the others are working on. Doing this as a family means complete trust: we support each other, and when one of us wins, we all do. One day, we'd love to use these skills to work with people and businesses in Bolivia too.
+_This site brings together what we've built, learned and achieved, and it lets each of us see what the others are working on. Doing this as a family means complete trust: we support each other, and when one of us wins, we all do._
