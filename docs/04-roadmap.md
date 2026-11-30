@@ -9,8 +9,9 @@ Every milestone has **exit criteria**. We don't move on until they're met. Each 
 | M0        | Planning & Foundations          | Israel | ✅ Done        |
 | M1        | Scaffold, Tooling & AWS Hosting | Israel | ✅ Done        |
 | M2        | Content Model & Data Layer      | Israel | ✅ Done        |
-| M3        | Core Pages + sibling showcase   | Israel | 🟡 Next        |
+| M3        | Core Pages + sibling showcase   | Israel | ✅ Done        |
 | M3.5      | Member hub pilot (Israel)       | Israel | ✅ Done        |
+| M3.6      | Standard tabs + Achievements    | Israel | 🟡 In progress |
 | M4        | Design, Accessibility & SEO     | Family | ⚪ Not started |
 | M5        | Content Collection & Launch     | Family | ⚪ Not started |
 | M6+       | Post-launch Enhancements        | Family | ⚪ Backlog     |
@@ -85,7 +86,7 @@ Decisions (2026-11-23): clean baseline design with tokens in `globals.css` (iden
   - **History scan first:** every version of every file on all branches. No secrets or credentials files, no image metadata in any committed image, no original photos, and the only PDF is the CV placeholder. The AWS account ID is in the infra code; that's not a secret. Israel's Gmail address appears in 18 web-merge commits, which he's happy with; "Keep my email addresses private" is now on.
   - **"Protect main" ruleset:** PR required (0 approvals), the three CI checks required, no force-push or deletion; admins can bypass.
   - **Secret scanning and push protection** on. Dependabot alerts are not enabled for now (see NFR-7).
-- [ ] **Showcase to siblings**, collect feedback, give them write access to the repo
+- [x] **Showcase to siblings** (2026-11-29): everyone is on board. Feedback: the same tabs for every member, and an Achievements page (→ M3.6). Access: Israel, Cristhyan and Marcy are owners of the `TheKingSnoop` org (admins on the repo; decided to keep it that way, 2026-11-30). Benjamin joins as an org member with **Write** on this repo once he shares his GitHub username
 
 **Exit:** all _Must_ requirements work with placeholder content; siblings onboarded via CONTRIBUTING.md.
 
@@ -97,10 +98,19 @@ Before going public and the showcase, Israel's page becomes a "hub" showing what
 - [x] Kitchen space + tab bar: recipe cards from Markdown files (ingredients, method, photos, date), first recipe from Israel's notes. Kept simple on purpose: tags, a servings scaler and recipe structured data wait for a larger catalogue
 - [x] Photos space: tab + "coming soon" page (2026-11-26). Content (a "photo of the week" series) later
 - [x] Training space: tab + "coming soon" page (2026-11-26). Content (routine + build-time charts) later
-- [x] Projects tab: with `spaces: [projects, ...]`, a member's projects move from the profile into their own tab (Israel's choice; other members keep them on the profile). All five tabs fit on a 360px phone
+- [x] Projects tab: a member's projects move from the profile into their own tab (first as an optional space; a standard tab for everyone since M3.6). The tabs fit on a 360px phone
 - [ ] Family album: locked placeholder only (deferred; not needed for the showcase)
 
 **Exit:** the hub works with placeholder content where real content isn't ready; nothing personal on the live site until Israel publishes.
+
+### M3.6: Standard tabs + Achievements
+
+From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-achievements.md), FR-42, FR-50 to FR-53).
+
+- [x] Standard tabs for every developer member: Profile | Projects (projects move off the profile); `spaces:` is optional extras only. "Built together" removed from the home page (FR-5, re-assess in M4)
+- [ ] Achievements: content model, `/achievements/` with filters, a page per achievement, the Achievements tab, CV certification story links, header link
+
+**Exit:** every member page has Profile | Projects | Achievements; nothing personal on the live site until each member publishes.
 
 ### M4: Design, Accessibility & SEO
 

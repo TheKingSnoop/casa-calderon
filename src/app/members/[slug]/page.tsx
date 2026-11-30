@@ -12,8 +12,7 @@ import {
 import { EmailLink } from "@/components/email-link";
 import { Markdown } from "@/components/markdown";
 import { MemberTabs } from "@/components/member-tabs";
-import { ProjectCard } from "@/components/project-card";
-import { getMember, getMembers, getProjects, type Member } from "@/lib/content";
+import { getMember, getMembers, type Member } from "@/lib/content";
 import { displayUrl, encodeEmail } from "@/lib/format";
 import { pageTitle } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
@@ -42,8 +41,6 @@ export default async function MemberPage({
   const member = getMember((await params).slug);
   if (!member) notFound();
 
-  const projects = getProjects({ member: member.slug });
-  const firstName = member.name.split(" ")[0];
   const experience = member.experience ?? [];
   const work = experience.filter((item) => item.kind !== "education");
   const education = experience.filter((item) => item.kind === "education");
@@ -125,23 +122,6 @@ export default async function MemberPage({
       {member.interests && member.interests.length > 0 && (
         <Section title="Beyond the code">
           <TagList items={member.interests} label="Interests" />
-        </Section>
-      )}
-
-      {/* With the "projects" space, projects get their own tab instead */}
-      {member.kind === "core" && !member.spaces?.includes("projects") && (
-        <Section title="Projects">
-          {projects.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-muted">
-              No projects listed yet. {firstName} is working on it.
-            </p>
-          )}
         </Section>
       )}
     </article>

@@ -29,9 +29,13 @@ test("the profile has tabs, and Kitchen opens the recipe list", async ({
   ).toHaveAttribute("aria-current", "page");
 });
 
-test("members without spaces have no tabs and no kitchen", async ({ page }) => {
+test("members without the kitchen space have only the standard tabs, and no kitchen", async ({
+  page,
+}) => {
   await page.goto("/members/marcy/");
-  await expect(page.getByRole("navigation", { name: /spaces/ })).toHaveCount(0);
+  await expect(
+    page.getByRole("navigation", { name: "Marcy's spaces" }).getByRole("link"),
+  ).toHaveText(["Profile", "Projects"]);
   const response = await page.goto("/members/marcy/kitchen/");
   expect(response?.status()).toBe(404);
 });
