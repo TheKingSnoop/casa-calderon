@@ -3,12 +3,14 @@ import * as path from "node:path";
 import matter from "gray-matter";
 import type { z } from "zod";
 import {
+  achievementFrontmatterSchema,
   collectiveFrontmatterSchema,
   CV_PATH_PATTERN,
   memberFrontmatterSchema,
   projectFrontmatterSchema,
   recipeFrontmatterSchema,
   SLUG_PATTERN,
+  type Achievement,
   type Collective,
   type Member,
   type Project,
@@ -52,6 +54,8 @@ export type Content = {
   projects: Project[];
   /** Every member's recipes (Kitchen space), sorted newest first */
   recipes: Recipe[];
+  /** Newest first; undated ones last */
+  achievements: Achievement[];
 };
 
 /**
@@ -160,6 +164,71 @@ export function loadContent(rootDir: string): Content {
 
   const recipes = readSpaces(rootDir, members, issues, label);
 
+  const achievementFiles = new Map<string, string>(); // slug → file
+  const achievements = readCollection(
+    rootDir,
+    "achievements",
+    issues,
+    label,
+  ).flatMap(({ slug, file, data, body }) => {
+    const parsed = achievementFrontmatterSchema.safeParse(data);
+    if (!parsed.success) {
+      addZodIssues(issues, file, parsed.error);
+      return [];
+    }
+    achievementFiles.set(slug, file);
+    const image = parsed.data.image;
+    if (image) {
+      const missing = coverFiles(image.src).filter(
+        (f) => !existsSync(publicFile(rootDir, f)),
+      );
+      if (missing.length > 0) {
+        issues.push({
+          file,
+          message: `image.src: missing public${missing[0]} (and ${missing.length - 1} more). Run: npm run images -- <photo> <your-slug> <name>`,
+        });
+      }
+    }
+    return [{ ...parsed.data, slug, body } satisfies Achievement];
+  });
+
+  for (const achievement of achievements) {
+    achievement.members.forEach((slug, index) => {
+      if (!memberSlugs.has(slug)) {
+        issues.push({
+          file: achievementFiles.get(achievement.slug)!,
+          message: `members[${index}]: unknown member "${slug}" (expected a file content/members/${slug}.md)`,
+        });
+      }
+    });
+  }
+
+  // A certification's "story" must be one of that member's certification
+  // achievements, so "Read the story" never leads to the wrong page or a 404.
+  for (const member of members) {
+    member.certifications?.forEach((cert, index) => {
+      if (!cert.story) return;
+      const where = {
+        file: label("members", `${member.slug}.md`),
+        prefix: `certifications[${index}].story`,
+      };
+      const story = achievements.find((a) => a.slug === cert.story);
+      const problem = !story
+        ? `no achievement "${cert.story}" (expected content/achievements/${cert.story}.md)`
+        : story.type !== "certification"
+          ? `"${cert.story}" has type "${story.type}"; it must be "certification"`
+          : !story.members.includes(member.slug)
+            ? `"${cert.story}" doesn't list ${member.slug} in its members`
+            : undefined;
+      if (problem) {
+        issues.push({
+          file: where.file,
+          message: `${where.prefix}: ${problem}`,
+        });
+      }
+    });
+  }
+
   if (issues.length > 0) throw new ContentError(issues);
 
   return {
@@ -169,6 +238,11 @@ export function loadContent(rootDir: string): Content {
     ),
     projects: projects.sort((a, b) => b.date.localeCompare(a.date)),
     recipes: recipes.sort((a, b) => b.date.localeCompare(a.date)),
+    achievements: achievements.sort(
+      (a, b) =>
+        (b.date ?? "").localeCompare(a.date ?? "") ||
+        a.title.localeCompare(b.title),
+    ),
   };
 }
 

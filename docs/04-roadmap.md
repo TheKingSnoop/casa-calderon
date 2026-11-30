@@ -11,7 +11,7 @@ Every milestone has **exit criteria**. We don't move on until they're met. Each 
 | M2        | Content Model & Data Layer      | Israel | ✅ Done        |
 | M3        | Core Pages + sibling showcase   | Israel | ✅ Done        |
 | M3.5      | Member hub pilot (Israel)       | Israel | ✅ Done        |
-| M3.6      | Standard tabs + Achievements    | Israel | 🟡 In progress |
+| M3.6      | Standard tabs + Achievements    | Israel | ✅ Done        |
 | M4        | Design, Accessibility & SEO     | Family | ⚪ Not started |
 | M5        | Content Collection & Launch     | Family | ⚪ Not started |
 | M6+       | Post-launch Enhancements        | Family | ⚪ Backlog     |
@@ -108,7 +108,7 @@ Before going public and the showcase, Israel's page becomes a "hub" showing what
 From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-achievements.md), FR-42, FR-50 to FR-53).
 
 - [x] Standard tabs for every developer member: Profile | Projects (projects move off the profile); `spaces:` is optional extras only. "Built together" removed from the home page (FR-5, re-assess in M4)
-- [ ] Achievements: content model, `/achievements/` with filters, a page per achievement, the Achievements tab, CV certification story links, header link
+- [x] Achievements: content model, `/achievements/` with filters (shared with Projects), a page per achievement, the Achievements tab for every member, CV certification story links, header link. Plus: the tab bar scrolls with an edge shadow when tabs don't fit, and the header shows just the logo below 480px (it overflowed at 360px)
 
 **Exit:** every member page has Profile | Projects | Achievements; nothing personal on the live site until each member publishes.
 

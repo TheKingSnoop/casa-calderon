@@ -132,6 +132,7 @@ describe("loadContent: valid content", () => {
       members: [],
       projects: [],
       recipes: [],
+      achievements: [],
     });
   });
 

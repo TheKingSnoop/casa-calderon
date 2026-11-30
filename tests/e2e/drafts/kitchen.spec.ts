@@ -10,9 +10,8 @@ test("the profile has tabs, and Kitchen opens the recipe list", async ({
   await expect(tabs.getByRole("link")).toHaveText([
     "Profile",
     "Projects",
+    "Achievements",
     "Kitchen",
-    "Photos",
-    "Training",
   ]);
   await expect(tabs.getByRole("link", { name: "Profile" })).toHaveAttribute(
     "aria-current",
@@ -35,7 +34,7 @@ test("members without the kitchen space have only the standard tabs, and no kitc
   await page.goto("/members/marcy/");
   await expect(
     page.getByRole("navigation", { name: "Marcy's spaces" }).getByRole("link"),
-  ).toHaveText(["Profile", "Projects"]);
+  ).toHaveText(["Profile", "Projects", "Achievements"]);
   const response = await page.goto("/members/marcy/kitchen/");
   expect(response?.status()).toBe(404);
 });
@@ -98,13 +97,11 @@ test("unknown recipes are a 404", async ({ page }) => {
 });
 
 // Fonts render slightly differently per OS (CI on Linux was 2px wider than
-// Windows), so the tabs need real room, not an exact fit.
-test("all hub tabs fit on a 360px phone without scrolling", async ({
-  page,
-}) => {
+// Windows), so fits are measured, never assumed.
+test("the standard three tabs fit on a 360px phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto("/members/israel/");
-  const nav = page.getByRole("navigation", { name: "Israel's spaces" });
+  await page.goto("/members/cristhyan/");
+  const nav = page.getByRole("navigation", { name: "Cristhyan's spaces" });
   const { used, available } = await nav.evaluate((n) => {
     const tabs = [...n.querySelectorAll("li")];
     return {
@@ -115,4 +112,21 @@ test("all hub tabs fit on a 360px phone without scrolling", async ({
     };
   });
   expect(used).toBeLessThanOrEqual(available);
+});
+
+test("with an extra tab, every tab is reachable without the page scrolling sideways", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/members/israel/");
+  const nav = page.getByRole("navigation", { name: "Israel's spaces" });
+  // If the tabs don't fit, the bar scrolls sideways (never the page)
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  // The last tab can still be reached and used
+  await nav.getByRole("link", { name: "Kitchen" }).click();
+  await expect(page).toHaveURL(/\/members\/israel\/kitchen\/$/);
 });

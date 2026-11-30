@@ -13,15 +13,22 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-lg font-semibold tracking-tight"
+          className="flex shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight"
         >
           <Logo size={40} />
-          {siteConfig.name}
+          {/* On small phones the logo alone leads home, so the nav fits; the
+              name stays in the link for screen readers. */}
+          <span className="sr-only whitespace-nowrap min-[480px]:not-sr-only">
+            {siteConfig.name}
+          </span>
         </Link>
-        <div className="flex items-center gap-4">
-          <ul className="flex items-center gap-6 text-sm">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <ul className="flex items-center gap-4 text-sm sm:gap-6">
             <li>
               <NavLink href="/projects/">Projects</NavLink>
+            </li>
+            <li>
+              <NavLink href="/achievements/">Achievements</NavLink>
             </li>
           </ul>
           <ThemeToggle />

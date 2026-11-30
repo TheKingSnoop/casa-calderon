@@ -93,6 +93,7 @@ certifications: # optional
     issuer: Amazon Web Services
     date: 2026-10 # optional
     url: https://www.credly.com/badges/... # optional verification link
+    story: aws-solutions-architect # optional: an achievement telling the story (see "Achievements")
 interests: [Football, Cooking] # "Beyond the code", optional
 ---
 
@@ -110,7 +111,7 @@ building, what you're looking for.
 
 ### Recipes (the Kitchen space)
 
-Every member page has the standard tabs **Profile | Projects** (and soon **Achievements**). You can add optional extra tabs ("spaces") after them, in the order you list them in `spaces:`: `kitchen` (recipes), plus `photos` and `training`, which are "coming soon" pages for now ([ADR-0006](docs/decisions/0006-member-hubs-and-spaces.md), [ADR-0007](docs/decisions/0007-standard-member-tabs-and-achievements.md)). To add a Kitchen:
+Every member page has the standard tabs **Profile | Projects | Achievements**. You can add optional extra tabs ("spaces") after them, in the order you list them in `spaces:`: `kitchen` (recipes), plus `photos` and `training`, which are "coming soon" pages for now ([ADR-0006](docs/decisions/0006-member-hubs-and-spaces.md), [ADR-0007](docs/decisions/0007-standard-member-tabs-and-achievements.md)). To add a Kitchen:
 
 1. Add `spaces: [kitchen]` to your member file.
 2. Add one file per recipe in `content/members/<your-slug>/kitchen/`. The file name becomes the URL, e.g. `korean-meatballs.md` → `/members/<your-slug>/kitchen/korean-meatballs/`.
@@ -145,6 +146,31 @@ An optional story or tip.
 ```
 
 `## Ingredients` and `## Method` are required; they sit side by side on wide screens. Write both units for oven temperatures, e.g. 350°F (175°C). A recipe only appears on the live site when both it **and** your page are published.
+
+### Achievements
+
+Certifications, awards, sporting results, academic milestones: one file each in `content/achievements/`, with the story as the body ([ADR-0007](docs/decisions/0007-standard-member-tabs-and-achievements.md)). They appear on the family page `/achievements/` (filters by member and type), on their own page, and in each member's **Achievements** tab. The file name becomes the URL, e.g. `aws-solutions-architect.md` → `/achievements/aws-solutions-architect/`.
+
+```markdown
+---
+title: AWS Certified Solutions Architect – Associate
+members: [your-slug] # 2+ for a joint achievement, e.g. a team award
+type: certification # certification | award | sport | academic | other
+issuer: Amazon Web Services # optional: the organisation, event or university
+date: 2026-10 # optional: "YYYY-MM"; undated ones are listed last
+summary: One line for the cards # optional, 160 characters max
+url: https://www.credly.com/badges/... # optional: verify it, or see the results
+image: # optional: a medal, certificate or event photo (npm run images)
+  src: /images/your-slug/medal
+  alt: What's in the photo, for screen readers
+published: false
+---
+
+The story: why you did it, what was hard, what's next.
+```
+
+- **Certifications on your CV** stay in your member file (the simple list). To link one to its story, add `story: <achievement-file-name>` to that certification; the build checks that it's one of your certification achievements.
+- **Sporting results** can reveal a club, a town or a regular schedule: share what you're comfortable with, and only use photos with other people in them if they agree.
 
 ### Project template
 

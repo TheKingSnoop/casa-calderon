@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Member, Space } from "@/lib/content";
 
-/** Tabs every developer member has (ADR-0007) */
-export type StandardTab = "profile" | "projects";
+/** Tabs every member has (ADR-0007); Projects only for developer members */
+export type StandardTab = "profile" | "projects" | "achievements";
 
 const SPACE_LABELS: Record<Space, string> = {
   kitchen: "Kitchen",
@@ -11,11 +11,12 @@ const SPACE_LABELS: Record<Space, string> = {
 };
 
 /**
- * Tabs across a member's hub (FR-42, ADR-0006/0007): the standard tabs every
- * developer member has (Profile, Projects), then any optional spaces they've
+ * Tabs across a member's hub (FR-42, ADR-0006/0007): the standard tabs
+ * (Profile, Projects, Achievements), then any optional spaces they've
  * switched on. Real links (each tab is its own page), so they work without
- * JavaScript and can be shared. Hidden when there's only one tab (e.g. a
- * family member without spaces).
+ * JavaScript and can be shared. On narrow screens, when the tabs don't fit,
+ * the bar scrolls sideways and a shadow at the edge hints at more
+ * (.scroll-hint-x in globals.css).
  */
 export function MemberTabs({
   member,
@@ -27,22 +28,27 @@ export function MemberTabs({
   const base = `/members/${member.slug}`;
   const tabs = [
     { id: "profile", label: "Profile", href: `${base}/` },
+    // Family members (kind: family) don't list projects
     ...(member.kind === "core"
       ? [{ id: "projects", label: "Projects", href: `${base}/projects/` }]
       : []),
+    {
+      id: "achievements",
+      label: "Achievements",
+      href: `${base}/achievements/`,
+    },
     ...(member.spaces ?? []).map((space) => ({
       id: space,
       label: SPACE_LABELS[space],
       href: `${base}/${space}/`,
     })),
   ];
-  if (tabs.length < 2) return null;
   const firstName = member.name.split(" ")[0];
 
   return (
     <nav
       aria-label={`${firstName}'s spaces`}
-      className="mt-8 overflow-x-auto border-b border-border"
+      className="scroll-hint-x mt-8 overflow-x-auto border-b border-border"
     >
       <ul className="flex gap-3 sm:gap-6">
         {tabs.map((tab) => {

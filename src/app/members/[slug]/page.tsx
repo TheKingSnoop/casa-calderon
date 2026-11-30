@@ -12,7 +12,12 @@ import {
 import { EmailLink } from "@/components/email-link";
 import { Markdown } from "@/components/markdown";
 import { MemberTabs } from "@/components/member-tabs";
-import { getMember, getMembers, type Member } from "@/lib/content";
+import {
+  getAchievement,
+  getMember,
+  getMembers,
+  type Member,
+} from "@/lib/content";
 import { displayUrl, encodeEmail } from "@/lib/format";
 import { pageTitle } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
@@ -115,7 +120,10 @@ export default async function MemberPage({
 
       {member.certifications && member.certifications.length > 0 && (
         <Section title="Certifications">
-          <CertificationList certifications={member.certifications} />
+          <CertificationList
+            certifications={member.certifications}
+            storyLinks={storyLinks(member)}
+          />
         </Section>
       )}
 
@@ -186,5 +194,16 @@ function MemberLinks({ member }: { member: Member }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Links for certifications whose story (an achievement) is visible */
+function storyLinks(member: Member): Record<string, string> {
+  return Object.fromEntries(
+    (member.certifications ?? []).flatMap((cert) =>
+      cert.story && getAchievement(cert.story)
+        ? [[cert.story, `/achievements/${cert.story}/`]]
+        : [],
+    ),
   );
 }

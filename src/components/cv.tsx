@@ -98,8 +98,15 @@ export function LanguageList({
 
 export function CertificationList({
   certifications,
+  storyLinks = {},
 }: {
   certifications: NonNullable<Member["certifications"]>;
+  /**
+   * Achievement slug → page, for certifications with a visible `story`
+   * (FR-53). A story that isn't published yet gets no link, so the live
+   * site never links to a 404.
+   */
+  storyLinks?: Record<string, string>;
 }) {
   return (
     <ul className="flex flex-col gap-3">
@@ -122,6 +129,18 @@ export function CertificationList({
                   className="text-accent underline underline-offset-2"
                 >
                   Verify<span className="sr-only"> {cert.name}</span>
+                </a>
+              </>
+            )}
+            {cert.story && storyLinks[cert.story] && (
+              <>
+                {" · "}
+                <a
+                  href={storyLinks[cert.story]}
+                  className="text-accent underline underline-offset-2"
+                >
+                  Read the story
+                  <span className="sr-only"> behind {cert.name}</span> →
                 </a>
               </>
             )}
