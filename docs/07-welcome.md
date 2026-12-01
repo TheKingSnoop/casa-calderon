@@ -6,14 +6,14 @@ This is Casa Calderon: our family portfolio. It's a "studio" page for freelance 
 
 ## What's built so far
 
-| Area                      | What it does                                                                                                                                                    |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home page**             | Hero with Israel's photos from Sajama (day in light mode, sunset in dark mode), "What we offer", the team, featured work, "Work with us"                        |
-| **Your member page**      | Tabs: **Profile** (bio, skills, experience timeline, languages, certifications, interests, links, "Download CV" if you add one), **Projects**, **Achievements** |
-| **Projects**              | One page per project, joint projects credit everyone, confidential (NDA) projects show no links; a list with filters by member and type                         |
-| **Achievements**          | Certifications, awards, sport and academic milestones, each with its story; a family page with filters, and a tab on every member page                          |
-| **Member hub** (optional) | Optional extra tabs after the standard ones. Israel's is the pilot: Kitchen (recipe cards). Photos and Training exist as "coming soon" pages, off for now       |
-| **Behind the scenes**     | Static site on AWS (S3 + CloudFront, about $0/month), deployed automatically when a PR is merged, with tests that stop drafts from ever going live              |
+| Area                      | What it does                                                                                                                                                                                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Home page**             | Hero with Israel's photos from Sajama (day in light mode, sunset in dark mode), the team, featured work, "Our story", "Get in contact" (leads to the Contact page: our shared inbox and each of us; "What we offer" is hidden until we're ready for clients) |
+| **Your member page**      | Tabs: **Profile** (bio, skills, experience timeline, languages, certifications, interests, links, "Download CV" if you add one), **Projects**, **Achievements**                                                                                              |
+| **Projects**              | One page per project, joint projects credit everyone, confidential (NDA) projects show no links; a list with filters by member and type                                                                                                                      |
+| **Achievements**          | Certifications, awards, sport and academic milestones, each with its story; a family page with filters, and a tab on every member page                                                                                                                       |
+| **Member hub** (optional) | Optional extra tabs after the standard ones. Israel's is the pilot: Kitchen (recipe cards). Photos and Training exist as "coming soon" pages, off for now                                                                                                    |
+| **Behind the scenes**     | Static site on AWS (S3 + CloudFront, about $0/month), deployed automatically when a PR is merged, with tests that stop drafts from ever going live                                                                                                           |
 
 Israel's hub shows **one** idea of what a member page can be. Yours can be similar, completely different, or just the standard page. It's your call.
 

@@ -122,6 +122,8 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [ ] Israel: the real CV as a web version without the phone number (replaces the placeholder PDF when he publishes), the AI Practitioner date and story, the final bio
 - [ ] **Each member signs off on their own page** (NFR-6)
 - [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
+- [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first
+- [x] Contact, step 1: a `/contact/` page (header link) with the shared inbox `calderons.code@gmail.com` behind "Show email" + Copy, and each member with their LinkedIn. Hidden on the live site until the home page is published
 - [ ] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon"
 
 **Exit:** every member who wants to be on the site has signed off on their own page, and the home page is published (on the CloudFront URL).
@@ -135,6 +137,7 @@ Kept small: what matters for a public launch, not a redesign.
 - [ ] Responsive check from 360px up (NFR-3)
 - [ ] Revisit Dependabot alerts (NFR-7)
 - [ ] Domain in Route 53, ACM certificate, DNS → CloudFront. **The first recurring cost:** about $0.50/month for the hosted zone plus about $10 to $15/year for a .com; needs Israel's OK before anything is bought (Q4)
+- [ ] Contact form, step 2 (API Gateway + Lambda + SES, needs an ADR): send from the custom domain (sending "from" a Gmail address via SES fails Gmail's DMARC checks), with spam protection (honeypot, API throttling, probably Cloudflare Turnstile; not AWS WAF, which costs money)
 - [ ] Privacy-friendly analytics (or CloudFront logs; check the cost first)
 - [ ] Launch 🚀
 
@@ -146,7 +149,6 @@ Kept small: what matters for a public launch, not a redesign.
 - Visual identity (wordmark, palette, typography). The family is happy with the current design (dog-badge logo, Geist, the starter palette) for now; revisit after launch (Q10)
 - AWS access for siblings, Cristhyan first (he knows AWS and can help administer it). Before anyone gets access: their own permission sets (read-only by default, **never admin by default**), and the deferred bootstrap hardening from M1 if they'll deploy infrastructure. Until then Israel alone runs the infrastructure
 - "Ask the family" AI assistant on Amazon Bedrock (AI Practitioner practice)
-- Contact form (API Gateway + Lambda + SES)
 - PR preview environments on AWS
 - CloudWatch monitoring & alarms
 - Optional Dev Container (`.devcontainer/`) for a one-click dev environment, also usable with GitHub Codespaces (Codespaces on org repos bills the org; keep the spending limit at $0). See ADR-0004.

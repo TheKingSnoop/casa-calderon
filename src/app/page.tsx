@@ -32,20 +32,23 @@ export default function HomePage() {
       <Hero collective={collective} />
 
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-20 px-6 py-16">
-        {/* FR-4: what we offer */}
-        <Section id="services" title="What we offer">
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {collective.services.map((service) => (
-              <li
-                key={service.title}
-                className="flex flex-col gap-2 rounded-lg bg-surface p-5"
-              >
-                <h3 className="font-semibold">{service.title}</h3>
-                <p className="text-muted">{service.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
+        {/* FR-4: what we offer. Hidden until we're ready for clients
+            (`showServices` in content/collective.md) */}
+        {collective.showServices && collective.services && (
+          <Section id="services" title="What we offer">
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {collective.services.map((service) => (
+                <li
+                  key={service.title}
+                  className="flex flex-col gap-2 rounded-lg bg-surface p-5"
+                >
+                  <h3 className="font-semibold">{service.title}</h3>
+                  <p className="text-muted">{service.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         {/* FR-2: the team */}
         {team.length > 0 && (
@@ -89,25 +92,19 @@ export default function HomePage() {
           </Section>
         )}
 
-        {/* FR-6: contact. Per member for now; a shared address comes with the domain (M5). */}
-        <Section id="contact" title="Work with us">
+        {/* FR-6: contact. The details live on /contact/ */}
+        <Section id="contact" title="Get in contact">
           {collective.contact && (
             <p className="max-w-2xl text-lg">{collective.contact}</p>
           )}
-          {team.length > 0 && (
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {team.map((member) => (
-                <li key={member.slug}>
-                  <Link
-                    href={`/members/${member.slug}/`}
-                    className="text-accent underline underline-offset-2"
-                  >
-                    Contact {member.name.split(" ")[0]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p>
+            <Link
+              href="/contact/"
+              className="inline-block rounded-md bg-accent px-5 py-2.5 font-medium text-accent-foreground"
+            >
+              Contact us
+            </Link>
+          </p>
         </Section>
       </div>
     </>

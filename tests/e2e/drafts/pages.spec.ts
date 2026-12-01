@@ -9,12 +9,12 @@ test.describe("home page", () => {
       "Casa Calderon",
     );
     const sections = page.getByRole("heading", { level: 2 });
+    // "What we offer" is hidden until we're ready for clients (showServices)
     await expect(sections).toHaveText([
-      "What we offer",
       "Meet the team",
       "Featured work",
       "Our story",
-      "Work with us",
+      "Get in contact",
     ]);
   });
 
@@ -57,13 +57,15 @@ test.describe("home page", () => {
     );
   });
 
-  test("'Work with us' jumps to the contact section", async ({ page }) => {
+  test("'Get in contact' and 'Contact us' lead to the contact page", async ({
+    page,
+  }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Work with us" }).click();
-    await expect(page).toHaveURL(/#contact$/);
-    await expect(
-      page.getByRole("link", { name: "Contact Marcy" }),
-    ).toBeInViewport();
+    await page.getByRole("link", { name: "Get in contact" }).click();
+    await expect(page).toHaveURL(/\/contact\/$/);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Contact us" }).click();
+    await expect(page).toHaveURL(/\/contact\/$/);
   });
 
   test("member cards link to member pages", async ({ page }) => {
@@ -222,6 +224,7 @@ for (const path of [
   "/",
   "/projects/",
   "/achievements/",
+  "/contact/",
   "/members/israel/",
   "/members/israel/kitchen/korean-meatballs/",
   "/achievements/example-joint-achievement/",
@@ -236,6 +239,33 @@ for (const path of [
     ).toBeLessThanOrEqual(360);
   });
 }
+
+// Fonts render a few px wider on Linux (CI) than on Windows, so "just fits"
+// locally can overflow in CI. Demand real spare room instead.
+test("the header has room to spare on a 360px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/achievements/");
+  const spare = await page
+    .getByRole("navigation", { name: "Main" })
+    .evaluate((nav) => {
+      // Flexbox squeezes and spreads the items to fill the bar, so measure
+      // their natural width: no shrinking, packed to the left
+      const style = getComputedStyle(nav);
+      const inner =
+        nav.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      nav.style.justifyContent = "flex-start";
+      for (const child of nav.querySelectorAll<HTMLElement>("*")) {
+        child.style.flexShrink = "0";
+      }
+      const first = nav.firstElementChild!.getBoundingClientRect();
+      const last = nav.lastElementChild!.getBoundingClientRect();
+      return inner - (last.right - first.left);
+    });
+  // Measured 2026-11-30: about 16px spare on Windows, 6px on Linux (CI)
+  expect(spare).toBeGreaterThanOrEqual(4);
+});
 
 test("on small phones the header shows the logo, still named for screen readers", async ({
   page,

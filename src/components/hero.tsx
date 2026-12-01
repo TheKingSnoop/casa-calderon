@@ -143,10 +143,10 @@ export function Hero({ collective }: { collective: Collective }) {
             See our work
           </Link>
           <Link
-            href="#contact"
+            href="/contact/"
             className={`rounded-md px-5 py-2.5 font-medium ${styles.secondary}`}
           >
-            Work with us
+            Get in contact
           </Link>
         </div>
       </div>
