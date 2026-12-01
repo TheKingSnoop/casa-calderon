@@ -49,10 +49,7 @@ export default function ContactPage() {
               >
                 Email us
               </h2>
-              <p className="text-muted">
-                Our shared inbox. All of us read it, so it&apos;s the best way
-                to reach the family.
-              </p>
+              <p className="text-muted">Our shared inbox.</p>
               <p className="text-lg">
                 <EmailLink
                   encoded={encodeEmail(collective.email)}
@@ -72,7 +69,7 @@ export default function ContactPage() {
                 id="team-title"
                 className="text-xl font-semibold tracking-tight"
               >
-                Or one of us
+                The team
               </h2>
               <ul className="flex flex-col divide-y divide-border">
                 {team.map((member) => (

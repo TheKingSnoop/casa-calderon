@@ -17,7 +17,7 @@ services:
 contact: "Reach out to us if you are interested in collaborating or learning more about us."
 # The family's shared inbox, on the Contact page behind a "Show email"
 # button (never written into the HTML). Agreed to be public (2026-11-30).
-email: calderonscode@gmail.com
+email: calderons.code@gmail.com
 # Hero background: Israel's photos of the Bolivian altiplano from Sajama,
 # by day in light mode and at sunset in dark mode. Made with
 # `npm run images` (metadata stripped).
