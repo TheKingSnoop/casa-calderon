@@ -104,7 +104,7 @@ test.describe("member pages", () => {
       "Projects",
     );
     // Project cards are <article>s inside the page's own <article>
-    await expect(page.locator("main article article")).toHaveCount(2);
+    await expect(page.locator("main article article")).toHaveCount(1);
   });
 
   test("Israel's photo replaces his initials on his page and the home page", async ({
@@ -186,34 +186,36 @@ test.describe("member pages", () => {
 
 test.describe("project pages", () => {
   test("credit every member of a joint project", async ({ page }) => {
-    await page.goto("/projects/example-joint-project/");
+    await page.goto("/projects/baby-tracker/");
     await expect(
       page.getByRole("link", { name: "Cristhyan Calderon" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Marcy Calderon" }),
+      page.getByRole("link", { name: "Israel Calderon" }),
     ).toBeVisible();
-    // exact: the title "Example joint project" also contains the words
     await expect(
       page.getByText("Joint project", { exact: true }),
     ).toBeVisible();
   });
 
-  test("confidential projects show the NDA notice and no outside links", async ({
+  test("confidential projects show the NDA notice and no code or demo links", async ({
     page,
   }) => {
-    await page.goto("/projects/example-confidential-project/");
+    await page.goto("/projects/patient-management-system/");
     await expect(
       page.getByText("under a non-disclosure agreement"),
     ).toBeVisible();
-    await expect(page.locator("main a[href^='http']")).toHaveCount(0);
+    // No code or demo links, even if the project lists some
+    await expect(page.getByRole("list", { name: "Project links" })).toHaveCount(
+      0,
+    );
   });
 
   test("URLs without a trailing slash redirect to the canonical one", async ({
     page,
   }) => {
-    await page.goto("/projects/example-joint-project");
-    await expect(page).toHaveURL(/\/projects\/example-joint-project\/$/);
+    await page.goto("/projects/baby-tracker");
+    await expect(page).toHaveURL(/\/projects\/baby-tracker\/$/);
   });
 });
 
@@ -227,7 +229,7 @@ for (const path of [
   "/contact/",
   "/members/israel/",
   "/members/israel/kitchen/korean-meatballs/",
-  "/achievements/example-joint-achievement/",
+  "/achievements/aws-cloud-practitioner/",
 ]) {
   test(`${path} fits a 360px phone without sideways scrolling`, async ({
     page,
@@ -295,7 +297,7 @@ test.describe("keyboard and navigation", () => {
   });
 
   test("the header marks the current section", async ({ page }) => {
-    await page.goto("/projects/example-joint-project/");
+    await page.goto("/projects/baby-tracker/");
     await expect(
       page
         .getByRole("navigation", { name: "Main" })
