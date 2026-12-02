@@ -1,6 +1,6 @@
 import { expect, test } from "../fixtures";
 
-/** /projects/ filters (FR-20): 3 placeholder projects in the drafts build. */
+/** /projects/ filters (FR-20): the 3 projects in the drafts build. */
 
 const status = (page: import("@playwright/test").Page) =>
   page.getByRole("status");
@@ -13,17 +13,17 @@ test("filters by member and keeps the choice in the URL", async ({ page }) => {
 
   await page.getByLabel("Member").selectOption({ label: "Cristhyan Calderon" });
   await expect(page).toHaveURL(/\?member=cristhyan$/);
-  await expect(status(page)).toHaveText("Showing 2 of 3 projects");
-  await expect(cards(page)).toHaveCount(2);
+  await expect(status(page)).toHaveText("Showing 1 of 3 projects");
+  await expect(cards(page)).toHaveCount(1);
 });
 
 test("combines member and type filters", async ({ page }) => {
   await page.goto("/projects/");
-  await page.getByLabel("Member").selectOption("cristhyan");
+  await page.getByLabel("Member").selectOption("israel");
   await page.getByLabel("Type").selectOption("professional");
-  await expect(page).toHaveURL(/\?member=cristhyan&type=professional$/);
+  await expect(page).toHaveURL(/\?member=israel&type=professional$/);
   await expect(cards(page)).toHaveCount(1);
-  await expect(cards(page)).toContainText("Example confidential project");
+  await expect(cards(page)).toContainText("Daire");
 });
 
 test("'Clear filters' shows everything again and cleans the URL", async ({
@@ -37,8 +37,8 @@ test("'Clear filters' shows everything again and cleans the URL", async ({
 });
 
 test("a shared link opens with its filters applied", async ({ page }) => {
-  await page.goto("/projects/?member=marcy");
-  await expect(page.getByLabel("Member")).toHaveValue("marcy");
+  await page.goto("/projects/?member=cristhyan");
+  await expect(page.getByLabel("Member")).toHaveValue("cristhyan");
   await expect(status(page)).toHaveText("Showing 1 of 3 projects");
 });
 
@@ -50,7 +50,7 @@ test("an invalid filter value is ignored", async ({ page }) => {
 test("a link typed without the trailing slash keeps its filters", async ({
   page,
 }) => {
-  await page.goto("/projects?member=marcy");
-  await expect(page).toHaveURL(/\/projects\/\?member=marcy$/);
+  await page.goto("/projects?member=cristhyan");
+  await expect(page).toHaveURL(/\/projects\/\?member=cristhyan$/);
   await expect(status(page)).toHaveText("Showing 1 of 3 projects");
 });
