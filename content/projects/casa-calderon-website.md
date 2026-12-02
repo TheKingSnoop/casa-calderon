@@ -5,7 +5,7 @@ members: [israel]
 type: personal
 date: 2026-11
 published: false
-featured: true
+featured: false
 tech:
   - Next.js
   - TypeScript

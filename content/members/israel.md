@@ -117,8 +117,4 @@ certifications:
 interests: [Cooking, Photography, Gym]
 ---
 
-DRAFT, adapted from my CV:
-
-I'm a software developer with more than three years' experience across cloud infrastructure (AWS, Azure), systems administration and quality assurance. I've delivered solutions for government, healthcare and enterprise clients in the UK and Spain.
-
-I enjoy the parts of a project that keep it running well: CI/CD pipelines, data platforms, and working closely with the people who use what I build. I speak English and Spanish natively, and my French is intermediate and improving.
+I'm a software developer with experience across cloud infrastructure (AWS, Azure), systems administration and quality assurance. I've delivered solutions for government, healthcare and enterprise clients in the UK and Spain.

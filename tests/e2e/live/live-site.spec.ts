@@ -83,13 +83,17 @@ for (const path of [
   });
 }
 
-// Files in public/ are deployed even while their page is a draft, so a real
-// CV (with contact details) must only replace the placeholder when its owner
-// publishes. Update this test in that same PR, on purpose.
-test("Israel's CV file is still the placeholder", async ({ page }) => {
+// Files in public/ are deployed even while their page is a draft, so anyone
+// with the URL can download this CV. Israel signed off on this web version
+// (2026-12-02): no phone number, and his email on purpose. Any other
+// member's real CV needs the same sign-off before it's committed.
+test("Israel's CV is his signed-off web version, not the placeholder", async ({
+  page,
+}) => {
   const pdf = await page.request.get("/files/israel/cv.pdf");
   expect(pdf.status()).toBe(200);
-  expect((await pdf.body()).toString("latin1")).toContain("Placeholder CV");
+  expect(pdf.headers()["content-type"]).toBe("application/pdf");
+  expect((await pdf.body()).toString("latin1")).not.toContain("Placeholder CV");
 });
 
 test("responses carry the production security headers", async ({ page }) => {
