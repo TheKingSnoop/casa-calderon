@@ -18,13 +18,14 @@ contact: "Reach out to us if you are interested in collaborating or learning mor
 # The family's shared inbox, on the Contact page behind a "Show email"
 # button (never written into the HTML). Agreed to be public (2026-11-30).
 email: calderons.code@gmail.com
-# Hero background: Israel's photos of the Bolivian altiplano from Sajama,
-# by day in light mode and at sunset in dark mode. Made with
-# `npm run images` (metadata stripped).
+# Hero background: Israel's photo of a tiled dome in Palermo, Sicily in
+# light mode, and the Bolivian altiplano from Sajama at sunset in dark mode.
+# Made with `npm run images` (metadata stripped).
 cover:
-  src: /images/site/sajama-day
+  src: /images/site/palermo-day
   srcDark: /images/site/sajama-dusk
-  alt: "Snow-capped volcanoes rising above the Bolivian altiplano, seen from Sajama"
+  alt: "A baroque dome tiled in yellow and green zigzags, against blue sky and mountains in Palermo, Sicily"
+  altDark: "Snow-capped volcanoes rising above the Bolivian altiplano at sunset, seen from Sajama"
 ---
 
 _Our roots are in La Paz, and our home is London. Israel and Cristhyan moved to the UK from Bolivia as children in 1997; Marcy and Benjamin were born here. Growing up, we lived between two cultures, and we're proud of both. We still go back to La Paz often, and Israel lived and worked there as an English teacher from 2016 to 2019._

@@ -250,9 +250,10 @@ services: # "What we offer" (optional while hidden), at least one
 contact: Text for "Get in contact" (optional)
 email: our-shared-inbox@example.com # optional: on /contact/, behind "Show email"
 cover: # optional full-width hero photo, made with `npm run images`
-  src: /images/site/sajama-day # base path: no width or extension
+  src: /images/site/palermo-day # base path: no width or extension
   srcDark: /images/site/sajama-dusk # optional: shown in dark mode
   alt: Describe the photo for screen readers
+  altDark: Describe the dark-mode photo # optional: only if it's a different scene
 ---
 
 "Our story" in Markdown.

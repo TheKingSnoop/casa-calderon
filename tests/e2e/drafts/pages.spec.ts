@@ -18,16 +18,17 @@ test.describe("home page", () => {
     ]);
   });
 
-  for (const [scheme, image] of [
-    ["light", "sajama-day"],
-    ["dark", "sajama-dusk"],
+  for (const [scheme, image, alt] of [
+    ["light", "palermo-day", /dome/],
+    ["dark", "sajama-dusk", /volcanoes/],
   ] as const) {
     test(`shows the ${image} cover in ${scheme} mode, in a modern format, with alt text`, async ({
       page,
     }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/");
-      const cover = page.getByRole("img", { name: /volcanoes/ });
+      // Each version has its own description (alt / altDark)
+      const cover = page.getByRole("img", { name: alt });
       await expect(cover).toBeVisible();
       // Actually decoded (not a broken image), the right version for the
       // theme, and AVIF/WebP was chosen
