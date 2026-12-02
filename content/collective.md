@@ -4,16 +4,10 @@
 tagline: "A family of software developers building web apps, APIs and cloud solutions together."
 pitch: "Four siblings. Bolivian roots, London upbringing, and a shared habit of building things. Here's what we've made, what we're into and who we are."
 published: false
-# "What we offer" stays hidden until we're ready for client work. The text
-# below is kept for then; set showServices: true to show it.
+# "What we offer" is off until we're ready for client work (backlog, M6+).
+# To bring it back: list services (title + description) and set
+# showServices: true. See the template in CONTRIBUTING.md.
 showServices: false
-services:
-  - title: Web applications
-    description: "Full-stack web apps, from idea to deployed product."
-  - title: APIs and back ends
-    description: "Placeholder: reliable services and integrations behind your product."
-  - title: Cloud on AWS
-    description: "Placeholder: secure, low-cost infrastructure defined as code."
 contact: "Reach out to us if you are interested in collaborating or learning more about us."
 # The family's shared inbox, on the Contact page behind a "Show email"
 # button (never written into the HTML). Agreed to be public (2026-11-30).
