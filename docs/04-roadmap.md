@@ -119,7 +119,7 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] A "ready to publish" checklist in CONTRIBUTING: what to fill in (profile, CV, projects, achievements), what to leave out (phone, home address), and how sign-off works (each member sets their own `published: true` in their own PR)
 - [x] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone). Plus a guard: `content:check` fails if anything published still has placeholder text
 - [ ] Each member writes their real content (via PR): profile, projects, achievements, and spaces if they want any
-- [ ] Israel: the real CV as a web version without the phone number (replaces the placeholder PDF when he publishes), the AI Practitioner date and story, the final bio
+- [ ] Israel: ~~the real CV as a web version without the phone number~~ (in, signed off 2026-12-02: no phone, email on purpose), ~~the AI Practitioner date and story~~ (plus Cloud Practitioner, both with Cristhyan), ~~real projects~~ (Baby Tracker, a patient management system, this site; the example projects and achievement are gone), the final bio
 - [ ] **Each member signs off on their own page** (NFR-6)
 - [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
 - [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first
