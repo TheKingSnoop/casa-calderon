@@ -111,7 +111,20 @@ export default async function AchievementPage({
         )}
       </header>
 
-      {achievement.image && (
+      {/* A certification's image is its badge: shown small, not as a
+          page-wide photo (a square badge at 720px is overwhelming) */}
+      {achievement.image && achievement.type === "certification" && (
+        <ResponsivePicture
+          src={achievement.image.src}
+          alt={achievement.image.alt}
+          sizes="(min-width: 640px) 192px, 160px"
+          priority
+          className="mt-8 block w-40 sm:w-48"
+          imgClassName="h-auto w-full"
+        />
+      )}
+
+      {achievement.image && achievement.type !== "certification" && (
         <a
           href={fullSizeSrc(achievement.image.src)}
           className="mt-8 block overflow-hidden rounded-xl border border-border"
