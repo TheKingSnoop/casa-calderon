@@ -96,7 +96,7 @@ export function Hero({ collective }: { collective: Collective }) {
               />
               <CoverPicture
                 src={cover.srcDark}
-                alt={cover.alt}
+                alt={cover.altDark ?? cover.alt}
                 className="only-dark"
               />
             </>

@@ -196,6 +196,12 @@ export const collectiveFrontmatterSchema = z
         /** Optional dark-mode version, shown to visitors using dark mode */
         srcDark: imageBasePath.optional(),
         alt: nonEmpty.describe("Describe the photo for screen readers"),
+        /** Describes the dark-mode photo, if it's a different scene from `src` */
+        altDark: nonEmpty.optional(),
+      })
+      .refine((c) => !c.altDark || c.srcDark, {
+        message: "altDark describes srcDark, so add srcDark too",
+        path: ["altDark"],
       })
       .optional(),
     /** Family sign-off: only `true` replaces "Coming soon" on the live site */

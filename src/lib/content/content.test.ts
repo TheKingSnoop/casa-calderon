@@ -495,6 +495,18 @@ describe("collective.md", () => {
     }
   });
 
+  it("only accepts altDark alongside srcDark", () => {
+    const errors = errorsFor({
+      "collective.md": collective.replace(
+        "tagline:",
+        "cover:\n  src: /images/site/day\n  alt: Hills\n  altDark: Hills at night\ntagline:",
+      ),
+    });
+    expect(errors.join("\n")).toMatch(
+      /cover\.altDark: altDark describes srcDark/,
+    );
+  });
+
   it("rejects a cover path with a width or extension, and a missing alt", () => {
     const errors = errorsFor({
       "collective.md": collective.replace(
