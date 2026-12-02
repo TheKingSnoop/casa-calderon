@@ -105,7 +105,7 @@ test.describe("member pages", () => {
       "Projects",
     );
     // Project cards are <article>s inside the page's own <article>
-    await expect(page.locator("main article article")).toHaveCount(1);
+    await expect(page.locator("main article article")).toHaveCount(4);
   });
 
   test("Israel's photo replaces his initials on his page and the home page", async ({
