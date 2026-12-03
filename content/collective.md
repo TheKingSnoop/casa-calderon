@@ -22,8 +22,8 @@ cover:
   altDark: "Snow-capped volcanoes rising above the Bolivian altiplano at sunset, seen from Sajama"
 ---
 
-_Our roots are in La Paz, and our home is London. Israel and Cristhyan moved to the UK from Bolivia as children in 1997; Marcy and Benjamin were born here. Growing up, we lived between two cultures, and we're proud of both. We still go back to La Paz often, and Israel lived and worked there as an English teacher from 2016 to 2019._
+_Our roots are in La Paz, and our home is London. Israel and Cris moved to the UK from Bolivia as children in 1997; Marcy and Benjamin were born here. Growing up, we lived between two cultures, and we're proud of both. We still go back to La Paz often, and Israel lived and worked there as an English teacher from 2016 to 2019._
 
-_In 2021 we noticed something we'd always had in common: we think logically, and we love technology. Learning to code brought the two together. Israel and Marcy started teaching themselves, Cristhyan soon followed, and Benjamin is taking the classic route, with Computer Science at A level and soon at university._
+_In 2021 we noticed something we'd always had in common: we think logically, and we love technology. Learning to code brought the two together. Israel and Marcy started teaching themselves, Cris soon followed, and Benjamin is taking the classic route, with Computer Science at A level and soon at university._
 
 _This site brings together what we've built, learned and achieved, and it lets each of us see what the others are working on. Doing this as a family means complete trust: we support each other, and when one of us wins, we all do._

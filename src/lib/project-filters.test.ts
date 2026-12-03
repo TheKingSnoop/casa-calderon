@@ -8,10 +8,10 @@ import {
 
 const projects = [
   { slug: "site", members: ["israel"], type: "personal" as const },
-  { slug: "joint", members: ["cristhyan", "marcy"], type: "personal" as const },
-  { slug: "nda", members: ["cristhyan"], type: "professional" as const },
+  { slug: "joint", members: ["cris", "marcy"], type: "personal" as const },
+  { slug: "nda", members: ["cris"], type: "professional" as const },
 ];
-const members = ["israel", "cristhyan", "marcy", "benjamin"];
+const members = ["israel", "cris", "marcy", "benjamin"];
 const url = (query: string) => new URLSearchParams(query);
 const slugs = (filters: ProjectFilters) =>
   filterProjects(projects, filters).map((p) => p.slug);
@@ -42,7 +42,7 @@ describe("filterProjects", () => {
   });
 
   it("filters by member, including joint projects", () => {
-    expect(slugs({ member: "cristhyan" })).toEqual(["joint", "nda"]);
+    expect(slugs({ member: "cris" })).toEqual(["joint", "nda"]);
     expect(slugs({ member: "marcy" })).toEqual(["joint"]);
   });
 
@@ -51,7 +51,7 @@ describe("filterProjects", () => {
   });
 
   it("combines member and type", () => {
-    expect(slugs({ member: "cristhyan", type: "personal" })).toEqual(["joint"]);
+    expect(slugs({ member: "cris", type: "personal" })).toEqual(["joint"]);
     expect(slugs({ member: "israel", type: "professional" })).toEqual([]);
   });
 });
@@ -69,7 +69,7 @@ describe("filtersToQuery", () => {
   });
 
   it("round-trips through parseFilters", () => {
-    const filters = { member: "cristhyan", type: "professional" as const };
+    const filters = { member: "cris", type: "professional" as const };
     expect(
       parseFilters(url(filtersToQuery(filters).slice(1)), members),
     ).toEqual(filters);

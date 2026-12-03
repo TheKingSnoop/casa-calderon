@@ -28,7 +28,7 @@ export { expect };
 
 export const MEMBER_NAMES = [
   "Israel Calderon",
-  "Cristhyan Calderon",
+  "Cris Calderon",
   "Marcy Calderon",
   "Benjamin Calderon",
 ];

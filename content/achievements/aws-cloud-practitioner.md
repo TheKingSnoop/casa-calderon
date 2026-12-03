@@ -1,6 +1,6 @@
 ---
 title: AWS Certified Cloud Practitioner
-members: [cristhyan, israel]
+members: [cris, israel]
 type: certification
 issuer: Amazon Web Services
 date: 2026-07

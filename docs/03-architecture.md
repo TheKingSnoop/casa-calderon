@@ -82,7 +82,7 @@ flowchart LR
 ```
 family-portfolio/
 ├─ content/
-│  ├─ members/            # israel.md, cristhyan.md, marcy.md, benjamin.md
+│  ├─ members/            # israel.md, cris.md, marcy.md, benjamin.md
 │  └─ projects/           # one .md file per project
 ├─ public/images/         # avatars, project screenshots
 ├─ src/

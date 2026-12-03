@@ -34,7 +34,7 @@ photos:
 
 ## Method
 
-1. Mix the meat with the dry seasoning and coriander stems, then roll into 35–40 g balls.
+1. Mix the meat with the dry seasoning and coriander stems, then roll into 35-40 g balls.
 2. Fry the meatballs until browned all over.
 3. Transfer them to the oven at 350°F (175°C) for about 10 minutes, depending on how long you fried them.
 4. Make the sauce in the same pan, using the fond (the browned bits left from frying).

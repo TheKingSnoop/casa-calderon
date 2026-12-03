@@ -10,12 +10,12 @@ A shared portfolio website for the Calderon Patiño family. It's part studio pag
 
 ## Members
 
-| Member             | Role                                | Page                 |
-| ------------------ | ----------------------------------- | -------------------- |
-| Israel Calderon    | Full-stack developer · project lead | `/members/israel`    |
-| Cristhyan Calderon | Software engineer                   | `/members/cristhyan` |
-| Marcy Calderon     | Software engineer                   | `/members/marcy`     |
-| Benjamin Calderon  | Incoming CS student                 | `/members/benjamin`  |
+| Member            | Role                                | Page                |
+| ----------------- | ----------------------------------- | ------------------- |
+| Israel Calderon   | Full-stack developer · project lead | `/members/israel`   |
+| Cris Calderon     | Software developer                  | `/members/cris`     |
+| Marcy Calderon    | Software engineer                   | `/members/marcy`    |
+| Benjamin Calderon | Incoming CS student                 | `/members/benjamin` |
 
 Pages for our parents may be added later (see [Roadmap](docs/04-roadmap.md) backlog).
 
@@ -35,7 +35,7 @@ Read these in order if you're new to the project:
 6. [Development Workflow](docs/06-development-workflow.md): editor → commit hook → CI, everyday commands, troubleshooting
 7. [Decision Records](docs/decisions/): why we chose what we chose (ADRs)
 8. [Contributing](CONTRIBUTING.md): workflow, branching, commits, reviews
-9. [Welcome](docs/07-welcome.md): for Cristhyan, Marcy and Benjamin: what's built, your first contribution, publishing
+9. [Welcome](docs/07-welcome.md): for Cris, Marcy and Benjamin: what's built, your first contribution, publishing
 
 ## Getting started
 

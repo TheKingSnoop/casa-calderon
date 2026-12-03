@@ -83,8 +83,8 @@ test.describe("member pages", () => {
   test("every developer member has Profile, Projects and Achievements tabs", async ({
     page,
   }) => {
-    await page.goto("/members/cristhyan/");
-    const tabs = page.getByRole("navigation", { name: "Cristhyan's spaces" });
+    await page.goto("/members/cris/");
+    const tabs = page.getByRole("navigation", { name: "Cris's spaces" });
     await expect(tabs.getByRole("link")).toHaveText([
       "Profile",
       "Projects",
@@ -95,12 +95,12 @@ test.describe("member pages", () => {
   });
 
   test("the Projects tab shows the member's projects", async ({ page }) => {
-    await page.goto("/members/cristhyan/");
+    await page.goto("/members/cris/");
     await page
-      .getByRole("navigation", { name: "Cristhyan's spaces" })
+      .getByRole("navigation", { name: "Cris's spaces" })
       .getByRole("link", { name: "Projects" })
       .click();
-    await expect(page).toHaveURL(/\/members\/cristhyan\/projects\/$/);
+    await expect(page).toHaveURL(/\/members\/cris\/projects\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Projects",
     );
@@ -149,11 +149,11 @@ test.describe("member pages", () => {
     await expect(
       experience.getByRole("heading", { level: 3 }).first(),
     ).toContainText("Volunteer Software Developer");
-    // A graduation has a single date, not "– Present"
+    // A graduation has a single date, not "- Present"
     await expect(
       page.getByRole("list", { name: "Education" }).getByText("Jul 2015"),
     ).toBeVisible();
-    await expect(page.getByText(/– Present/)).toHaveCount(0);
+    await expect(page.getByText(/- Present/)).toHaveCount(0);
   });
 
   test("the CV buttons download and open the PDF", async ({ page }) => {
@@ -189,7 +189,7 @@ test.describe("project pages", () => {
   test("credit every member of a joint project", async ({ page }) => {
     await page.goto("/projects/baby-tracker/");
     await expect(
-      page.getByRole("link", { name: "Cristhyan Calderon" }),
+      page.getByRole("link", { name: "Cris Calderon" }),
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Israel Calderon" }),

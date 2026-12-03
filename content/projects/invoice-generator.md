@@ -1,9 +1,9 @@
 ---
 title: Invoice Generator
 summary: A full-stack web app that streamlines creating, filtering and downloading PDF invoices, stored in AWS S3.
-# A team of 2 developers (Cristhyan's CV): Cristhyan and Israel, matching
+# A team of 2 developers (Cris's CV): Cris and Israel, matching
 # the GitHub contributors (Marcy made 1 commit).
-members: [cristhyan, israel]
+members: [cris, israel]
 type: personal
 # The month the repo was created
 date: 2025-07

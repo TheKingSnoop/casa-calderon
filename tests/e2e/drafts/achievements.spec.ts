@@ -38,8 +38,8 @@ test("filters by type and member, kept in the URL", async ({ page }) => {
   ).toBeVisible();
 
   // A member filter includes joint achievements
-  await page.goto("/achievements/?member=cristhyan");
-  await expect(page.getByLabel("Member")).toHaveValue("cristhyan");
+  await page.goto("/achievements/?member=cris");
+  await expect(page.getByLabel("Member")).toHaveValue("cris");
   await expect(
     page.getByRole("link", { name: "AWS Certified Cloud Practitioner" }),
   ).toBeVisible();
@@ -56,8 +56,8 @@ test("a joint achievement credits every member, linking to their tabs", async ({
     "AWS Certified Cloud Practitioner",
   );
   await expect(page.getByText("Joint", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Cristhyan Calderon" }).click();
-  await expect(page).toHaveURL(/\/members\/cristhyan\/achievements\/$/);
+  await page.getByRole("link", { name: "Cris Calderon" }).click();
+  await expect(page).toHaveURL(/\/members\/cris\/achievements\/$/);
   await expect(
     page.getByRole("link", { name: "AWS Certified Cloud Practitioner" }),
   ).toBeVisible();

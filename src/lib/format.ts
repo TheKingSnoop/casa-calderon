@@ -29,12 +29,12 @@ export function formatDate(isoDate: string): string {
 }
 
 /**
- * ("2024-09", undefined) → "Sep 2024 – Present"
+ * ("2024-09", undefined) → "Sep 2024 - Present"
  * (undefined, "2015-07") → "Jul 2015" (a single date, e.g. a graduation)
  */
 export function formatPeriod(start?: string, end?: string): string {
   if (!start) return end ? formatMonth(end) : "";
-  return `${formatMonth(start)} – ${end ? formatMonth(end) : "Present"}`;
+  return `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`;
 }
 
 /** "Israel Calderon" → "IC"; "Marcy" → "M" */

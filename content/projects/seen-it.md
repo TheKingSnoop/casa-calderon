@@ -1,8 +1,8 @@
 ---
 title: Seen It
 summary: A movie review platform where users create profiles, rate films and interact with community reviews.
-# From the GitHub contributors: Marcy, Cristhyan and Israel. Check before publishing.
-members: [marcy, cristhyan, israel]
+# From the GitHub contributors: Marcy, Cris and Israel. Check before publishing.
+members: [marcy, cris, israel]
 type: personal
 # The month the repo was created
 date: 2023-07

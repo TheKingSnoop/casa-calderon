@@ -18,8 +18,8 @@ describe("formatMonth / formatPeriod", () => {
   });
 
   it("shows 'Present' when there's no end date", () => {
-    expect(formatPeriod("2024-09")).toBe("Sep 2024 – Present");
-    expect(formatPeriod("2024-09", "2025-06")).toBe("Sep 2024 – Jun 2025");
+    expect(formatPeriod("2024-09")).toBe("Sep 2024 - Present");
+    expect(formatPeriod("2024-09", "2025-06")).toBe("Sep 2024 - Jun 2025");
   });
 
   it("formats a full date as 'D Mon YYYY', and a month as 'Mon YYYY'", () => {

@@ -100,8 +100,8 @@ test("unknown recipes are a 404", async ({ page }) => {
 // Windows), so fits are measured, never assumed.
 test("the standard three tabs fit on a 360px phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto("/members/cristhyan/");
-  const nav = page.getByRole("navigation", { name: "Cristhyan's spaces" });
+  await page.goto("/members/cris/");
+  const nav = page.getByRole("navigation", { name: "Cris's spaces" });
   const { used, available } = await nav.evaluate((n) => {
     const tabs = [...n.querySelectorAll("li")];
     return {

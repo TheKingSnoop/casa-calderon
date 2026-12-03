@@ -1,7 +1,7 @@
 ---
 title: Baby Tracker
 summary: "A full-stack web app for logging a newborn's feeds and nappy changes, built in about a week."
-members: [cristhyan, israel]
+members: [cris, israel]
 type: personal
 date: 2026-06
 published: false
@@ -26,7 +26,7 @@ We tried existing apps, but most were bloated with features we didn't need, and 
 
 ### Approach
 
-Israel started on the backend API and Cristhyan on the Angular frontend. By the end we were both working across the whole stack. We gave ourselves a tight deadline: a usable product in days, not weeks.
+Israel started on the backend API and Cris on the Angular frontend. By the end we were both working across the whole stack. We gave ourselves a tight deadline: a usable product in days, not weeks.
 
 **Working with AI, on our terms.** We used GitHub Copilot to move faster, but not from a blank page. First we agreed on a way of working and built the first core features by hand: the project structure, the route and business-logic split, the API response format and the component patterns. Once that foundation was in place, Copilot had clear examples to follow. New features came out consistent with our existing code, so we got the speed without losing control of how the app was organised.
 

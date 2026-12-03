@@ -1,4 +1,4 @@
-# 07 · Welcome, Cristhyan, Marcy and Benjamin
+# 07 · Welcome, Cris, Marcy and Benjamin
 
 This is Casa Calderon: our family portfolio. It's a "studio" page for freelance clients, plus a page for each of us that shows who we are beyond the code. Israel built the foundation (M0 to M3). From here on, it's ours to shape together.
 
@@ -46,4 +46,4 @@ You can't break the live site by accident: `main` only accepts PRs that pass CI,
 - [CONTRIBUTING](../CONTRIBUTING.md): branches, commit messages, templates for members, projects and recipes, adding photos
 - [Development workflow](06-development-workflow.md): everyday commands and troubleshooting
 - [Decision records](decisions/): why things are the way they are
-- **AWS:** Israel handles anything on AWS for now; you don't need access to work on the site, because CI deploys on merge. Access comes later, Cristhyan first.
+- **AWS:** Israel handles anything on AWS for now; you don't need access to work on the site, because CI deploys on merge. Access comes later, Cris first.
