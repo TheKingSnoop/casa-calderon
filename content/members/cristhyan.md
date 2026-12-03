@@ -3,58 +3,87 @@ name: Cristhyan Calderon
 role: Software engineer
 order: 2
 published: false
-# Drafted from Cristhyan's old portfolio (criscalderon.vercel.app) for him
-# to review. His words from that site:
+# From Cristhyan's CV (approved by him, 2026-12-02) and his old portfolio
+# (criscalderon.vercel.app). The tagline is his own words.
 tagline: I build scalable web applications and resilient cloud infrastructure from the ground up.
 links:
   linkedin: https://www.linkedin.com/in/criscalderon
   github: https://github.com/Cristhyan1993
 skills:
   - category: Languages
-    items: [JavaScript, TypeScript, Java, SQL]
+    items: [TypeScript, JavaScript, Java, SQL]
   - category: Frameworks & libraries
     items:
-      [React, Next.js, Angular, Material UI, Tailwind CSS, Express.js, Node.js]
+      [React, Next.js, Angular, Node.js, Express, Tailwind CSS, Material UI]
   - category: Databases
-    items: [MongoDB, MySQL, PostgreSQL]
-  - category: Tools & platforms
-    items: [GitHub, AWS, Figma, Trello, Docker, Postman]
-# PLACEHOLDER: his old site only gives years, so the months below are
-# guesses. Cristhyan: correct them, then delete this comment.
+    items: [PostgreSQL, MySQL, MongoDB]
+  - category: Cloud & tools
+    items:
+      [
+        "AWS (EC2, S3, CloudFormation)",
+        Git,
+        GitHub,
+        Postman,
+        Docker,
+        Figma,
+        Auth0,
+      ]
 experience:
-  - title: Web development courses
-    org: Codecademy
-    kind: education
-    start: 2023-01
-    end: 2024-12
-    summary: Continued to expand my knowledge of technologies and improve my coding skills.
-  - title: Full-stack web development bootcamp
+  - title: Cloud Trainee / Academy Graduate
+    org: Scale Factory
+    kind: work
+    start: 2026-02
+    end: 2026-11
+    location: Leeds, UK
+    highlights:
+      - Designed and deployed highly available cloud infrastructure using AWS CloudFormation (Infrastructure as Code) to replicate deployments across multiple Availability Zones.
+      - Configured AWS Application Load Balancers and Auto Scaling Groups to optimise resource costs and balance performance for a simulated energy consumption web application.
+      - Collaborated in an Agile environment using Git/GitHub workflows to implement CI/CD best practices and scalable application deployments.
+  - title: Retail Associate
+    org: Levi's
+    kind: work
+    start: 2025-03
+    end: 2026-02
+    location: London, UK
+    highlights:
+      - Managed high-volume service during peak shifts, requiring rapid prioritisation, conflict resolution and clear communication with a team of 8 staff members.
+  - title: Software Engineering Trainee
     org: School of Code
     kind: education
     start: 2022-09
     end: 2023-03
-    summary: An intensive full-stack web development bootcamp.
-  - title: Degree in Civil Engineering
+    location: Online
+    highlights:
+      - Collaborated in an Agile team of 4 developers to build and deploy static and dynamic web applications across the full software development lifecycle.
+      - Architected RESTful APIs linked to SQL databases, implementing server-side encryption to securely manage sensitive user data and API keys.
+      - Presented weekly technical demonstrations to non-technical stakeholders, translating backend architecture and metrics into accessible business insights.
+      - Applied Object-Oriented Programming (OOP) principles to build an interactive restaurant menu service with robust error handling.
+  # PLACEHOLDER: his CV only gives the year (2016), so the month is a guess.
+  # Cristhyan: correct it, then delete this comment.
+  - title: BEng Civil Engineering
     org: Loughborough University
     kind: education
-    start: 2013-09
     end: 2016-07
     location: Loughborough, UK
 certifications:
-  - name: AWS Certified Solutions Architect
+  - name: AWS Certified Solutions Architect – Associate
     issuer: Amazon Web Services
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
+    date: 2026-07
     story: aws-cloud-practitioner # content/achievements/aws-cloud-practitioner.md
   - name: AWS Certified AI Practitioner
     issuer: Amazon Web Services
+    date: 2026-10
     story: aws-ai-practitioner # content/achievements/aws-ai-practitioner.md
+  - name: Full-Stack Engineer Certificate
+    issuer: Codecademy
 ---
 
-DRAFT for Cristhyan to review, from his old portfolio (criscalderon.vercel.app):
+DRAFT for Cristhyan to review, from his CV and old portfolio:
 
-I'm a full-stack web developer who builds scalable web applications and the cloud infrastructure they run on.
+I'm a full-stack engineer who builds scalable web applications and the cloud infrastructure they run on.
 
-I came to software from Civil Engineering, which I studied at Loughborough University. I then completed the School of Code full-stack bootcamp and kept building my skills through Codecademy. That engineering background shapes how I work: I take a structured, systems-level approach, aiming for clean code and reliable architectures deployed with Infrastructure as Code.
+I came to software from Civil Engineering: I graduated from Loughborough University with a BEng, then completed the School of Code bootcamp and Codecademy's Full-Stack Engineer certificate. Most recently I completed Scale Factory's cloud academy in Leeds, designing highly available AWS infrastructure with CloudFormation.
 
-I hold three AWS certifications: Solutions Architect, Cloud Practitioner and AI Practitioner.
+That engineering background shapes how I work: I take a structured, systems-level approach, aiming for clean code, reliable REST APIs and responsive UIs in TypeScript, React and Node.js, deployed with Infrastructure as Code. I hold three AWS certifications: Solutions Architect Associate, Cloud Practitioner and AI Practitioner.
