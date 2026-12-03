@@ -120,9 +120,10 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone). Plus a guard: `content:check` fails if anything published still has placeholder text
 - [ ] Each member writes their real content (via PR): profile, projects, achievements, and spaces if they want any
 - [ ] Israel: ~~the real CV as a web version without the phone number~~ (in, signed off 2026-12-02: no phone, email on purpose), ~~the AI Practitioner date and story~~ (plus Cloud Practitioner, both with Cristhyan), ~~real projects~~ (Baby Tracker, a patient management system, this site; the example projects and achievement are gone), the final bio
+- [ ] Cristhyan: profile drafted from his CV and old portfolio (logo as avatar for now); still to do: review the bio, the Loughborough month, project write-ups, and a web version of his CV to view and download, like Israel's
 - [ ] **Each member signs off on their own page** (NFR-6)
 - [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
-- [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first
+- [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first. Its draft services were removed on 2026-12-02 so they don't block publishing (now in the backlog)
 - [x] Contact, step 1: a `/contact/` page (header link) with the shared inbox `calderons.code@gmail.com` behind "Show email" + Copy, and each member with their LinkedIn. Hidden on the live site until the home page is published
 - [ ] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon"
 
@@ -146,6 +147,7 @@ Kept small: what matters for a public launch, not a redesign.
 ### M6+: Backlog (unprioritised)
 
 - Parent pages (`kind: "family"`)
+- "What we offer" (FR-4), when we're ready for client work: write the services together, then set `showServices: true` in `content/collective.md`. The page code is still in place
 - Visual identity (wordmark, palette, typography). The family is happy with the current design (dog-badge logo, Geist, the starter palette) for now; revisit after launch (Q10)
 - AWS access for siblings, Cristhyan first (he knows AWS and can help administer it). Before anyone gets access: their own permission sets (read-only by default, **never admin by default**), and the deferred bootstrap hardening from M1 if they'll deploy infrastructure. Until then Israel alone runs the infrastructure
 - "Ask the family" AI assistant on Amazon Bedrock (AI Practitioner practice)
