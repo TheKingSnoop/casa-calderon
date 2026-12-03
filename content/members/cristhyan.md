@@ -1,10 +1,12 @@
 ---
 name: Cristhyan Calderon
-role: Software engineer
+role: Software developer
 order: 2
 published: false
 # From Cristhyan's CV (approved by him, 2026-12-02) and his old portfolio
 # (criscalderon.vercel.app). The tagline is his own words.
+# His logo on a dark circle, made with npm run images (no metadata)
+avatar: /images/cristhyan/avatar-640.webp
 tagline: I build scalable web applications and resilient cloud infrastructure from the ground up.
 links:
   linkedin: https://www.linkedin.com/in/criscalderon
