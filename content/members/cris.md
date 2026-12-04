@@ -1,12 +1,12 @@
 ---
-name: Cristhyan Calderon
+name: Cris Calderon
 role: Software developer
 order: 2
 published: false
-# From Cristhyan's CV (approved by him, 2026-12-02) and his old portfolio
+# From Cris's CV (approved by him, 2026-12-02) and his old portfolio
 # (criscalderon.vercel.app). The tagline is his own words.
 # His logo on a dark circle, made with npm run images (no metadata)
-avatar: /images/cristhyan/avatar-640.webp
+avatar: /images/cris/avatar-640.webp
 tagline: I build scalable web applications and resilient cloud infrastructure from the ground up.
 links:
   linkedin: https://www.linkedin.com/in/criscalderon
@@ -61,14 +61,14 @@ experience:
       - Presented weekly technical demonstrations to non-technical stakeholders, translating backend architecture and metrics into accessible business insights.
       - Applied Object-Oriented Programming (OOP) principles to build an interactive restaurant menu service with robust error handling.
   # PLACEHOLDER: his CV only gives the year (2016), so the month is a guess.
-  # Cristhyan: correct it, then delete this comment.
+  # Cris: correct it, then delete this comment.
   - title: BEng Civil Engineering
     org: Loughborough University
     kind: education
     end: 2016-07
     location: Loughborough, UK
 certifications:
-  - name: AWS Certified Solutions Architect – Associate
+  - name: AWS Certified Solutions Architect - Associate
     issuer: Amazon Web Services
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
@@ -82,7 +82,7 @@ certifications:
     issuer: Codecademy
 ---
 
-DRAFT for Cristhyan to review, from his CV and old portfolio:
+DRAFT for Cris to review, from his CV and old portfolio:
 
 I'm a full-stack engineer who builds scalable web applications and the cloud infrastructure they run on.
 

@@ -1,6 +1,6 @@
 ---
 title: AWS Certified AI Practitioner
-members: [israel, cristhyan]
+members: [israel, cris]
 type: certification
 issuer: Amazon Web Services
 date: 2026-10

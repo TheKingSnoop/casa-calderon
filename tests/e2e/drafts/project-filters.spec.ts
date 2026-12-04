@@ -11,8 +11,8 @@ test("filters by member and keeps the choice in the URL", async ({ page }) => {
   await page.goto("/projects/");
   await expect(status(page)).toHaveText("Showing 6 of 6 projects");
 
-  await page.getByLabel("Member").selectOption({ label: "Cristhyan Calderon" });
-  await expect(page).toHaveURL(/\?member=cristhyan$/);
+  await page.getByLabel("Member").selectOption({ label: "Cris Calderon" });
+  await expect(page).toHaveURL(/\?member=cris$/);
   await expect(status(page)).toHaveText("Showing 4 of 6 projects");
   await expect(cards(page)).toHaveCount(4);
 });
@@ -37,8 +37,8 @@ test("'Clear filters' shows everything again and cleans the URL", async ({
 });
 
 test("a shared link opens with its filters applied", async ({ page }) => {
-  await page.goto("/projects/?member=cristhyan");
-  await expect(page.getByLabel("Member")).toHaveValue("cristhyan");
+  await page.goto("/projects/?member=cris");
+  await expect(page.getByLabel("Member")).toHaveValue("cris");
   await expect(status(page)).toHaveText("Showing 4 of 6 projects");
 });
 
@@ -50,7 +50,7 @@ test("an invalid filter value is ignored", async ({ page }) => {
 test("a link typed without the trailing slash keeps its filters", async ({
   page,
 }) => {
-  await page.goto("/projects?member=cristhyan");
-  await expect(page).toHaveURL(/\/projects\/\?member=cristhyan$/);
+  await page.goto("/projects?member=cris");
+  await expect(page).toHaveURL(/\/projects\/\?member=cris$/);
   await expect(status(page)).toHaveText("Showing 4 of 6 projects");
 });

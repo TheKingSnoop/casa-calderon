@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-30
-- **Deciders:** Israel, Cristhyan, Marcy, Benjamin (sibling showcase feedback)
+- **Deciders:** Israel, Cris, Marcy, Benjamin (sibling showcase feedback)
 - **Amends:** [ADR-0006](0006-member-hubs-and-spaces.md) (Projects is no longer an optional space)
 
 ## Context

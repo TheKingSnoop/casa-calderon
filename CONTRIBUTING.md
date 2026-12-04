@@ -7,7 +7,7 @@ How we work together on this repo.
 - **Phase 1 (M0 to M3): solo build.** Israel builds the foundation alone. The workflow below still applies (branches, PRs, CI), so it's habit before others join. Israel can merge his own PRs once CI passes.
 - **Public since 2026-11-26.** The repo is public, and the **"Protect main"** ruleset enforces it: changes to `main` go through a PR, and the three CI checks (verify, infra, end-to-end) must pass. Force-pushes and deleting `main` are blocked. Repo admins can bypass in an emergency, and GitHub records it when they do. Secret scanning with push protection blocks pushes that contain keys or tokens.
 - **Everything you commit is public and permanent,** including old commits. Check what you stage, never commit photos of people without their consent, and read "Adding photos" before adding any image.
-- **Phase 2 (M4 onward): family contributors.** After the showcase at the end of M3, Cristhyan, Marcy and Benjamin are invited to the repo and the review rules below apply in full.
+- **Phase 2 (M4 onward): family contributors.** After the showcase at the end of M3, Cris, Marcy and Benjamin are invited to the repo and the review rules below apply in full.
 
 ## Workflow
 
@@ -41,7 +41,7 @@ docs: update roadmap for M2
 
 Everything about you lives in plain Markdown files. You don't need to touch any app code. The rules are enforced by [`src/lib/content/schema.ts`](src/lib/content/schema.ts), and `npm run content:check` tells you exactly what's wrong and where.
 
-- **Your profile:** `content/members/<your-slug>.md` (`israel`, `cristhyan`, `marcy`, `benjamin`). The file name is your URL: `/members/<your-slug>/`.
+- **Your profile:** `content/members/<your-slug>.md` (`israel`, `cris`, `marcy`, `benjamin`). The file name is your URL: `/members/<your-slug>/`.
 - **A project:** `content/projects/<project-slug>.md` (lowercase letters, numbers, hyphens). List every contributor's slug in `members`.
 - **Images:** always prepare photos with `npm run images` (see "Adding photos" below). Every image needs meaningful `alt` text.
 - **Check your work:** `npm run content:check` (fast), or `npm run dev` to see it in the browser. Drafts are visible locally with a "Draft" badge.
@@ -117,7 +117,7 @@ languages: # optional
   - name: Spanish
     level: Native
 certifications: # optional
-  - name: AWS Certified Solutions Architect – Associate
+  - name: AWS Certified Solutions Architect - Associate
     issuer: Amazon Web Services
     date: 2026-10 # optional
     url: https://www.credly.com/badges/... # optional verification link
@@ -181,7 +181,7 @@ Certifications, awards, sporting results, academic milestones: one file each in 
 
 ```markdown
 ---
-title: AWS Certified Solutions Architect – Associate
+title: AWS Certified Solutions Architect - Associate
 members: [your-slug] # 2+ for a joint achievement, e.g. a team award
 type: certification # certification | award | sport | academic | other
 issuer: Amazon Web Services # optional: the organisation, event or university
