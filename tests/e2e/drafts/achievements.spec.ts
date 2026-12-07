@@ -17,7 +17,7 @@ test("the header links to the achievements page, grouped by year", async ({
   // Grouped by year (undated ones would come last)
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["2026"]);
   await expect(page.getByRole("status")).toHaveText(
-    "Showing 2 of 2 achievements",
+    "Showing 3 of 3 achievements",
   );
 });
 
@@ -26,12 +26,12 @@ test("filters by type and member, kept in the URL", async ({ page }) => {
   await page.getByLabel("Type").selectOption("sport");
   await expect(page).toHaveURL(/\?type=sport$/);
   await expect(page.getByRole("status")).toHaveText(
-    "Showing 0 of 2 achievements",
+    "Showing 0 of 3 achievements",
   );
   await page.getByLabel("Type").selectOption("certification");
   await expect(page).toHaveURL(/\?type=certification$/);
   await expect(page.getByRole("status")).toHaveText(
-    "Showing 2 of 2 achievements",
+    "Showing 2 of 3 achievements",
   );
   await expect(
     page.getByRole("link", { name: "AWS Certified AI Practitioner" }),
@@ -44,7 +44,7 @@ test("filters by type and member, kept in the URL", async ({ page }) => {
     page.getByRole("link", { name: "AWS Certified Cloud Practitioner" }),
   ).toBeVisible();
   await expect(page.getByRole("status")).toHaveText(
-    "Showing 2 of 2 achievements",
+    "Showing 2 of 3 achievements",
   );
 });
 
@@ -80,14 +80,14 @@ test("a certification on the CV links to its story", async ({ page }) => {
 test("every member has an Achievements tab, with an empty state", async ({
   page,
 }) => {
-  await page.goto("/members/benjamin/");
+  await page.goto("/members/marcy/");
   await page
-    .getByRole("navigation", { name: "Benjamin's spaces" })
+    .getByRole("navigation", { name: "Marcy's spaces" })
     .getByRole("link", { name: "Achievements" })
     .click();
-  await expect(page).toHaveURL(/\/members\/benjamin\/achievements\/$/);
+  await expect(page).toHaveURL(/\/members\/marcy\/achievements\/$/);
   await expect(
-    page.getByText("No achievements listed yet. Benjamin is working on it."),
+    page.getByText("No achievements listed yet. Marcy is working on it."),
   ).toBeVisible();
 });
 

@@ -1,6 +1,6 @@
 import { expect, test } from "../fixtures";
 
-/** /projects/ filters (FR-20): the 6 projects in the drafts build. */
+/** /projects/ filters (FR-20): the 9 projects in the drafts build. */
 
 const status = (page: import("@playwright/test").Page) =>
   page.getByRole("status");
@@ -9,11 +9,11 @@ const cards = (page: import("@playwright/test").Page) =>
 
 test("filters by member and keeps the choice in the URL", async ({ page }) => {
   await page.goto("/projects/");
-  await expect(status(page)).toHaveText("Showing 6 of 6 projects");
+  await expect(status(page)).toHaveText("Showing 9 of 9 projects");
 
   await page.getByLabel("Member").selectOption({ label: "Cris Calderon" });
   await expect(page).toHaveURL(/\?member=cris$/);
-  await expect(status(page)).toHaveText("Showing 4 of 6 projects");
+  await expect(status(page)).toHaveText("Showing 4 of 9 projects");
   await expect(cards(page)).toHaveCount(4);
 });
 
@@ -33,18 +33,18 @@ test("'Clear filters' shows everything again and cleans the URL", async ({
   await expect(cards(page)).toHaveCount(1);
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
-  await expect(cards(page)).toHaveCount(6);
+  await expect(cards(page)).toHaveCount(9);
 });
 
 test("a shared link opens with its filters applied", async ({ page }) => {
   await page.goto("/projects/?member=cris");
   await expect(page.getByLabel("Member")).toHaveValue("cris");
-  await expect(status(page)).toHaveText("Showing 4 of 6 projects");
+  await expect(status(page)).toHaveText("Showing 4 of 9 projects");
 });
 
 test("an invalid filter value is ignored", async ({ page }) => {
   await page.goto("/projects/?member=nobody&type=secret");
-  await expect(status(page)).toHaveText("Showing 6 of 6 projects");
+  await expect(status(page)).toHaveText("Showing 9 of 9 projects");
 });
 
 test("a link typed without the trailing slash keeps its filters", async ({
@@ -52,5 +52,5 @@ test("a link typed without the trailing slash keeps its filters", async ({
 }) => {
   await page.goto("/projects?member=cris");
   await expect(page).toHaveURL(/\/projects\/\?member=cris$/);
-  await expect(status(page)).toHaveText("Showing 4 of 6 projects");
+  await expect(status(page)).toHaveText("Showing 4 of 9 projects");
 });
