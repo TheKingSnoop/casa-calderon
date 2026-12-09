@@ -120,7 +120,10 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone). Plus a guard: `content:check` fails if anything published still has placeholder text
 - [ ] Each member writes their real content (via PR): profile, projects, achievements, and spaces if they want any
 - [ ] Israel: ~~the real CV as a web version without the phone number~~ (in, signed off 2026-12-02: no phone, email on purpose), ~~the AI Practitioner date and story~~ (plus Cloud Practitioner, both with Cris), ~~real projects~~ (Baby Tracker, a patient management system, this site; the example projects and achievement are gone), the final bio
-- [ ] Cris: profile drafted from his CV and old portfolio (logo as avatar for now); still to do: review the bio, the Loughborough month, project write-ups, and a web version of his CV to view and download, like Israel's
+- [ ] Cris: profile drafted from his CV and old portfolio (logo as avatar for now), ~~review the bio~~ and ~~the Loughborough month~~ (approved 2026-12-09), ~~Seen It and Invoice Generator write-ups~~; still to do: the my-GMZ write-up, and a web version of his CV to view and download, like Israel's
+- [x] Marcy: profile from her consultant profile, approved 2026-12-09 (initials instead of an avatar for now, by choice)
+- [ ] Benjamin: profile, three projects and the Maths Challenge achievement drafted from his personal statement; waiting for his review (dates, tools, avatar)
+- [x] New logo (2026-12-09, family decision): Israel's cauldron with a rubber duck and bubbles replaces the dog badge, with a simplified small version for the header and browser tab
 - [ ] **Each member signs off on their own page** (NFR-6)
 - [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
 - [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first. Its draft services were removed on 2026-12-02 so they don't block publishing (now in the backlog)
@@ -148,7 +151,7 @@ Kept small: what matters for a public launch, not a redesign.
 
 - Parent pages (`kind: "family"`)
 - "What we offer" (FR-4), when we're ready for client work: write the services together, then set `showServices: true` in `content/collective.md`. The page code is still in place
-- Visual identity (wordmark, palette, typography). The family is happy with the current design (dog-badge logo, Geist, the starter palette) for now; revisit after launch (Q10)
+- Visual identity (wordmark, palette, typography). The family is happy with the current design (Geist, the starter palette) for now; the logo changed to the cauldron on 2026-12-09; revisit after launch (Q10)
 - AWS access for siblings, Cris first (he knows AWS and can help administer it). Before anyone gets access: their own permission sets (read-only by default, **never admin by default**), and the deferred bootstrap hardening from M1 if they'll deploy infrastructure. Until then Israel alone runs the infrastructure
 - "Ask the family" AI assistant on Amazon Bedrock (AI Practitioner practice)
 - PR preview environments on AWS

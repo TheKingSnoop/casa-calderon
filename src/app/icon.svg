@@ -1,21 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 30 150 150" fill="none" stroke-linejoin="round" stroke-linecap="round">
-  <!-- Casa Calderon browser tab icon: small-size variant of the dog badge
-       (original: assets/logo/logo-badge.svg; site version: src/components/logo.tsx).
-       At 16-32px the facet lines merge into a blob, so this keeps only the
-       head outline, tongue, eyes and nose, with heavier lines, and drops the circle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="266 340 476 476" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Casa Calderon browser tab icon: the small version of the cauldron logo
+       (original: assets/logo/logo-cauldron.svg; site version and the same
+       drawing: src/components/logo.tsx, LogoSmall). At 16-32px the original's
+       thin lines and bubbles blur, so this is a bolder, simplified redraw. -->
   <style>
     .line { stroke: #171717; }
-    .solid { fill: #171717; stroke: #171717; }
+    .solid { fill: #171717; }
     @media (prefers-color-scheme: dark) {
       .line { stroke: #ededed; }
-      .solid { fill: #ededed; stroke: #ededed; }
+      .solid { fill: #ededed; }
     }
   </style>
-  <g transform="translate(100 104) scale(0.78) translate(-100 -107)">
-    <polygon class="line" stroke-width="7" points="100,18 110,31 126,26 142,33 160,34 174,50 164,78 150,60 153,86 165,101 151,108 159,127 145,133 149,154 134,158 137,174 123,166 119,150 81,150 77,166 63,174 66,158 51,154 55,133 41,127 49,108 35,101 47,86 50,60 36,78 26,50 40,34 58,33 74,26 90,31"/>
-    <polyline class="line" stroke-width="7" points="119,150 121,180 113,194 100,198 87,194 79,180 81,150"/>
-    <polygon class="solid" stroke-width="4" points="110,76 121,68 135,75 121,82"/>
-    <polygon class="solid" stroke-width="4" points="90,76 79,68 65,75 79,82"/>
-    <polygon class="solid" stroke-width="4" points="84,96 116,96 124,108 112,123 88,123 76,108"/>
-  </g>
+  <circle class="line" cx="602" cy="392" r="32" stroke-width="24"/>
+  <path class="solid" d="M428 402 L392 414 L426 426 Z"/>
+  <circle class="solid" cx="454" cy="410" r="29"/>
+  <path class="solid" d="M410 482 C408 454 428 438 454 438 C474 438 484 448 502 446 C514 444 520 432 528 430 C538 448 540 470 536 482 Z"/>
+  <rect class="solid" x="302" y="478" width="404" height="40" rx="20"/>
+  <path class="line" stroke-width="30" d="M350 518 C308 585 304 696 372 752 C440 804 568 804 636 752 C704 696 700 585 658 518"/>
+  <path class="line" stroke-width="22" d="M326 568 C292 566 290 614 324 618"/>
+  <path class="line" stroke-width="22" d="M682 568 C716 566 718 614 684 618"/>
+  <path class="line" stroke-width="28" d="M400 778 L392 800"/>
+  <path class="line" stroke-width="28" d="M608 778 L616 800"/>
 </svg>

@@ -6,10 +6,10 @@ import { Logo } from "./logo";
 import { ResponsivePicture } from "./responsive-picture";
 
 /**
- * Logo above the site name in the hero. Off for now (Israel: cleaner
- * without it); set to true to bring it back. The header logo is unaffected.
+ * Logo above the site name in the hero (the full cauldron drawing at 72px).
+ * Set to false to hide it; the header logo is unaffected.
  */
-const SHOW_HERO_LOGO = false;
+const SHOW_HERO_LOGO = true;
 
 /** One full-width cover image (see ResponsivePicture) */
 function CoverPicture({
@@ -120,9 +120,6 @@ export function Hero({ collective }: { collective: Collective }) {
           <Logo
             size={72}
             className={style === "photo" ? "text-white" : "text-foreground"}
-            // White logo on a dark photo: its eye highlights go dark. Otherwise
-            // the default (page background) matches whatever is behind it.
-            highlight={style === "photo" ? "#111111" : undefined}
           />
         )}
         <h1

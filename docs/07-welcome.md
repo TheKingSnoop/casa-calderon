@@ -38,7 +38,7 @@ You can't break the live site by accident: `main` only accepts PRs that pass CI,
 
 1. **The home page text:** the tagline, the pitch, the services we offer, and "Our story". Israel has drafted the tagline and pitch.
 2. **How clients contact us:** each person on their own page for now, or a shared address once we have a domain (M5).
-3. **The look:** the logo is Israel's dog badge, and the font is Geist. We agreed to keep the current design for now and revisit it after launch.
+3. **The look:** the logo is Israel's cauldron with a rubber duck (it replaced his dog badge on 2026-12-09), and the font is Geist. We agreed to keep the current design for now and revisit it after launch.
 4. **Who does what next:** see the [Roadmap](04-roadmap.md). M4 is our real content and publishing our pages; M5 is accessibility, SEO and the launch on our own domain.
 
 ## Where to find things
