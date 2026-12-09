@@ -1,96 +1,104 @@
+import type { SVGProps } from "react";
+import { CAULDRON_PATH } from "./logo-path";
+
 /**
- * Casa Calderon logo: the geometric dog badge.
- * Source of truth (unchanged original): assets/logo/logo-badge.svg
+ * Casa Calderon logo: a cauldron (a nod to "Calderon") with a rubber duck
+ * and bubbles, traced by Israel. The family chose it on 2026-12-09, replacing
+ * the geometric dog badge.
+ * Source of truth (unchanged original): assets/logo/logo-cauldron.svg
  *
- * Differences from the original file, for use on the site:
- * - viewBox "0 4 200 200": square and centred on the circle (the original
- *   is 200×208, which left the badge slightly off-centre in a square box).
- * - Lines keep a fixed pixel width at any size (`non-scaling-stroke`), so
- *   the detail stays visible at 40px in the header instead of fading to
- *   ~0.25px lines.
- * - Colour follows the surrounding text (`currentColor`), so it works in
- *   light mode, dark mode and on the cover photo. The eye highlights use
- *   `highlight` (default: the page background).
+ * Two versions, picked by size:
+ * - Full (64px and up): the original path, cropped close to the drawing.
+ *   It's taller than wide, so it keeps its own width at the given height.
+ * - Small (under 64px, e.g. the 40px header): a simplified, bolder redraw
+ *   (pot, rim, handles, legs, duck and one bubble). At small sizes the
+ *   original's thin lines, eye and four bubbles blur into specks.
  *
- * The browser tab icon (src/app/icon.svg) is a simplified small-size
- * variant of the same dog; update both together if the logo changes.
+ * Colour follows the surrounding text (`currentColor`), so it works in light
+ * mode, dark mode and on the cover photo. The original's holes (evenodd)
+ * show whatever is behind it, so no background colour is needed.
+ *
+ * The browser tab icon (src/app/icon.svg) is the small version with its own
+ * theme colours; update it too if the logo changes.
  *
  * Decorative: it always sits next to the site name, so screen readers skip it.
  */
 export function Logo({
   size = 40,
   className,
-  highlight = "var(--background)",
 }: {
+  /** Height in pixels (and width, for the small square version) */
   size?: number;
   className?: string;
-  /** Colour of the eye highlights, usually whatever is behind the logo */
-  highlight?: string;
 }) {
-  // Thin lines read as detail when large; a little heavier when small.
-  const stroke = size >= 100 ? 1.75 : size >= 48 ? 1.35 : 1.15;
+  const common = {
+    "aria-hidden": true,
+    focusable: false,
+    className,
+    "data-logo": "cauldron",
+  } as const;
+
+  if (size >= 64) {
+    return (
+      <svg
+        {...common}
+        viewBox="278 212 452 600"
+        height={size}
+        width={Math.round((size * 452) / 600)}
+      >
+        <path fill="currentColor" fillRule="evenodd" d={CAULDRON_PATH} />
+      </svg>
+    );
+  }
+
+  return <LogoSmall {...common} size={size} />;
+}
+
+/** The simplified version; keep in step with src/app/icon.svg */
+function LogoSmall({
+  size,
+  ...rest
+}: { size: number } & SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 4 200 200"
+      {...rest}
+      viewBox="266 340 476 476"
       width={size}
       height={size}
-      aria-hidden="true"
-      focusable="false"
-      className={`${className ?? ""} [&_*]:[vector-effect:non-scaling-stroke]`}
-      data-logo="dog-badge"
       fill="none"
       stroke="currentColor"
-      strokeWidth={stroke}
-      strokeLinejoin="round"
       strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <circle cx="100" cy="104" r="94" />
-      <g transform="translate(100 104) scale(0.78) translate(-100 -107)">
-        <polygon points="100,18 110,31 126,26 142,33 160,34 174,50 164,78 150,60 153,86 165,101 151,108 159,127 145,133 149,154 134,158 137,174 123,166 119,150 81,150 77,166 63,174 66,158 51,154 55,133 41,127 49,108 35,101 47,86 50,60 36,78 26,50 40,34 58,33 74,26 90,31" />
-        <polyline points="119,150 121,180 113,194 100,198 87,194 79,180 81,150" />
-        <line x1="100" y1="158" x2="100" y2="180" />
-        {/* right side of the face */}
-        <line x1="110" y1="31" x2="100" y2="42" />
-        <line x1="100" y1="42" x2="105" y2="63" />
-        <line x1="126" y1="26" x2="133" y2="50" />
-        <line x1="142" y1="33" x2="150" y2="60" />
-        <line x1="150" y1="60" x2="140" y2="63" />
-        <line x1="135" y1="75" x2="153" y2="86" />
-        <line x1="110" y1="76" x2="116" y2="96" />
-        <line x1="135" y1="75" x2="124" y2="108" />
-        <line x1="124" y1="108" x2="151" y2="108" />
-        <line x1="124" y1="108" x2="145" y2="133" />
-        <line x1="145" y1="133" x2="119" y2="150" />
-        <line x1="134" y1="158" x2="119" y2="150" />
-        <polyline points="105,63 113,53 121,60 133,50 140,63" />
-        <polygon points="110,76 121,68 135,75 121,82" fill="currentColor" />
-        <polygon points="119,72 124,70 121,75" fill={highlight} stroke="none" />
-        <line x1="100" y1="136" x2="119" y2="150" />
-        {/* left side of the face */}
-        <line x1="90" y1="31" x2="100" y2="42" />
-        <line x1="100" y1="42" x2="95" y2="63" />
-        <line x1="74" y1="26" x2="67" y2="50" />
-        <line x1="58" y1="33" x2="50" y2="60" />
-        <line x1="50" y1="60" x2="60" y2="63" />
-        <line x1="65" y1="75" x2="47" y2="86" />
-        <line x1="90" y1="76" x2="84" y2="96" />
-        <line x1="65" y1="75" x2="76" y2="108" />
-        <line x1="76" y1="108" x2="49" y2="108" />
-        <line x1="76" y1="108" x2="55" y2="133" />
-        <line x1="55" y1="133" x2="81" y2="150" />
-        <line x1="66" y1="158" x2="81" y2="150" />
-        <polyline points="95,63 87,53 79,60 67,50 60,63" />
-        <polygon points="90,76 79,68 65,75 79,82" fill="currentColor" />
-        <polygon points="81,72 76,70 79,75" fill={highlight} stroke="none" />
-        <line x1="100" y1="136" x2="81" y2="150" />
-        {/* centre line and nose */}
-        <line x1="100" y1="18" x2="100" y2="42" />
-        <line x1="100" y1="123" x2="100" y2="136" />
-        <polygon
-          points="84,96 116,96 124,108 112,123 88,123 76,108"
-          fill="currentColor"
-        />
+      {/* bubble */}
+      <circle cx="602" cy="392" r="32" strokeWidth="24" />
+      {/* duck: beak, head and body */}
+      <g fill="currentColor" stroke="none">
+        <path d="M428 402 L392 414 L426 426 Z" />
+        <circle cx="454" cy="410" r="29" />
+        <path d="M410 482 C408 454 428 438 454 438 C474 438 484 448 502 446 C514 444 520 432 528 430 C538 448 540 470 536 482 Z" />
       </g>
+      {/* rim */}
+      <rect
+        x="302"
+        y="478"
+        width="404"
+        height="40"
+        rx="20"
+        fill="currentColor"
+        stroke="none"
+      />
+      {/* pot */}
+      <path
+        d="M350 518 C308 585 304 696 372 752 C440 804 568 804 636 752 C704 696 700 585 658 518"
+        strokeWidth="30"
+      />
+      {/* handles */}
+      <path d="M326 568 C292 566 290 614 324 618" strokeWidth="22" />
+      <path d="M682 568 C716 566 718 614 684 618" strokeWidth="22" />
+      {/* legs */}
+      <path d="M400 778 L392 800" strokeWidth="28" />
+      <path d="M608 778 L616 800" strokeWidth="28" />
     </svg>
   );
 }
