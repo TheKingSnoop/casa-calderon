@@ -1,6 +1,6 @@
 ---
 name: Israel Calderon
-role: Software developer, cloud and systems
+role: Software developer
 order: 1
 published: false
 # 420px square, made with npm run images (metadata stripped)
@@ -118,3 +118,5 @@ interests: [Cooking, Photography, Gym]
 ---
 
 I'm a software developer with experience across cloud infrastructure (AWS, Azure), systems administration and quality assurance. I've delivered solutions for government, healthcare and enterprise clients in the UK and Spain.
+
+These days, what drives me is closer to home: helping family, friends and local businesses.
