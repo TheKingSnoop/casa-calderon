@@ -90,7 +90,7 @@ languages:
   - name: English
     level: Native
   - name: Spanish
-    level: Fluent
+    level: Native
 ---
 
 I'm a software developer at Opencast, delivering digital services for central government and the water industry. Most of my work has been with HMRC, on services used by thousands of taxpayers and businesses, from Plastic Packaging Tax to the Making Tax Digital APIs.
