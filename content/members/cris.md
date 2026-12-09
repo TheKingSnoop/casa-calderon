@@ -84,7 +84,7 @@ languages:
   - name: English
     level: Native
   - name: Spanish
-    level: Fluent
+    level: Native
 ---
 
 DRAFT for Cris to review, from his CV and old portfolio:
