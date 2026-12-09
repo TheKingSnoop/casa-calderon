@@ -44,6 +44,10 @@ test("lists each of us, with LinkedIn where we've added it", async ({
   await expect(
     team.getByRole("link", { name: "Israel Calderon on LinkedIn" }),
   ).toHaveAttribute("href", /linkedin\.com\/in\//);
-  await team.getByRole("link", { name: "Marcy Calderon" }).click();
+  await expect(
+    team.getByRole("link", { name: "Marcy Calderon on LinkedIn" }),
+  ).toHaveAttribute("href", /linkedin\.com\/in\/marcy-calderon$/);
+  // exact: "Marcy Calderon on LinkedIn" also contains her name
+  await team.getByRole("link", { name: "Marcy Calderon", exact: true }).click();
   await expect(page).toHaveURL(/\/members\/marcy\/$/);
 });

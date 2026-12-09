@@ -80,6 +80,11 @@ certifications:
     story: aws-ai-practitioner # content/achievements/aws-ai-practitioner.md
   - name: Full-Stack Engineer Certificate
     issuer: Codecademy
+languages:
+  - name: English
+    level: Native
+  - name: Spanish
+    level: Fluent
 ---
 
 DRAFT for Cris to review, from his CV and old portfolio:
