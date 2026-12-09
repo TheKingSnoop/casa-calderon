@@ -4,7 +4,8 @@ role: Software developer
 order: 2
 published: false
 # From Cris's CV (approved by him, 2026-12-02) and his old portfolio
-# (criscalderon.vercel.app). The tagline is his own words.
+# (criscalderon.vercel.app). The tagline is his own words. Cris reviewed and
+# approved the whole profile, including the Loughborough date (2026-12-09).
 # His logo on a dark circle, made with npm run images (no metadata)
 avatar: /images/cris/avatar-640.webp
 tagline: I build scalable web applications and resilient cloud infrastructure from the ground up.
@@ -60,8 +61,6 @@ experience:
       - Architected RESTful APIs linked to SQL databases, implementing server-side encryption to securely manage sensitive user data and API keys.
       - Presented weekly technical demonstrations to non-technical stakeholders, translating backend architecture and metrics into accessible business insights.
       - Applied Object-Oriented Programming (OOP) principles to build an interactive restaurant menu service with robust error handling.
-  # PLACEHOLDER: his CV only gives the year (2016), so the month is a guess.
-  # Cris: correct it, then delete this comment.
   - title: BEng Civil Engineering
     org: Loughborough University
     kind: education
@@ -86,8 +85,6 @@ languages:
   - name: Spanish
     level: Native
 ---
-
-DRAFT for Cris to review, from his CV and old portfolio:
 
 I'm a full-stack engineer who builds scalable web applications and the cloud infrastructure they run on.
 
