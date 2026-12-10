@@ -10,7 +10,7 @@ skills:
   - category: Languages
     items: [Python, C++, SQL]
   - category: Game development
-    items: [Unity, Pygame]
+    items: [Unity, Pygame, raylib]
   - category: Computer science
     items:
       [
