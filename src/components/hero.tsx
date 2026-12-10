@@ -7,9 +7,10 @@ import { ResponsivePicture } from "./responsive-picture";
 
 /**
  * Logo above the site name in the hero (the simple version, as in the header, at 72px).
- * Set to false to hide it; the header logo is unaffected.
+ * Off for now (family decision, 2026-12-10: cleaner without it); set to true
+ * to bring it back. The header logo is unaffected.
  */
-const SHOW_HERO_LOGO = true;
+const SHOW_HERO_LOGO = false;
 
 /** One full-width cover image (see ResponsivePicture) */
 function CoverPicture({
