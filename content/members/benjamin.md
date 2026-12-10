@@ -56,6 +56,8 @@ interests:
   - Playing video games
   - Editing gameplay videos for his own YouTube channel
 languages:
+  - name: English
+    level: Native
   - name: Spanish
     level: Learning
 # His YouTube channel (676 subscribers, 125 videos as of 2026-12-07).
