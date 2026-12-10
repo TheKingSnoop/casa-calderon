@@ -1,5 +1,4 @@
 ---
-# PLACEHOLDER: does the game have a name? Use it as the title.
 title: C++ Platformer
 summary: An endless vertical platformer inspired by Doodle Jump, built in C++ for my A-level Computer Science coursework.
 members: [benjamin]
@@ -7,8 +6,7 @@ type: personal
 # PLACEHOLDER: when did he start it?
 date: 2026-09
 published: false
-# PLACEHOLDER: which graphics or game library does it use?
-tech: [C++, Object-oriented programming]
+tech: [C++, raylib, SQL, Object-oriented programming]
 ---
 
 DRAFT for Benjamin to review, from his personal statement.
@@ -24,4 +22,4 @@ For my A-level Computer Science coursework, I chose to build my own version of D
 
 ### Outcome
 
-The game is still in progress. So far it has strengthened my understanding of how computational concepts can solve practical programming problems.
+The game is still in progress. So far it has strengthened my understanding of how computational concepts can solve practical programming problems. Next, I'll add a SQL database to store data for players.

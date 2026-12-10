@@ -1,5 +1,4 @@
 ---
-# PLACEHOLDER: does the game have a name? Use it as the title.
 title: Unity Shooter
 summary: My first full game, a shooter built in Unity while learning to code with Kodland.
 members: [benjamin]
