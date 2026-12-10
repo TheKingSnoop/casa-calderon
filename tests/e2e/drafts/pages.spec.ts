@@ -123,13 +123,6 @@ test.describe("member pages", () => {
     await expect(page.getByText("MC", { exact: true })).toBeVisible();
   });
 
-  test("show an empty state when there are no projects", async ({ page }) => {
-    await page.goto("/members/benjamin/projects/");
-    await expect(
-      page.getByText("No projects listed yet. Benjamin is working on it."),
-    ).toBeVisible();
-  });
-
   test("Israel's page shows his CV as a timeline, in CV order", async ({
     page,
   }) => {

@@ -15,7 +15,7 @@ A shared portfolio website for the Calderon Patiño family. It's part studio pag
 | Israel Calderon   | Full-stack developer · project lead | `/members/israel`   |
 | Cris Calderon     | Software developer                  | `/members/cris`     |
 | Marcy Calderon    | Software developer                  | `/members/marcy`    |
-| Benjamin Calderon | Incoming CS student                 | `/members/benjamin` |
+| Benjamin Calderon | A-level student                     | `/members/benjamin` |
 
 Pages for our parents may be added later (see [Roadmap](docs/04-roadmap.md) backlog).
 
