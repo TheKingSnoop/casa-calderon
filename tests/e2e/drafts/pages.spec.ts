@@ -19,8 +19,12 @@ test.describe("home page", () => {
   });
 
   for (const [scheme, image, alt] of [
-    ["light", "palermo-day", /dome/],
-    ["dark", "sajama-dusk", /volcanoes/],
+    [
+      "light",
+      "sajama-day",
+      /volcanoes rising above the Bolivian altiplano, seen/,
+    ],
+    ["dark", "sajama-dusk", /at sunset/],
   ] as const) {
     test(`shows the ${image} cover in ${scheme} mode, in a modern format, with alt text`, async ({
       page,

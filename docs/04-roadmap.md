@@ -143,6 +143,7 @@ Kept small: what matters for a public launch, not a redesign.
 - [ ] Domain in Route 53, ACM certificate, DNS → CloudFront. **The first recurring cost:** about $0.50/month for the hosted zone plus about $10 to $15/year for a .com; needs Israel's OK before anything is bought (Q4)
 - [ ] Contact form, step 2 (API Gateway + Lambda + SES, needs an ADR): send from the custom domain (sending "from" a Gmail address via SES fails Gmail's DMARC checks), with spam protection (honeypot, API throttling, probably Cloudflare Turnstile; not AWS WAF, which costs money)
 - [ ] Privacy-friendly analytics (or CloudFront logs; check the cost first)
+- [ ] Privacy page, linked from the footer (agreed 2026-12-09): no cookies or tracking, the theme choice is stored only on the visitor's device, what we do with emails people send us, hosted on AWS in London, plus one line on links to other sites. No cookie banner or terms and conditions needed while the site sets no cookies and sells nothing. Update the page if the contact form or analytics above go ahead (a form or analytics make a privacy notice required, not just good practice)
 - [ ] Launch 🚀
 
 **Exit:** Lighthouse ≥ 90 across the board on key pages (NFR-1), live on the custom domain with all members' approval.

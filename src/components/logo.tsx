@@ -7,12 +7,13 @@ import { CAULDRON_PATH } from "./logo-path";
  * the geometric dog badge.
  * Source of truth (unchanged original): assets/logo/logo-cauldron.svg
  *
- * Two versions, picked by size:
+ * Two versions, picked by size unless `variant` says otherwise:
  * - Full (64px and up): the original path, cropped close to the drawing.
  *   It's taller than wide, so it keeps its own width at the given height.
- * - Small (under 64px, e.g. the 40px header): a simplified, bolder redraw
+ * - Simple (under 64px, e.g. the 40px header): a simplified, bolder redraw
  *   (pot, rim, handles, legs, duck and one bubble). At small sizes the
- *   original's thin lines, eye and four bubbles blur into specks.
+ *   original's thin lines, eye and four bubbles blur into specks. The hero
+ *   uses it at 72px too (the family preferred it there, 2026-12-09).
  *
  * Colour follows the surrounding text (`currentColor`), so it works in light
  * mode, dark mode and on the cover photo. The original's holes (evenodd)
@@ -25,10 +26,13 @@ import { CAULDRON_PATH } from "./logo-path";
  */
 export function Logo({
   size = 40,
+  variant = size >= 64 ? "full" : "simple",
   className,
 }: {
-  /** Height in pixels (and width, for the small square version) */
+  /** Height in pixels (and width, for the simple square version) */
   size?: number;
+  /** Defaults to "full" from 64px and "simple" below that */
+  variant?: "full" | "simple";
   className?: string;
 }) {
   const common = {
@@ -38,7 +42,7 @@ export function Logo({
     "data-logo": "cauldron",
   } as const;
 
-  if (size >= 64) {
+  if (variant === "full") {
     return (
       <svg
         {...common}

@@ -12,13 +12,14 @@ contact: "Reach out to us if you are interested in collaborating or learning mor
 # The family's shared inbox, on the Contact page behind a "Show email"
 # button (never written into the HTML). Agreed to be public (2026-11-30).
 email: calderons.code@gmail.com
-# Hero background: Israel's photo of a tiled dome in Palermo, Sicily in
-# light mode, and the Bolivian altiplano from Sajama at sunset in dark mode.
-# Made with `npm run images` (metadata stripped).
+# Hero background: Israel's photos of the Bolivian altiplano from Sajama,
+# by day in light mode and at sunset in dark mode (the family preferred
+# these to the Palermo dome, 2026-12-09). Made with `npm run images`
+# (metadata stripped).
 cover:
-  src: /images/site/palermo-day
+  src: /images/site/sajama-day
   srcDark: /images/site/sajama-dusk
-  alt: "A baroque dome tiled in yellow and green zigzags, against blue sky and mountains in Palermo, Sicily"
+  alt: "Snow-capped volcanoes rising above the Bolivian altiplano, seen from Sajama"
   altDark: "Snow-capped volcanoes rising above the Bolivian altiplano at sunset, seen from Sajama"
 ---
 
