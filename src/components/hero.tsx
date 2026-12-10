@@ -6,7 +6,7 @@ import { Logo } from "./logo";
 import { ResponsivePicture } from "./responsive-picture";
 
 /**
- * Logo above the site name in the hero (the full cauldron drawing at 72px).
+ * Logo above the site name in the hero (the simple version, as in the header, at 72px).
  * Set to false to hide it; the header logo is unaffected.
  */
 const SHOW_HERO_LOGO = true;
@@ -119,6 +119,7 @@ export function Hero({ collective }: { collective: Collective }) {
         {SHOW_HERO_LOGO && (
           <Logo
             size={72}
+            variant="simple"
             className={style === "photo" ? "text-white" : "text-foreground"}
           />
         )}
