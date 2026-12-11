@@ -72,10 +72,10 @@ CI has three check jobs that run in parallel, plus a deploy job on `main`:
 
 Real-browser tests in `tests/e2e/`, run in headless Chromium against **two builds** of the site:
 
-| Project  | Build                           | What it proves                                                                                                                                  |
-| -------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `drafts` | `SHOW_DRAFTS=true` (every page) | Pages render, links and filters work, skip link and keyboard navigation work, unknown pages 404, trailing-slash redirects keep the query string |
-| `live`   | Normal production build         | **Exactly what gets deployed:** "Coming soon", no draft names or placeholder text anywhere, draft pages are 404, security headers present       |
+| Project  | Build                           | What it proves                                                                                                                                   |
+| -------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `drafts` | `SHOW_DRAFTS=true` (every page) | Pages render, links and filters work, skip link and keyboard navigation work, unknown pages 404, trailing-slash redirects keep the query string  |
+| `live`   | Normal production build         | **Exactly what gets deployed:** only published pages, no draft names or placeholder text anywhere, draft pages are 404, security headers present |
 
 - **Served like CloudFront:** `scripts/serve-static.ts` copies the URL function and sends the **production security headers** (shared with the CDK stack via `infra/lib/security-headers.ts`).
 - **Every test fails on a console error or CSP violation**, so a security policy that would break the live site fails CI first.

@@ -12,7 +12,7 @@ Every milestone has **exit criteria**. We don't move on until they're met. Each 
 | M3        | Core Pages + sibling showcase   | Israel | ✅ Done        |
 | M3.5      | Member hub pilot (Israel)       | Israel | ✅ Done        |
 | M3.6      | Standard tabs + Achievements    | Israel | ✅ Done        |
-| M4        | Real content & publishing       | Family | ⚪ Not started |
+| M4        | Real content & publishing       | Family | 🟡 In progress |
 | M5        | Launch essentials & domain      | Family | ⚪ Not started |
 | M6+       | Post-launch Enhancements        | Family | ⚪ Backlog     |
 
@@ -120,15 +120,15 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] `npm run content:status`: a read-only report of what's still placeholder or draft, per member (a to-do list for everyone). Plus a guard: `content:check` fails if anything published still has placeholder text
 - [ ] Each member writes their real content (via PR): profile, projects, achievements, and spaces if they want any
 - [ ] Israel: ~~the real CV as a web version without the phone number~~ (in, signed off 2026-12-02: no phone, email on purpose), ~~the AI Practitioner date and story~~ (plus Cloud Practitioner, both with Cris), ~~real projects~~ (Baby Tracker, a patient management system, this site; the example projects and achievement are gone), ~~the final bio~~. **Published 2026-12-11:** his profile, his two solo projects (this site, the patient management system), and the joint projects (Seen It, Invoice Generator, Baby Tracker) and AWS certifications, approved by everyone credited. Until Cris and Marcy publish their own pages, the joint credits read "and 1 other". The Kitchen recipe is still a draft, so the Kitchen tab is empty
-- [ ] Cris: profile drafted from his CV and old portfolio (logo as avatar for now), ~~review the bio~~ and ~~the Loughborough month~~ (approved 2026-12-09), ~~Seen It and Invoice Generator write-ups~~; still to do: the my-GMZ write-up, and a web version of his CV to view and download, like Israel's
-- [x] Marcy: profile from her consultant profile, approved 2026-12-09 (initials instead of an avatar for now, by choice)
+- [ ] Cris: profile drafted from his CV and old portfolio (logo as avatar for now), ~~review the bio~~ and ~~the Loughborough month~~ (approved 2026-12-09), ~~Seen It and Invoice Generator write-ups~~; **published 2026-12-11**; still to do: the my-GMZ write-up (stays a draft), and a web version of his CV to view and download, like Israel's
+- [x] Marcy: profile from her consultant profile, approved 2026-12-09 and **published 2026-12-11** (initials instead of an avatar for now, by choice)
 - [ ] Benjamin: profile, three projects and the Maths Challenge achievement drafted from his personal statement; Ben is happy with the draft (2026-12-09) and may tweak it later. It stays unpublished with its DRAFT notes until he publishes; dates, tools and avatar still to confirm
 - [x] New logo (2026-12-09, family decision): Israel's cauldron with a rubber duck and bubbles replaces the dog badge, with a simplified small version for the header and browser tab
-- [ ] **Each member signs off on their own page** (NFR-6)
+- [ ] **Each member signs off on their own page** (NFR-6): Israel, Cris and Marcy published 2026-12-11; Benjamin publishes once his dates and tools are filled in
 - [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
 - [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first. Its draft services were removed on 2026-12-02 so they don't block publishing (now in the backlog)
 - [x] Contact, step 1: a `/contact/` page (header link) with the shared inbox `calderons.code@gmail.com` behind "Show email" + Copy, and each member with their LinkedIn. Hidden on the live site until the home page is published
-- [ ] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon"
+- [x] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon" (published 2026-12-11)
 
 **Exit:** every member who wants to be on the site has signed off on their own page, and the home page is published (on the CloudFront URL).
 

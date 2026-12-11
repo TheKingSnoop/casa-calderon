@@ -2,7 +2,7 @@
 name: Cris Calderon
 role: Software developer
 order: 2
-published: false
+published: true
 # From Cris's CV (approved by him, 2026-12-02) and his old portfolio
 # (criscalderon.vercel.app). The tagline is his own words. Cris reviewed and
 # approved the whole profile, including the Loughborough date (2026-12-09).
