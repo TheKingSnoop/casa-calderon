@@ -4,13 +4,18 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Runs against a normal production build: exactly what gets deployed.
  * Only what members have published themselves may appear (NFR-6).
  * Published: Israel's page and the joint work (2026-12-11), then Cris's and
- * Marcy's pages and the home page (whole-family decision, 2026-12-11).
- * Still drafts: Benjamin's page, projects and achievement, my-GMZ and the
- * Korean meatballs recipe. When members publish, update these expectations
- * on purpose.
+ * Marcy's pages and the home page (whole-family decision, 2026-12-11), then
+ * Benjamin's page, projects and achievement (2026-12-11).
+ * Still drafts: my-GMZ and the Korean meatballs recipe. When members publish,
+ * update these expectations on purpose.
  */
 
-const PUBLISHED_NAMES = ["Israel Calderon", "Cris Calderon", "Marcy Calderon"];
+const PUBLISHED_NAMES = [
+  "Israel Calderon",
+  "Cris Calderon",
+  "Marcy Calderon",
+  "Benjamin Calderon",
+];
 const DRAFT_NAMES = MEMBER_NAMES.filter((n) => !PUBLISHED_NAMES.includes(n));
 
 const PUBLISHED_PROJECTS = {
@@ -19,10 +24,15 @@ const PUBLISHED_PROJECTS = {
   "seen-it": "Seen It",
   "invoice-generator": "Invoice Generator",
   "baby-tracker": "Baby Tracker",
+  "cpp-platformer": "C++ Platformer",
+  "minecraft-server": "Minecraft Server",
+  "unity-shooter": "Unity Shooter",
 };
 const PUBLISHED_ACHIEVEMENTS = {
   "aws-ai-practitioner": "AWS Certified AI Practitioner",
   "aws-cloud-practitioner": "AWS Certified Cloud Practitioner",
+  "senior-maths-challenge-bronze":
+    "Bronze award, Senior Mathematical Challenge",
 };
 
 test("home page is published: the hero, the cover and no 'Coming soon'", async ({
@@ -37,12 +47,11 @@ test("home page is published: the hero, the cover and no 'Coming soon'", async (
   expect(await page.content()).toContain("/images/site/sajama-");
 });
 
-test("home page shows only the published members", async ({ page }) => {
+test("home page shows all four members", async ({ page }) => {
   await page.goto("/");
   for (const name of PUBLISHED_NAMES) {
     await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
   }
-  await expect(page.locator('a[href^="/members/benjamin"]')).toHaveCount(0);
 });
 
 test("the browser tab icon is the site's own, not the Next.js default", async ({
@@ -63,9 +72,7 @@ test("projects page lists only the published projects", async ({ page }) => {
       page.getByRole("heading", { name: title, exact: true }),
     ).toBeVisible();
   }
-  for (const title of ["my-GMZ", "C++ Platformer", "Minecraft Server"]) {
-    await expect(page.getByText(title, { exact: true })).toHaveCount(0);
-  }
+  await expect(page.getByText("my-GMZ", { exact: true })).toHaveCount(0);
 });
 
 test("achievements page lists only the published achievements", async ({
@@ -77,14 +84,13 @@ test("achievements page lists only the published achievements", async ({
       page.getByRole("heading", { name: title, exact: true }),
     ).toBeVisible();
   }
-  await expect(page.getByText(/Mathematical Challenge/)).toHaveCount(0);
 });
 
 test("joint credits name everyone now that their pages are published", async ({
   page,
 }) => {
   await page.goto("/projects/seen-it/");
-  for (const name of PUBLISHED_NAMES) {
+  for (const name of ["Israel Calderon", "Cris Calderon", "Marcy Calderon"]) {
     await expect(page.getByText(name).first()).toBeVisible();
   }
   await expect(page.getByText(/and \d other/)).toHaveCount(0);
@@ -105,7 +111,7 @@ const PUBLISHED_PAGES = [
   "/contact/",
   "/projects/",
   "/achievements/",
-  ...["israel", "cris", "marcy"].flatMap((slug) => [
+  ...["israel", "cris", "marcy", "benjamin"].flatMap((slug) => [
     `/members/${slug}/`,
     `/members/${slug}/projects/`,
     `/members/${slug}/achievements/`,
@@ -116,8 +122,6 @@ const PUBLISHED_PAGES = [
   ),
 ];
 
-// Benjamin's first name is in "Our story" on the home page (agreed by the
-// family); his full name and draft pages must not appear anywhere.
 for (const path of PUBLISHED_PAGES) {
   test(`published page ${path} exists, with no draft names or placeholder text`, async ({
     page,
@@ -132,13 +136,8 @@ for (const path of PUBLISHED_PAGES) {
 }
 
 for (const path of [
-  "/members/benjamin/",
   "/members/israel/kitchen/korean-meatballs/",
   "/projects/my-gmz/",
-  "/projects/cpp-platformer/",
-  "/projects/minecraft-server/",
-  "/projects/unity-shooter/",
-  "/achievements/senior-maths-challenge-bronze/",
 ]) {
   test(`draft page ${path} doesn't exist on the live site`, async ({
     page,

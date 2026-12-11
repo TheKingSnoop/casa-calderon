@@ -3,13 +3,10 @@ title: C++ Platformer
 summary: An endless vertical platformer inspired by Doodle Jump, built in C++ for my A-level Computer Science coursework.
 members: [benjamin]
 type: personal
-# PLACEHOLDER: when did he start it?
 date: 2026-09
-published: false
+published: true
 tech: [C++, raylib, SQL, Object-oriented programming]
 ---
-
-DRAFT for Benjamin to review, from his personal statement.
 
 ### Problem
 

@@ -3,14 +3,10 @@ title: Unity Shooter
 summary: My first full game, a shooter built in Unity while learning to code with Kodland.
 members: [benjamin]
 type: personal
-# PLACEHOLDER: when did he build it?
 date: 2022-01
-published: false
-# PLACEHOLDER: C#? (Being checked.)
+published: true
 tech: [Unity]
 ---
-
-DRAFT for Benjamin to review, from his personal statement.
 
 ### Problem
 
