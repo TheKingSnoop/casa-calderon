@@ -2,9 +2,10 @@
 name: Benjamin Calderon
 role: A-level student
 order: 4
-published: false
+published: true
 # Drafted 2026-12-07 from Benjamin's personal statement and Israel's notes,
 # with Benjamin's agreement. No school name or location on purpose.
+# Reviewed and approved by Benjamin (2026-12-11).
 tagline: Sixth-form student heading for Computer Science, with a growing interest in cybersecurity.
 skills:
   - category: Languages
@@ -26,24 +27,20 @@ experience:
   - title: "A levels: Mathematics, Computer Science and Economics"
     org: Sixth form
     kind: education
-    # PLACEHOLDER: he's in his second year, so the start is assumed. Check it.
     start: 2025-09
     highlights:
       - "Computer Science coursework: building a C++ platformer inspired by Doodle Jump, designing the logic behind enemy movement."
       - Studying object-oriented programming, data structures, algorithms and relational databases with SQL.
-  # PLACEHOLDER: when did he do the course?
   - title: Game Production Workplace Training
     org: Into Games
     kind: education
     end: 2026-07
     highlights:
       - Learned how teams collaborate to develop games, and the planning and organisation behind larger projects.
-  # PLACEHOLDER: which year?
   - title: Bronze award, Senior Mathematical Challenge
     org: UK Mathematics Trust
     kind: achievement
     end: 2026-11
-  # PLACEHOLDER: when did he start, and for how long?
   - title: Programming courses
     org: Kodland
     kind: education
@@ -65,8 +62,6 @@ languages:
 links:
   website: https://www.youtube.com/@Bendasmall22
 ---
-
-DRAFT for Benjamin to review, from his personal statement:
 
 I'm in my second year of sixth form, studying Mathematics, Computer Science and Economics. Maths has taught me to break complex problems into smaller steps, and Economics to weigh up the consequences of a decision. For my Computer Science coursework I'm building a C++ platformer inspired by Doodle Jump.
 

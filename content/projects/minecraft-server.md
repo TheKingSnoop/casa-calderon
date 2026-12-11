@@ -5,12 +5,9 @@ members: [benjamin]
 type: personal
 # Started July 2026; still in progress.
 date: 2026-07
-published: false
-# PLACEHOLDER: which libraries or tools does it use?
+published: true
 tech: [Python, SQL, Networking]
 ---
-
-DRAFT for Benjamin to review, from his personal statement.
 
 ### Problem
 
