@@ -4,7 +4,7 @@ summary: This site, a statically generated family portfolio on AWS, built with i
 members: [israel]
 type: personal
 date: 2026-11
-published: false
+published: true
 featured: false
 tech:
   - Next.js

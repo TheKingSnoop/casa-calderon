@@ -2,7 +2,7 @@
 name: Israel Calderon
 role: Software developer
 order: 1
-published: false
+published: true
 # 420px square, made with npm run images (metadata stripped)
 avatar: /images/israel/avatar-640.webp
 # Hub tabs next to the profile (ADR-0006). Recipes: content/members/israel/kitchen/
@@ -10,8 +10,7 @@ spaces: [kitchen]
 tagline: Cloud infrastructure, systems and software for government, healthcare and enterprise clients.
 links:
   linkedin: https://www.linkedin.com/in/israel-calderon-a2bb07432
-  # PLACEHOLDER: replace public/files/israel/cv.pdf with the real CV only
-  # when publishing this page (anything in public/ is reachable by URL).
+  # The real CV, without the phone number (signed off 2026-12-02).
   cv: /files/israel/cv.pdf
 skills:
   - category: Cloud & DevOps

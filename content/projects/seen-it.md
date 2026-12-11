@@ -1,12 +1,12 @@
 ---
 title: Seen It
 summary: A movie review app where users rate and review films, keep a watchlist and browse each other's profiles.
-# From the GitHub contributors: Marcy, Cris and Israel. Check before publishing.
+# From the GitHub contributors: Marcy, Cris and Israel. All three approved the write-up (2026-12-11).
 members: [marcy, cris, israel]
 type: personal
 # The month the repo was created
 date: 2023-07
-published: false
+published: true
 tech:
   [
     React,

@@ -6,7 +6,7 @@ issuer: Amazon Web Services
 date: 2026-10
 url: https://www.credly.com/badges/75adf041-5201-4742-9b73-f2487cf367d1/public_url # optional: a link to verify it
 summary: We earned this certification to understand the fundamentals of generative AI and machine learning, and how to apply them to business problems with AWS.
-published: false
+published: true
 image:
   src: /images/israel/aws-ai-practitioner-badge
   alt: AWS Certified AI Practitioner badge

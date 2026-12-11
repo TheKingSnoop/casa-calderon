@@ -6,7 +6,7 @@ issuer: Amazon Web Services
 date: 2026-07
 url: https://www.credly.com/badges/3a2540ed-b058-4458-9e7c-9adae045211b/public_url
 summary: We earned this certification to get a broad view of cloud computing on AWS. What services exist, how they fit together, and how to use them responsibly.
-published: false
+published: true
 image:
   src: /images/israel/aws-cloud-practitioner-badge
   alt: AWS Certified Cloud Practitioner badge

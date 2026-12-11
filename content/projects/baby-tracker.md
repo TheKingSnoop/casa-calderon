@@ -4,7 +4,7 @@ summary: "A full-stack web app for logging a newborn's feeds and nappy changes, 
 members: [cris, israel]
 type: personal
 date: 2026-06
-published: false
+published: true
 featured: true
 tech:
   [
