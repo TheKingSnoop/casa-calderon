@@ -2,7 +2,7 @@
 name: Marcy Calderon
 role: Software developer
 order: 3
-published: false
+published: true
 # From Marcy's consultant profile (marked PUBLIC). Marcy reviewed and
 # approved the wording, and is happy to share it (2026-12-09).
 tagline: I build reliable, well-tested digital services for central government and public utilities.

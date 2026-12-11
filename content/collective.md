@@ -3,7 +3,7 @@
 # only when everyone has agreed on this text (NFR-6).
 tagline: "A family of software developers building web apps, APIs and cloud solutions together."
 pitch: "Four siblings. Bolivian roots, London upbringing, and a shared habit of building things. Here's what we've made, what we're into and who we are."
-published: false
+published: true
 # "What we offer" is off until we're ready for client work (backlog, M6+).
 # To bring it back: list services (title + description) and set
 # showServices: true. See the template in CONTRIBUTING.md.

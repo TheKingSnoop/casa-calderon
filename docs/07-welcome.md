@@ -2,7 +2,7 @@
 
 This is Casa Calderon: our family portfolio. It's a "studio" page for freelance clients, plus a page for each of us that shows who we are beyond the code. Israel built the foundation (M0 to M3). From here on, it's ours to shape together.
 
-**Live preview:** https://d2ea5d75wlmb93.cloudfront.net. For now it only says "Coming soon": nothing personal is public until each of us says so (see "Publishing" below).
+**Live preview:** https://d2ea5d75wlmb93.cloudfront.net. The home page and the pages of Israel, Cris and Marcy have been public since 2026-12-11. Nothing personal goes public until its owner says so (see "Publishing" below), so Ben's page stays a draft until he's ready.
 
 ## What's built so far
 
