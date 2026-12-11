@@ -2,9 +2,28 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
 
 /**
  * Runs against a normal production build: exactly what gets deployed.
- * Everything in content/ is a draft today, so NOTHING personal may appear
- * (NFR-6). When members publish, update these expectations on purpose.
+ * Only what members have published themselves may appear (NFR-6). Published
+ * on 2026-12-11: Israel's profile, his two solo projects, and the joint
+ * projects and achievements (everyone credited approved them). Cris's and
+ * Marcy's own pages are still drafts, so the joint credits read "and 1 other"
+ * and their full names must not appear. When members publish, update these
+ * expectations on purpose.
  */
+
+const PUBLISHED_NAMES = ["Israel Calderon"];
+const DRAFT_NAMES = MEMBER_NAMES.filter((n) => !PUBLISHED_NAMES.includes(n));
+
+const PUBLISHED_PROJECTS = {
+  "casa-calderon-website": "Casa Calderon website",
+  "patient-management-system": "Patient Management System",
+  "seen-it": "Seen It",
+  "invoice-generator": "Invoice Generator",
+  "baby-tracker": "Baby Tracker",
+};
+const PUBLISHED_ACHIEVEMENTS = {
+  "aws-ai-practitioner": "AWS Certified AI Practitioner",
+  "aws-cloud-practitioner": "AWS Certified Cloud Practitioner",
+};
 
 test("home page shows 'Coming soon' until the family publishes it", async ({
   page,
@@ -35,14 +54,37 @@ test("the browser tab icon is the site's own, not the Next.js default", async ({
   expect(await icon.text()).toContain("Casa Calderon browser tab icon");
 });
 
-test("achievements page shows the empty state", async ({ page }) => {
-  await page.goto("/achievements/");
-  await expect(page.getByText("No achievements published yet.")).toBeVisible();
+test("projects page lists only the published projects", async ({ page }) => {
+  await page.goto("/projects/");
+  for (const title of Object.values(PUBLISHED_PROJECTS)) {
+    await expect(
+      page.getByRole("heading", { name: title, exact: true }),
+    ).toBeVisible();
+  }
+  for (const title of ["my-GMZ", "C++ Platformer", "Minecraft Server"]) {
+    await expect(page.getByText(title, { exact: true })).toHaveCount(0);
+  }
 });
 
-test("projects page shows the empty state", async ({ page }) => {
-  await page.goto("/projects/");
-  await expect(page.getByText("No projects published yet.")).toBeVisible();
+test("achievements page lists only the published achievements", async ({
+  page,
+}) => {
+  await page.goto("/achievements/");
+  for (const title of Object.values(PUBLISHED_ACHIEVEMENTS)) {
+    await expect(
+      page.getByRole("heading", { name: title, exact: true }),
+    ).toBeVisible();
+  }
+  await expect(page.getByText(/Mathematical Challenge/)).toHaveCount(0);
+});
+
+test("joint credits don't name members whose pages are still drafts", async ({
+  page,
+}) => {
+  await page.goto("/projects/seen-it/");
+  await expect(page.getByText("and 2 others").first()).toBeVisible();
+  await page.goto("/achievements/aws-ai-practitioner/");
+  await expect(page.getByText("and 1 other").first()).toBeVisible();
 });
 
 test("contact page says 'coming soon', with no shared email yet", async ({
@@ -55,8 +97,33 @@ test("contact page says 'coming soon', with no shared email yet", async ({
   await expect(page.getByRole("button", { name: "Show email" })).toHaveCount(0);
 });
 
-for (const path of ["/", "/projects/", "/achievements/", "/contact/"]) {
-  test(`no draft names or placeholder text on ${path}`, async ({ page }) => {
+const PUBLISHED_PAGES = [
+  "/members/israel/",
+  "/members/israel/projects/",
+  "/members/israel/achievements/",
+  "/projects/",
+  "/achievements/",
+  ...Object.keys(PUBLISHED_PROJECTS).map((slug) => `/projects/${slug}/`),
+  ...Object.keys(PUBLISHED_ACHIEVEMENTS).map(
+    (slug) => `/achievements/${slug}/`,
+  ),
+];
+
+for (const path of PUBLISHED_PAGES) {
+  test(`published page ${path} exists, with no draft names or placeholder text`, async ({
+    page,
+  }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    const html = await page.content();
+    for (const name of [...DRAFT_NAMES, "Placeholder", "Draft"]) {
+      expect(html, `"${name}" leaked into the live build`).not.toContain(name);
+    }
+  });
+}
+
+for (const path of ["/", "/contact/"]) {
+  test(`no member names or placeholder text on ${path}`, async ({ page }) => {
     await page.goto(path);
     const html = await page.content();
     for (const name of [...MEMBER_NAMES, "Placeholder", "Draft"]) {
@@ -66,13 +133,13 @@ for (const path of ["/", "/projects/", "/achievements/", "/contact/"]) {
 }
 
 for (const path of [
-  "/members/israel/",
-  "/members/israel/kitchen/",
+  "/members/cris/",
+  "/members/marcy/",
+  "/members/benjamin/",
   "/members/israel/kitchen/korean-meatballs/",
-  "/members/israel/projects/",
-  "/members/israel/achievements/",
-  "/achievements/aws-ai-practitioner/",
-  "/projects/casa-calderon-website/",
+  "/projects/my-gmz/",
+  "/projects/cpp-platformer/",
+  "/achievements/senior-maths-challenge-bronze/",
 ]) {
   test(`draft page ${path} doesn't exist on the live site`, async ({
     page,

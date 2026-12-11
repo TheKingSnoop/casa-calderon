@@ -5,7 +5,7 @@ members: [israel]
 type: professional
 confidential: true
 date: 2026-03
-published: false
+published: true
 featured: true
 tech:
   [

@@ -7,7 +7,7 @@ members: [cris, israel, marcy]
 type: personal
 # The month the repo was created
 date: 2025-07
-published: false
+published: true
 tech:
   [
     TypeScript,
