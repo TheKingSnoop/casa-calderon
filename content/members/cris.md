@@ -74,6 +74,8 @@ certifications:
   - name: AWS Certified Solutions Architect - Associate
     issuer: Amazon Web Services
     date: 2026-10
+    # A draft for now; "Read the story" appears once it's published
+    story: aws-solutions-architect-associate # content/achievements/aws-solutions-architect-associate.md
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
     date: 2026-07

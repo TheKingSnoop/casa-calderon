@@ -6,7 +6,8 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Published: Israel's page and the joint work (2026-12-11), then Cris's and
  * Marcy's pages and the home page (whole-family decision, 2026-12-11), then
  * Benjamin's page, projects and achievement (2026-12-11).
- * Still drafts: my-GMZ and the Korean meatballs recipe. When members publish,
+ * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
+ * meatballs recipe. When members publish,
  * update these expectations on purpose.
  */
 
@@ -138,6 +139,7 @@ for (const path of PUBLISHED_PAGES) {
 for (const path of [
   "/members/israel/kitchen/korean-meatballs/",
   "/projects/my-gmz/",
+  "/achievements/aws-solutions-architect-associate/",
 ]) {
   test(`draft page ${path} doesn't exist on the live site`, async ({
     page,
