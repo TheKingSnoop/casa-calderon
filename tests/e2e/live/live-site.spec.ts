@@ -6,7 +6,8 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Published: Israel's page and the joint work (2026-12-11), then Cris's and
  * Marcy's pages and the home page (whole-family decision, 2026-12-11), then
  * Benjamin's page, projects and achievement (2026-12-11).
- * Still drafts: my-GMZ and the Korean meatballs recipe. When members publish,
+ * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
+ * meatballs recipe. When members publish,
  * update these expectations on purpose.
  */
 
@@ -138,6 +139,7 @@ for (const path of PUBLISHED_PAGES) {
 for (const path of [
   "/members/israel/kitchen/korean-meatballs/",
   "/projects/my-gmz/",
+  "/achievements/aws-solutions-architect-associate/",
 ]) {
   test(`draft page ${path} doesn't exist on the live site`, async ({
     page,
@@ -149,17 +151,26 @@ for (const path of [
 }
 
 // Files in public/ are deployed even while their page is a draft, so anyone
-// with the URL can download this CV. Israel signed off on this web version
-// (2026-12-02): no phone number, and his email on purpose. Any other
-// member's real CV needs the same sign-off before it's committed.
-test("Israel's CV is his signed-off web version, not the placeholder", async ({
-  page,
-}) => {
-  const pdf = await page.request.get("/files/israel/cv.pdf");
-  expect(pdf.status()).toBe(200);
-  expect(pdf.headers()["content-type"]).toBe("application/pdf");
-  expect((await pdf.body()).toString("latin1")).not.toContain("Placeholder CV");
-});
+// with the URL can download these CVs. Each was signed off by its owner: no
+// phone number, and their email on purpose (Israel 2026-12-02, Cris
+// 2026-12-17). Any other member's CV needs the same sign-off before it's
+// committed.
+for (const slug of ["israel", "cris"]) {
+  test(`${slug}'s CV is the signed-off version, linked from the page`, async ({
+    page,
+  }) => {
+    const pdf = await page.request.get(`/files/${slug}/cv.pdf`);
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()["content-type"]).toBe("application/pdf");
+    expect((await pdf.body()).toString("latin1")).not.toContain(
+      "Placeholder CV",
+    );
+    await page.goto(`/members/${slug}/`);
+    await expect(
+      page.getByRole("link", { name: "Download CV as a PDF" }),
+    ).toHaveAttribute("href", `/files/${slug}/cv.pdf`);
+  });
+}
 
 test("responses carry the production security headers", async ({ page }) => {
   const response = await page.goto("/");

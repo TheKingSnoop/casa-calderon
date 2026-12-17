@@ -72,7 +72,6 @@ export function CvActions({ cv, name }: { cv: string; name: string }) {
       >
         View PDF<span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <p className="text-sm text-muted">Plain, ATS-friendly version</p>
     </div>
   );
 }
