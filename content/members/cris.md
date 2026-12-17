@@ -6,12 +6,16 @@ published: true
 # From Cris's CV (approved by him, 2026-12-02) and his old portfolio
 # (criscalderon.vercel.app). The tagline is his own words. Cris reviewed and
 # approved the whole profile, including the Loughborough date (2026-12-09).
+# Updated from his latest CV (checked by Cris, 2026-12-17): dates,
+# Levi's wording and cloud skills. The CV PDF includes his email, with his
+# agreement.
 # His logo on a dark circle, made with npm run images (no metadata)
 avatar: /images/cris/avatar-640.webp
 tagline: I build scalable web applications and resilient cloud infrastructure from the ground up.
 links:
   linkedin: https://www.linkedin.com/in/criscalderon
   github: https://github.com/Cristhyan1993
+  cv: /files/cris/cv.pdf
 skills:
   - category: Languages
     items: [TypeScript, JavaScript, Java, SQL]
@@ -23,9 +27,10 @@ skills:
   - category: Cloud & tools
     items:
       [
-        "AWS (EC2, S3, CloudFormation)",
+        "AWS (EC2, S3, CloudFormation, ALB, Auto Scaling)",
         Git,
         GitHub,
+        CI/CD,
         Postman,
         Docker,
         Figma,
@@ -36,7 +41,6 @@ experience:
     org: Scale Factory
     kind: work
     start: 2026-02
-    end: 2026-11
     location: Leeds, UK
     highlights:
       - Designed and deployed highly available cloud infrastructure using AWS CloudFormation (Infrastructure as Code) to replicate deployments across multiple Availability Zones.
@@ -49,7 +53,7 @@ experience:
     end: 2026-02
     location: London, UK
     highlights:
-      - Managed high-volume service during peak shifts, requiring rapid prioritisation, conflict resolution and clear communication with a team of 8 staff members.
+      - Managed high-volume service during peak shifts, and took on supervising a team of 8 towards the end of the role, with rapid prioritisation and clear communication.
   - title: Software Engineering Trainee
     org: School of Code
     kind: education
@@ -69,13 +73,15 @@ experience:
 certifications:
   - name: AWS Certified Solutions Architect - Associate
     issuer: Amazon Web Services
+    date: 2026-10
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
     date: 2026-07
     story: aws-cloud-practitioner # content/achievements/aws-cloud-practitioner.md
   - name: AWS Certified AI Practitioner
     issuer: Amazon Web Services
-    date: 2026-10
+    # Cris passed in Aug 2026; the joint achievement keeps the later date.
+    date: 2026-08
     story: aws-ai-practitioner # content/achievements/aws-ai-practitioner.md
   - name: Full-Stack Engineer Certificate
     issuer: Codecademy

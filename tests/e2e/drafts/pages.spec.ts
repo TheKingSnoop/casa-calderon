@@ -152,21 +152,25 @@ test.describe("member pages", () => {
     await expect(page.getByText(/- Present/)).toHaveCount(0);
   });
 
-  test("the CV buttons download and open the PDF", async ({ page }) => {
-    await page.goto("/members/israel/");
-    const download = page.getByRole("link", { name: "Download CV as a PDF" });
-    await expect(download).toHaveAttribute("href", "/files/israel/cv.pdf");
-    await expect(download).toHaveAttribute(
-      "download",
-      "Israel-Calderon-CV.pdf",
-    );
-    const view = page.getByRole("link", { name: /View PDF/ });
-    await expect(view).toHaveAttribute("target", "_blank");
+  for (const [slug, name] of [
+    ["israel", "Israel-Calderon"],
+    ["cris", "Cris-Calderon"],
+  ]) {
+    test(`${slug}'s CV buttons download and open the PDF`, async ({ page }) => {
+      await page.goto(`/members/${slug}/`);
+      const download = page.getByRole("link", {
+        name: "Download CV as a PDF",
+      });
+      await expect(download).toHaveAttribute("href", `/files/${slug}/cv.pdf`);
+      await expect(download).toHaveAttribute("download", `${name}-CV.pdf`);
+      const view = page.getByRole("link", { name: /View PDF/ });
+      await expect(view).toHaveAttribute("target", "_blank");
 
-    const pdf = await page.request.get("/files/israel/cv.pdf");
-    expect(pdf.status()).toBe(200);
-    expect(pdf.headers()["content-type"]).toBe("application/pdf");
-  });
+      const pdf = await page.request.get(`/files/${slug}/cv.pdf`);
+      expect(pdf.status()).toBe(200);
+      expect(pdf.headers()["content-type"]).toBe("application/pdf");
+    });
+  }
 
   test("members without a CV have no CV buttons", async ({ page }) => {
     await page.goto("/members/benjamin/");
