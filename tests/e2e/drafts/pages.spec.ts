@@ -242,6 +242,7 @@ for (const path of [
   "/projects/",
   "/achievements/",
   "/contact/",
+  "/privacy/",
   "/members/israel/",
   "/members/israel/kitchen/korean-meatballs/",
   "/achievements/aws-cloud-practitioner/",
@@ -354,6 +355,19 @@ test.describe("the phone menu", () => {
         .getByRole("link", { name: "Contact" }),
     ).toBeVisible();
   });
+});
+
+test("the footer links to the privacy page", async ({ page }) => {
+  await page.goto("/projects/");
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Privacy" })
+    .click();
+  await expect(page).toHaveURL(/\/privacy\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy");
+  await expect(
+    page.getByRole("heading", { name: "Cookies and tracking" }),
+  ).toBeVisible();
 });
 
 test.describe("keyboard and navigation", () => {
