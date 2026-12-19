@@ -270,19 +270,76 @@ test("the header has room to spare on a 360px phone", async ({ page }) => {
   expect(spare).toBeGreaterThanOrEqual(4);
 });
 
-test("on small phones the header shows the logo, still named for screen readers", async ({
+test("on small phones the header shows the name, the theme toggle and a menu button", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/projects/");
-  await expect(
-    page.getByRole("navigation", { name: "Main" }).getByRole("link", {
-      name: "Casa Calderon",
-    }),
-  ).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByText("Casa Calderon")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Dark mode" }),
   ).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Menu" })).toBeInViewport();
+  // The links have moved into the menu
+  await expect(nav.getByRole("link", { name: "Contact" })).toBeHidden();
+});
+
+test.describe("the phone menu", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+  });
+
+  test("opens to the header links and closes after following one", async ({
+    page,
+  }) => {
+    await page.goto("/projects/");
+    const menu = page.getByRole("button", { name: "Menu" });
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    // The current section is marked in the menu too
+    await expect(nav.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await nav.getByRole("link", { name: "Achievements" }).click();
+    await expect(page).toHaveURL(/\/achievements\/$/);
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(nav.getByRole("link", { name: "Contact" })).toBeHidden();
+  });
+
+  test("Escape closes it and returns focus to the button", async ({ page }) => {
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "Menu" });
+    await menu.click();
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeFocused();
+  });
+
+  test("a tap outside closes it", async ({ page }) => {
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "Menu" });
+    await menu.click();
+    // Low on the screen, well below the open menu
+    await page.mouse.click(180, 600);
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("isn't shown from tablet width up, where the links sit in the bar", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/");
+    await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
+    await expect(
+      page
+        .getByRole("navigation", { name: "Main" })
+        .getByRole("link", { name: "Contact" }),
+    ).toBeVisible();
+  });
 });
 
 test.describe("keyboard and navigation", () => {

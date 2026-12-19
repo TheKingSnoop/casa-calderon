@@ -129,6 +129,7 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first. Its draft services were removed on 2026-12-02 so they don't block publishing (now in the backlog)
 - [x] Contact, step 1: a `/contact/` page (header link) with the shared inbox `calderons.code@gmail.com` behind "Show email" + Copy, and each member with their LinkedIn. Hidden on the live site until the home page is published
 - [x] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon" (published 2026-12-11)
+- [x] Phone menu (family feedback, 2026-12-18): below tablet width the header links move into a "Menu" button (hamburger) that opens them as a list under the header, so the bar isn't squashed; the site name shows on phones again
 
 **Exit:** every member who wants to be on the site has signed off on their own page, and the home page is published (on the CloudFront URL).
 

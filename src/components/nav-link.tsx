@@ -7,9 +7,12 @@ import type { ReactNode } from "react";
 /** Header link that marks the current section with aria-current="page". */
 export function NavLink({
   href,
+  className = "",
   children,
 }: {
   href: string;
+  /** Extra classes, e.g. the larger rows in the phone menu */
+  className?: string;
   children: ReactNode;
 }) {
   // Compare without trailing slashes: with `trailingSlash: true`, the browser
@@ -22,11 +25,11 @@ export function NavLink({
     <Link
       href={href}
       aria-current={current ? "page" : undefined}
-      className={
+      className={`${className} ${
         current
           ? "font-medium text-foreground underline underline-offset-4"
           : "text-muted hover:text-foreground"
-      }
+      }`}
     >
       {children}
     </Link>
