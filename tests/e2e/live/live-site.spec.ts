@@ -55,6 +55,18 @@ test("home page shows all four members", async ({ page }) => {
   }
 });
 
+// Exactly 3 are published today, so all of them show. When a 4th is
+// published, this becomes "the latest 3": update it in the same PR.
+test("home page shows only published achievements", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#achievements").getByRole("article");
+  await expect(cards).toHaveCount(Object.keys(PUBLISHED_ACHIEVEMENTS).length);
+  for (const title of Object.values(PUBLISHED_ACHIEVEMENTS)) {
+    await expect(cards.filter({ hasText: title })).toHaveCount(1);
+  }
+  await expect(page.getByText("Solutions Architect")).toHaveCount(0);
+});
+
 test("the browser tab icon is the site's own, not the Next.js default", async ({
   page,
 }) => {

@@ -259,7 +259,7 @@ cover: # optional full-width hero photo, made with `npm run images`
 "Our story" in Markdown.
 ```
 
-Until it's published, the live site shows "Coming soon". The team, featured and joint-project sections fill themselves from member and project files: set `featured: true` on a project to show it on the home page.
+Until it's published, the live site shows "Coming soon". The team, featured work and recent achievements sections fill themselves from member, project and achievement files: set `featured: true` on a project to show it on the home page (the family picks these together). The home page shows the latest 3 published achievements.
 
 ### Adding photos
 

@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AchievementCard } from "@/components/achievement-card";
 import { Hero } from "@/components/hero";
 import { Markdown } from "@/components/markdown";
 import { MemberCard } from "@/components/member-card";
 import { ProjectCard } from "@/components/project-card";
-import { getCollective, getMembers, getProjects } from "@/lib/content";
+import {
+  getAchievements,
+  getCollective,
+  getMembers,
+  getProjects,
+} from "@/lib/content";
+import { toAchievementCard } from "@/lib/credits";
 import { siteConfig } from "@/lib/site";
 
 export function generateMetadata(): Metadata {
   const collective = getCollective();
   return collective ? { description: collective.pitch } : {};
 }
+
+/** How many achievements the home page shows (newest first) */
+const RECENT_ACHIEVEMENTS = 3;
 
 /**
  * The collective "studio" page (FR-1 to FR-7). Its text comes from
@@ -25,6 +35,10 @@ export default function HomePage() {
   const team = getMembers().filter((m) => m.kind === "core");
   const projects = getProjects();
   const featured = projects.filter((p) => p.featured);
+  // Newest first already; the home page shows the latest few
+  const recentAchievements = getAchievements()
+    .slice(0, RECENT_ACHIEVEMENTS)
+    .map(toAchievementCard);
 
   return (
     <>
@@ -78,6 +92,31 @@ export default function HomePage() {
             <div className="grid gap-4 sm:grid-cols-2">
               {featured.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {/* FR-54: the latest achievements (re-assessed in M4, 2026-12-18) */}
+        {recentAchievements.length > 0 && (
+          <Section
+            id="achievements"
+            title="Recent achievements"
+            action={
+              <Link
+                href="/achievements/"
+                className="text-accent underline underline-offset-2"
+              >
+                All achievements
+              </Link>
+            }
+          >
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {recentAchievements.map((achievement) => (
+                <AchievementCard
+                  key={achievement.slug}
+                  achievement={achievement}
+                />
               ))}
             </div>
           </Section>

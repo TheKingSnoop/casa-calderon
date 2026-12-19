@@ -125,7 +125,7 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] Benjamin: profile, three projects and the Maths Challenge achievement drafted from his personal statement; approved by Ben and **published 2026-12-11** (initials instead of an avatar for now)
 - [x] New logo (2026-12-09, family decision): Israel's cauldron with a rubber duck and bubbles replaces the dog badge, with a simplified small version for the header and browser tab
 - [x] **Each member signs off on their own page** (NFR-6): all four published 2026-12-11
-- [ ] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section, now that there's real content
+- [x] Re-assess "Built together" (FR-5) and a "Recent achievements" home page section (2026-12-18): "Built together" dropped, the family keeps "Featured work" and picks the featured projects as a group; "Recent achievements" added (the latest 3, FR-54)
 - [x] Hide "What we offer" until we're ready for clients (`showServices: false`); the contact section becomes "Get in contact". The site is a showcase first. Its draft services were removed on 2026-12-02 so they don't block publishing (now in the backlog)
 - [x] Contact, step 1: a `/contact/` page (header link) with the shared inbox `calderons.code@gmail.com` behind "Show email" + Copy, and each member with their LinkedIn. Hidden on the live site until the home page is published
 - [x] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon" (published 2026-12-11)
