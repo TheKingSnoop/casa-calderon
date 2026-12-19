@@ -122,6 +122,7 @@ test("contact page shows the shared inbox behind 'Show email'", async ({
 const PUBLISHED_PAGES = [
   "/",
   "/contact/",
+  "/privacy/",
   "/projects/",
   "/achievements/",
   ...["israel", "cris", "marcy", "benjamin"].flatMap((slug) => [
