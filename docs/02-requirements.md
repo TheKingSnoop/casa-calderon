@@ -10,9 +10,9 @@ Priority uses **MoSCoW**: **M**ust / **S**hould / **C**ould / **W**on't (this re
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | FR-1 | Hero section introducing the family as a collective (name, tagline, short pitch)                                                                                                                                                                        | M        |
 | FR-2 | Member cards linking to each individual page                                                                                                                                                                                                            | M        |
-| FR-3 | Featured projects (curated, mixed across members)                                                                                                                                                                                                       | M        |
+| FR-3 | Featured projects (curated, chosen as a family)                                                                                                                                                                                                         | M        |
 | FR-4 | "What we offer": services/capabilities aimed at prospective clients (e.g. web apps, APIs, cloud on AWS). **Hidden since 2026-11-30** until we're ready for client work (`showServices` in `content/collective.md`; the services are in the M6+ backlog) | M        |
-| FR-5 | Joint projects section (work done by 2+ members). **Removed 2026-11-30, to re-assess in M4** (ADR-0007)                                                                                                                                                 | S        |
+| FR-5 | Joint projects section (work done by 2+ members). **Dropped 2026-12-18:** the family prefers "Featured work", picked as a group (FR-3)                                                                                                                  | S        |
 | FR-6 | Contact: a `/contact/` page with the shared inbox (`email` in `content/collective.md`, behind "Show email" with a Copy button), and each member with their LinkedIn. A form that sends email comes with the custom domain (M5)                          | M        |
 | FR-7 | "Our story": short, human section about the family (where we're from, what drives us)                                                                                                                                                                   | S        |
 
@@ -51,6 +51,7 @@ Priority uses **MoSCoW**: **M**ust / **S**hould / **C**ould / **W**on't (this re
 | FR-51 | Family page `/achievements/` with filters by member and type in the URL, linked from the header                                                 | S        |
 | FR-52 | A page per achievement, and an Achievements tab on every member's hub                                                                           | S        |
 | FR-53 | A certification on the CV can link to its achievement story (`story:`), validated at build time                                                 | C        |
+| FR-54 | "Recent achievements" on the home page: the latest 3 published, newest first, with a link to `/achievements/` (added 2026-12-18)                | S        |
 
 ### Projects
 

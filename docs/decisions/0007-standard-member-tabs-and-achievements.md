@@ -27,7 +27,7 @@ Certifications already live in each member file (`certifications:`) as a simple 
   - Pages: a family page `/achievements/` (header link, filters by member and type, like `/projects/`), a page per achievement, and each member's Achievements tab.
   - Joint achievements are credited like joint projects: unpublished members are counted, not named.
 - **Certifications stay in the member file** (not option 3). A certification can link to its story with an optional `story: <achievement-slug>`, checked at build time (the achievement exists, is a certification and belongs to that member).
-- **Home page:** no "Recent achievements" section for now, and the "Built together" section (FR-5) is removed. Both will be re-assessed in M4.
+- **Home page:** no "Recent achievements" section for now, and the "Built together" section (FR-5) is removed. Both will be re-assessed in M4. _(Update 2026-12-18: re-assessed. "Recent achievements" was added (FR-54); "Built together" stays out, as the family prefers a hand-picked "Featured work".)_
 
 ## Consequences
 

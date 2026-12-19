@@ -13,9 +13,23 @@ test.describe("home page", () => {
     await expect(sections).toHaveText([
       "Meet the team",
       "Featured work",
+      "Recent achievements",
       "Our story",
       "Get in contact",
     ]);
+  });
+
+  test("shows the 3 latest achievements, newest first, and links to them all", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const section = page.locator("#achievements");
+    const cards = section.getByRole("article");
+    await expect(cards).toHaveCount(3);
+    // Newest first: Ben's bronze (Nov 2026) leads the October certifications
+    await expect(cards.first()).toContainText("Senior Mathematical Challenge");
+    await section.getByRole("link", { name: "All achievements" }).click();
+    await expect(page).toHaveURL(/\/achievements\/$/);
   });
 
   for (const [scheme, image, alt] of [
