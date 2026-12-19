@@ -137,7 +137,7 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 
 Kept small: what matters for a public launch, not a redesign.
 
-- [ ] Accessibility: axe checks (`@axe-core/playwright`) in the e2e tests, so CI fails on new WCAG issues, plus a manual keyboard pass; fix what they find (WCAG 2.2 AA, NFR-2)
+- [ ] Accessibility (WCAG 2.2 AA, NFR-2): ~~axe checks (`@axe-core/playwright`) in the e2e tests, so CI fails on new WCAG issues~~ (2026-12-18: every page, both themes; the only problem found was skipped heading levels, fixed); still to do: the manual pass (keyboard, zoom, screen reader), checklist in docs/06-development-workflow.md
 - [ ] SEO basics: page titles and descriptions, a sitemap of published pages only, robots, OG images for link previews, Person/Organization structured data (NFR-4). The site URL lives in one config value, so it moves to the domain in one change
 - [ ] Responsive check from 360px up (NFR-3)
 - [ ] Revisit Dependabot alerts (NFR-7)

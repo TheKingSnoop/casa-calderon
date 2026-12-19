@@ -1,5 +1,6 @@
-import ReactMarkdown, { type Components } from "react-markdown";
+import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { shiftHeadings } from "@/lib/markdown-headings";
 
 /**
  * Renders a Markdown body from content/ (bios, project write-ups).
@@ -7,16 +8,18 @@ import remarkGfm from "remark-gfm";
  * <script> or <iframe> in a content file is shown as text, never executed.
  */
 
-// The page already has an <h1> (the member's name / project title), so a
-// "# Heading" in content is demoted to <h2> to keep the outline valid.
-const components: Components = {
-  h1: ({ children, id }) => <h2 id={id}>{children}</h2>,
-};
-
-export function Markdown({ children }: { children: string }) {
+export function Markdown({
+  children,
+  headingLevel = 2,
+}: {
+  children: string;
+  /** The level the content's top headings become: 2 under the page's <h1>,
+   * 3 inside a section that has its own <h2> */
+  headingLevel?: 2 | 3;
+}) {
   return (
     <div className="markdown leading-relaxed">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, shiftHeadings(headingLevel)]}>
         {children}
       </ReactMarkdown>
     </div>
