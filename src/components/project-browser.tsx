@@ -59,7 +59,8 @@ export function ProjectGrid({ projects }: { projects: ProjectCardData[] }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+        // Right under the page's <h1>
+        <ProjectCard key={project.slug} project={project} headingLevel={2} />
       ))}
     </div>
   );

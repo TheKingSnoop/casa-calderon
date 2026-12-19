@@ -162,7 +162,8 @@ function RecipeSection({ title, body }: { title: string; body: string }) {
       <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">
         {title}
       </h2>
-      <Markdown>{body}</Markdown>
+      {/* Sub-headings (e.g. "### Sauce") sit under this section's <h2> */}
+      <Markdown headingLevel={3}>{body}</Markdown>
     </section>
   );
 }

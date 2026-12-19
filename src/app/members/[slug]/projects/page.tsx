@@ -61,7 +61,11 @@ export default async function MemberProjectsPage({
       {projects.length > 0 ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              headingLevel={2}
+            />
           ))}
         </div>
       ) : (

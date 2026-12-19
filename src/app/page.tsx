@@ -126,7 +126,7 @@ export default function HomePage() {
         {collective.story && (
           <Section id="story" title="Our story">
             <div className="max-w-2xl">
-              <Markdown>{collective.story}</Markdown>
+              <Markdown headingLevel={3}>{collective.story}</Markdown>
             </div>
           </Section>
         )}

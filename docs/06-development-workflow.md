@@ -79,6 +79,7 @@ Real-browser tests in `tests/e2e/`, run in headless Chromium against **two build
 
 - **Served like CloudFront:** `scripts/serve-static.ts` copies the URL function and sends the **production security headers** (shared with the CDK stack via `infra/lib/security-headers.ts`).
 - **Every test fails on a console error or CSP violation**, so a security policy that would break the live site fails CI first.
+- **Accessibility (axe):** `tests/e2e/drafts/accessibility.spec.ts` runs [axe-core](https://github.com/dequelabs/axe-core) (WCAG 2.2 A and AA rules, plus axe's best practices) on **every page of the drafts build, in light and dark mode**, and on states that only appear after a click (the open phone menu, the shown email). It finds the pages by walking `out-e2e/drafts`, so a new page is checked automatically. A failure lists each problem as `rule (impact): help at selector`.
 - **When someone publishes their page,** the `live` tests that expect "nothing personal" need updating in the same PR. That's deliberate: publishing should be a conscious change.
 
 Run them locally:
@@ -89,6 +90,21 @@ npm run e2e:all                   # build both sites, then run the tests
 npm run e2e                       # re-run tests without rebuilding
 npm run e2e:report                # open the HTML report after a failure
 ```
+
+### Manual accessibility pass
+
+axe catches roughly half of all accessibility problems. The rest need a person. Do this pass before launch, and again after a big layout change, on a desktop browser and a phone:
+
+1. **Keyboard only** (unplug the mouse): Tab through the home page, a member page, `/projects/` with the filters, a project, `/achievements/`, `/contact/` and `/privacy/`.
+   - The first Tab shows "Skip to content", and Enter jumps past the header
+   - Focus is always visible and moves in reading order; nothing gets stuck
+   - Every link, button, filter and tab can be used with Enter or Space
+   - On a narrow window: the Menu button opens with Enter, Escape closes it and focus goes back to the button
+2. **Zoom to 200%** (and 400% on a narrow window): no text is cut off or overlaps, and nothing needs sideways scrolling except the member tab bar
+3. **Screen reader** (Narrator on Windows: Ctrl + Win + Enter; VoiceOver on iPhone): headings make sense as an outline, images have useful descriptions, the theme and Menu buttons say whether they're on or open
+4. **Reduced motion and both themes:** with "reduce motion" on in the OS, nothing animates in a distracting way; text is readable in light and dark mode
+
+Note anything found in an issue or the PR, with the page and the steps.
 
 If CI fails, download the **playwright-report** artifact from the run: it includes traces you can replay step by step with `npx playwright show-trace`.
 
