@@ -35,7 +35,7 @@ flowchart LR
 
 - `next.config` uses `output: "export"` and `trailingSlash: true`, so pages are written as `members/israel/index.html`. CloudFront only applies its default root object at `/`, so a small **CloudFront Function** (`infra/lib/functions/url-rewrite.js`, free tier) maps `/members/israel/` to `.../index.html` and 301-redirects `/members/israel` to the trailing-slash URL.
 - The infrastructure is defined in [`infra/`](../infra/README.md) (CDK, TypeScript): resources, safety settings, trade-offs (e.g. the CSP allows `'unsafe-inline'` scripts, which Next.js static export needs) and commands.
-- All resources live in **eu-west-2 (London)**, except the ACM certificate for CloudFront, which must be in **us-east-1**. The certificate is only needed once we add a custom domain at M5. Until then we use the free `*.cloudfront.net` URL.
+- All resources live in **eu-west-2 (London)**, except the ACM certificate for CloudFront, which must be in **us-east-1**. The certificate has its own small stack there, and the domain is `casacalderon.dev`, registered in Route 53 ([ADR-0008](decisions/0008-custom-domain.md)). Until it's switched on, the site uses the free `*.cloudfront.net` URL, which keeps working afterwards.
 - Cost guardrails (zero-spend budget, no WAF/KMS/NAT, tagging `project=casa-calderon`) are listed in ADR-0003.
 - Account setup (M1): root user MFA'd and locked away, IAM Identity Center user for daily work, budget alarm, `cdk bootstrap`.
 - PR preview environments are deferred (a good later learning exercise).

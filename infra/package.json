@@ -14,7 +14,7 @@
     "diff": "cdk diff --profile casa-calderon-readonly --method=template",
     "diff:changeset": "cdk diff --profile casa-calderon",
     "whoami:admin": "aws sts get-caller-identity --profile casa-calderon --query Arn --output text",
-    "deploy": "cdk deploy --profile casa-calderon",
+    "deploy": "cdk deploy --all --profile casa-calderon",
     "bootstrap": "cdk bootstrap aws://804450520614/eu-west-2 --profile casa-calderon"
   },
   "dependencies": {
