@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   decodeEmail,
+  displayHost,
   displayUrl,
   encodeEmail,
   formatDate,
@@ -48,6 +49,14 @@ describe("email obfuscation", () => {
     expect(encoded).not.toContain("example");
     expect(encoded).not.toContain("@");
     expect(decodeEmail(encoded)).toBe(email);
+  });
+});
+
+describe("displayHost", () => {
+  it("keeps only the site, without www", () => {
+    expect(
+      displayHost("https://www.credly.com/badges/75adf041/public_url"),
+    ).toBe("credly.com");
   });
 });
 

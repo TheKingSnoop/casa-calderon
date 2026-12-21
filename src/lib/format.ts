@@ -61,6 +61,12 @@ export function decodeEmail(encoded: string): string {
   return [...atob(encoded)].reverse().join("");
 }
 
+/** "https://www.credly.com/badges/1234/public_url" → "credly.com": where a
+ * link goes, for links whose path means nothing to a reader */
+export function displayHost(url: string): string {
+  return new URL(url).hostname.replace(/^www\./, "");
+}
+
 /** "https://www.github.com/ana/" → "github.com/ana" (for link labels) */
 export function displayUrl(url: string): string {
   return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");

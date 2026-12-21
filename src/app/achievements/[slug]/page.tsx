@@ -10,7 +10,7 @@ import {
 import { ACHIEVEMENT_TYPE_LABELS } from "@/lib/achievements";
 import { getAchievement, getAchievements } from "@/lib/content";
 import { creditsFor } from "@/lib/credits";
-import { displayUrl, formatMonth } from "@/lib/format";
+import { displayHost, formatMonth } from "@/lib/format";
 import { pageTitle } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
@@ -106,7 +106,11 @@ export default async function AchievementPage({
                 ? "Verify this certificate"
                 : "More details"}
             </a>
-            <span className="text-muted"> ({displayUrl(achievement.url)})</span>
+            {/* Just the site: a badge's long path (an ID) means nothing to read */}
+            <span className="text-muted">
+              {" "}
+              ({displayHost(achievement.url)})
+            </span>
           </p>
         )}
       </header>

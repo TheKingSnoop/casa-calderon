@@ -139,7 +139,7 @@ Kept small: what matters for a public launch, not a redesign.
 
 - [ ] Accessibility (WCAG 2.2 AA, NFR-2): ~~axe checks (`@axe-core/playwright`) in the e2e tests, so CI fails on new WCAG issues~~ (2026-12-18: every page, both themes; the only problem found was skipped heading levels, fixed); still to do: the manual pass (keyboard, zoom, screen reader), checklist in docs/06-development-workflow.md
 - [ ] SEO basics: page titles and descriptions, a sitemap of published pages only, robots, OG images for link previews, Person/Organization structured data (NFR-4). The site URL lives in one config value, so it moves to the domain in one change
-- [ ] Responsive check from 360px up (NFR-3)
+- [x] Responsive check from 360px up (NFR-3, 2026-12-19): every page is tested at 360px (no sideways scrolling, plus axe, as phones get a different layout), and a screenshot review at 360, 768 and 1280px. Fixed: home page section titles wrapping beside their links, a lone third achievement card on tablets, and a long Credly address under "Verify this certificate" (now just the site name)
 - [ ] Revisit Dependabot alerts (NFR-7)
 - [ ] Domain in Route 53, ACM certificate, DNS → CloudFront. **The first recurring cost:** about $0.50/month for the hosted zone plus about $10 to $15/year for a .com; needs Israel's OK before anything is bought (Q4)
 - [ ] Contact form, step 2 (API Gateway + Lambda + SES, needs an ADR): send from the custom domain (sending "from" a Gmail address via SES fails Gmail's DMARC checks), with spam protection (honeypot, API throttling, probably Cloudflare Turnstile; not AWS WAF, which costs money)
