@@ -10,6 +10,7 @@ import {
   LanguageList,
 } from "@/components/cv";
 import { EmailLink } from "@/components/email-link";
+import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { MemberTabs } from "@/components/member-tabs";
 import {
@@ -19,8 +20,9 @@ import {
   type Member,
 } from "@/lib/content";
 import { displayUrl, encodeEmail } from "@/lib/format";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
+import { personData } from "@/lib/structured-data";
 
 // Only members from content/ exist; any other slug is a 404 (static export).
 export const dynamicParams = false;
@@ -34,10 +36,12 @@ export async function generateMetadata({
 }: PageProps<"/members/[slug]">): Promise<Metadata> {
   const member = getMember((await params).slug);
   if (!member) return {};
-  return {
-    title: pageTitle(member.name),
+  return pageMetadata({
+    title: member.name,
     description: member.tagline ?? `${member.name}, ${member.role}`,
-  };
+    path: `/members/${member.slug}/`,
+    type: "profile",
+  });
 }
 
 export default async function MemberPage({
@@ -52,6 +56,8 @@ export default async function MemberPage({
 
   return (
     <article className="mx-auto w-full max-w-3xl px-6 py-12">
+      {/* For search engines: who this is, and their other profiles */}
+      <JsonLd data={personData(member)} />
       <header className="flex flex-col gap-6 sm:flex-row sm:items-center">
         <Avatar name={member.name} src={member.avatar} />
         <div className="flex flex-col gap-2">

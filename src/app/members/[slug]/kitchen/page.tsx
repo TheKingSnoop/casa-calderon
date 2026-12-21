@@ -6,7 +6,7 @@ import { MemberMasthead, MemberTabs } from "@/components/member-tabs";
 import { ResponsivePicture } from "@/components/responsive-picture";
 import { getMember, getMembers, getRecipes } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
 // Only members with the kitchen space have this page (static export).
@@ -31,10 +31,11 @@ export async function generateMetadata({
   const member = kitchenOwner((await params).slug);
   if (!member) return {};
   const firstName = member.name.split(" ")[0];
-  return {
-    title: pageTitle(`${firstName}'s kitchen`),
+  return pageMetadata({
+    title: `${firstName}'s kitchen`,
     description: `Recipes from ${firstName}'s kitchen.`,
-  };
+    path: `/members/${member.slug}/kitchen/`,
+  });
 }
 
 /** The Kitchen space (FR-43): recipe cards, newest first */

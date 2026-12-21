@@ -5,7 +5,7 @@ import { Badge, DraftBadge, TagList } from "@/components/badges";
 import { Markdown } from "@/components/markdown";
 import { getMember, getProject, getProjects } from "@/lib/content";
 import { displayUrl, formatMonth } from "@/lib/format";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
 // Only projects from content/ exist; any other slug is a 404 (static export).
@@ -20,7 +20,11 @@ export async function generateMetadata({
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return { title: pageTitle(project.title), description: project.summary };
+  return pageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/projects/${project.slug}/`,
+  });
 }
 
 export default async function ProjectPage({

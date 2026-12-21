@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AchievementCard } from "@/components/achievement-card";
 import { Hero } from "@/components/hero";
+import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { MemberCard } from "@/components/member-card";
 import { ProjectCard } from "@/components/project-card";
@@ -13,11 +14,14 @@ import {
   getProjects,
 } from "@/lib/content";
 import { toAchievementCard } from "@/lib/credits";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata, siteConfig } from "@/lib/site";
+import { organizationData } from "@/lib/structured-data";
 
 export function generateMetadata(): Metadata {
   const collective = getCollective();
-  return collective ? { description: collective.pitch } : {};
+  return collective
+    ? pageMetadata({ description: collective.pitch, path: "/" })
+    : {};
 }
 
 /** How many achievements the home page shows (newest first) */
@@ -42,6 +46,9 @@ export default function HomePage() {
 
   return (
     <>
+      {/* For search engines: the family and its (published) members */}
+      <JsonLd data={organizationData(team)} />
+
       {/* FR-1: hero (full width when there's a cover photo) */}
       <Hero collective={collective} />
 

@@ -11,7 +11,7 @@ import { ACHIEVEMENT_TYPE_LABELS } from "@/lib/achievements";
 import { getAchievement, getAchievements } from "@/lib/content";
 import { creditsFor } from "@/lib/credits";
 import { displayHost, formatMonth } from "@/lib/format";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
 // Only achievements from content/ exist; anything else is a 404.
@@ -26,14 +26,15 @@ export async function generateMetadata({
 }: PageProps<"/achievements/[slug]">): Promise<Metadata> {
   const achievement = getAchievement((await params).slug);
   if (!achievement) return {};
-  return {
-    title: pageTitle(achievement.title),
+  return pageMetadata({
+    title: achievement.title,
     description:
       achievement.summary ??
       [ACHIEVEMENT_TYPE_LABELS[achievement.type], achievement.issuer]
         .filter(Boolean)
         .join(" · "),
-  };
+    path: `/achievements/${achievement.slug}/`,
+  });
 }
 
 /** One achievement and its story (FR-52) */

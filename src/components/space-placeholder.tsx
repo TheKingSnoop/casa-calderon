@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMember, getMembers, type Member, type Space } from "@/lib/content";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 import { MemberMasthead, MemberTabs } from "./member-tabs";
 
@@ -35,10 +35,11 @@ export function spacePlaceholder(
     }): Promise<Metadata> => {
       const member = owner((await params).slug);
       if (!member) return {};
-      return {
-        title: pageTitle(`${copy.title} · ${member.name}`),
+      return pageMetadata({
+        title: `${copy.title} · ${member.name}`,
         description: copy.description(firstName(member)),
-      };
+        path: `/members/${member.slug}/${space}/`,
+      });
     },
 
     Page: async ({ params }: { params: Promise<{ slug: string }> }) => {

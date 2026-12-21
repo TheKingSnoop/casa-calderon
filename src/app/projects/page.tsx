@@ -3,13 +3,14 @@ import { Suspense } from "react";
 import { ProjectBrowser, ProjectGrid } from "@/components/project-browser";
 import type { ProjectCardData } from "@/components/project-card";
 import { getMembers, getProjects } from "@/lib/content";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: pageTitle("Projects"),
+export const metadata: Metadata = pageMetadata({
+  title: "Projects",
   description:
     "Professional and personal projects by the Calderon Patiño family, solo and together.",
-};
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   // Card-sized data only: the Markdown bodies aren't needed for the list,

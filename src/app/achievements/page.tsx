@@ -4,13 +4,14 @@ import { AchievementBrowser } from "@/components/achievement-browser";
 import { AchievementTimeline } from "@/components/achievement-card";
 import { getAchievements, getMembers } from "@/lib/content";
 import { toAchievementCard } from "@/lib/credits";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: pageTitle("Achievements"),
+export const metadata: Metadata = pageMetadata({
+  title: "Achievements",
   description:
     "Certifications, awards and other milestones from the Calderon Patiño family, and the stories behind them.",
-};
+  path: "/achievements/",
+});
 
 /** The family's achievements (FR-51), filterable by member and type */
 export default function AchievementsPage() {

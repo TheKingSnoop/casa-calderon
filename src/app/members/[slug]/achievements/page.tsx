@@ -4,7 +4,7 @@ import { AchievementTimeline } from "@/components/achievement-card";
 import { MemberMasthead, MemberTabs } from "@/components/member-tabs";
 import { getAchievements, getMember, getMembers } from "@/lib/content";
 import { toAchievementCard } from "@/lib/credits";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
 // A standard tab for every member (ADR-0007), family members included.
@@ -19,10 +19,11 @@ export async function generateMetadata({
 }: PageProps<"/members/[slug]/achievements">): Promise<Metadata> {
   const member = getMember((await params).slug);
   if (!member) return {};
-  return {
-    title: pageTitle(`Achievements · ${member.name}`),
+  return pageMetadata({
+    title: `Achievements · ${member.name}`,
     description: `Certifications, awards and milestones from ${member.name}.`,
-  };
+    path: `/members/${member.slug}/achievements/`,
+  });
 }
 
 /** A member's achievements, as a standard tab (FR-52) */

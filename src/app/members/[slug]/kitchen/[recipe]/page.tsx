@@ -11,7 +11,7 @@ import {
 import { getMember, getMembers, getRecipe, getRecipes } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { splitSections } from "@/lib/recipe";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { PLACEHOLDER_SLUG, withPlaceholder } from "@/lib/static-params";
 
 // Only recipes in content/ exist; anything else is a 404 (static export).
@@ -43,12 +43,13 @@ export async function generateMetadata({
 }: PageProps<"/members/[slug]/kitchen/[recipe]">): Promise<Metadata> {
   const page = await load(params);
   if (!page) return {};
-  return {
-    title: pageTitle(page.recipe.title),
+  return pageMetadata({
+    title: page.recipe.title,
     description:
       page.recipe.summary ??
       `${page.recipe.title}, from ${page.member.name.split(" ")[0]}'s kitchen.`,
-  };
+    path: `/members/${page.member.slug}/kitchen/${page.recipe.slug}/`,
+  });
 }
 
 /** One recipe, laid out like a recipe card (FR-43) */
