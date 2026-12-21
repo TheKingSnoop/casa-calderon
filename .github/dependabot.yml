@@ -1,0 +1,43 @@
+# Dependabot version updates (NFR-7). Security alerts are configured
+# separately in the repo settings; this file only controls the regular
+# "keep packages current" PRs.
+#
+# - Monthly and grouped, to keep the number of PRs small: usually up to
+#   one PR per entry below. Major versions still get their own PR, as
+#   they are the ones that can break things.
+# - cooldown: only propose versions at least 14 days old. Brand-new
+#   releases are where supply-chain attacks hide before they are caught.
+version: 2
+updates:
+  # The site (root package)
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # The CDK app (separate package in infra/)
+  - package-ecosystem: npm
+    directory: "/infra"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # Actions used by .github/workflows/
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]
