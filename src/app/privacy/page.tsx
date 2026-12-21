@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatDate } from "@/lib/format";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: pageTitle("Privacy"),
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy",
   description:
     "How Casa Calderon handles your privacy: no cookies, no tracking, and what we do with emails you send us.",
-};
+  path: "/privacy/",
+});
 
 /** Change this date whenever the wording below changes */
 const LAST_UPDATED = "2026-12-18";

@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
-import { pageTitle, siteConfig } from "@/lib/site";
+import { OG_IMAGE, pageTitle, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,9 +16,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Defaults for every page. Pages add their own title, description,
+// canonical URL and preview tags with pageMetadata() (src/lib/site.ts).
 export const metadata: Metadata = {
+  // Makes relative URLs (canonical, og:url, og:image) absolute
+  metadataBase: new URL(siteConfig.url),
   title: pageTitle(),
   description: siteConfig.description,
+  openGraph: {
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

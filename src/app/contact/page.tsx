@@ -3,13 +3,14 @@ import Link from "next/link";
 import { EmailLink } from "@/components/email-link";
 import { getCollective, getMembers } from "@/lib/content";
 import { encodeEmail } from "@/lib/format";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: pageTitle("Contact"),
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
   description:
     "Get in touch with the Calderon Patiño family: our shared inbox, or any one of us.",
-};
+  path: "/contact/",
+});
 
 const linkClass = "text-accent underline underline-offset-2";
 

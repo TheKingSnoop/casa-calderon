@@ -195,3 +195,79 @@ test("responses carry the production security headers", async ({ page }) => {
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["x-frame-options"]).toBe("DENY");
 });
+
+// SEO basics (NFR-4). The site's address comes from siteConfig.url.
+test.describe("search engines and link previews", () => {
+  test("the sitemap lists exactly the published pages", async ({ page }) => {
+    const response = await page.request.get("/sitemap.xml");
+    expect(response.status()).toBe(200);
+    const paths = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map((match) => new URL(match[1]).pathname)
+      .sort();
+    // No drafts, no "_" placeholders, and no Kitchen until a recipe is
+    // published. Update PUBLISHED_PAGES when someone publishes
+    expect(paths).toEqual([...PUBLISHED_PAGES].sort());
+  });
+
+  test("robots.txt allows crawling and points to the sitemap", async ({
+    page,
+  }) => {
+    const text = await (await page.request.get("/robots.txt")).text();
+    expect(text).toContain("Allow: /");
+    expect(text).toMatch(/Sitemap: https:\/\/.+\/sitemap\.xml/);
+  });
+
+  for (const path of PUBLISHED_PAGES) {
+    test(`${path} has a canonical URL and link-preview tags`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const head = page.locator("head");
+      await expect(head.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp(`^https://[^/]+${path.replace(/\//g, "\\/")}$`),
+      );
+      for (const property of ["og:title", "og:description", "og:url"]) {
+        await expect(
+          head.locator(`meta[property="${property}"]`),
+        ).toHaveAttribute("content", /.+/);
+      }
+      await expect(head.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content",
+        /^https:\/\/.+\/og-image\.png$/,
+      );
+      await expect(head.locator('meta[property="og:image:alt"]')).toHaveCount(
+        1,
+      );
+    });
+  }
+
+  test("the preview image is served", async ({ page }) => {
+    const response = await page.request.get("/og-image.png");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/png");
+  });
+
+  test("structured data describes the family and each member, without emails", async ({
+    page,
+  }) => {
+    const readJsonLd = async () =>
+      JSON.parse(
+        (await page
+          .locator('script[type="application/ld+json"]')
+          .textContent()) ?? "{}",
+      );
+    await page.goto("/");
+    const family = await readJsonLd();
+    expect(family["@type"]).toBe("Organization");
+    expect(family.member.map((m: { name: string }) => m.name)).toEqual(
+      PUBLISHED_NAMES,
+    );
+    for (const slug of ["israel", "cris", "marcy", "benjamin"]) {
+      await page.goto(`/members/${slug}/`);
+      const person = await readJsonLd();
+      expect(person["@type"]).toBe("Person");
+      expect(JSON.stringify(person)).not.toMatch(/@[a-z0-9-]+\.[a-z]/i);
+    }
+  });
+});

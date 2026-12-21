@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { MemberMasthead, MemberTabs } from "@/components/member-tabs";
 import { ProjectCard } from "@/components/project-card";
 import { getMember, getMembers, getProjects } from "@/lib/content";
-import { pageTitle } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
 // A standard tab for every developer member (ADR-0007). Family members
@@ -28,10 +28,11 @@ export async function generateMetadata({
 }: PageProps<"/members/[slug]/projects">): Promise<Metadata> {
   const member = owner((await params).slug);
   if (!member) return {};
-  return {
-    title: pageTitle(`Projects · ${member.name}`),
+  return pageMetadata({
+    title: `Projects · ${member.name}`,
     description: `Projects by ${member.name}, professional and personal.`,
-  };
+    path: `/members/${member.slug}/projects/`,
+  });
 }
 
 /** A member's projects, as a standard tab (FR-13, ADR-0007) */
