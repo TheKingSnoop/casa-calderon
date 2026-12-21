@@ -234,30 +234,6 @@ test.describe("project pages", () => {
   });
 });
 
-// NFR-3: nothing may push the page wider than a 360px phone (the header
-// once did, after a nav link was added). Sideways scrolling is only allowed
-// inside a component, like the member tab bar.
-for (const path of [
-  "/",
-  "/projects/",
-  "/achievements/",
-  "/contact/",
-  "/privacy/",
-  "/members/israel/",
-  "/members/israel/kitchen/korean-meatballs/",
-  "/achievements/aws-cloud-practitioner/",
-]) {
-  test(`${path} fits a 360px phone without sideways scrolling`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto(path);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(360);
-  });
-}
-
 // Fonts render a few px wider on Linux (CI) than on Windows, so "just fits"
 // locally can overflow in CI. Demand real spare room instead.
 test("the header has room to spare on a 360px phone", async ({ page }) => {

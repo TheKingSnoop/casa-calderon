@@ -83,7 +83,7 @@ export default function HomePage() {
             action={
               <Link
                 href="/projects/"
-                className="text-accent underline underline-offset-2"
+                className="whitespace-nowrap text-accent underline underline-offset-2"
               >
                 All projects
               </Link>
@@ -105,13 +105,15 @@ export default function HomePage() {
             action={
               <Link
                 href="/achievements/"
-                className="text-accent underline underline-offset-2"
+                className="whitespace-nowrap text-accent underline underline-offset-2"
               >
                 All achievements
               </Link>
             }
           >
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Two columns on tablets, three from lg: on a tablet an odd last
+                card spans both columns instead of sitting alone */}
+            <div className="grid gap-4 sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:[&>:last-child:nth-child(odd)]:col-span-1">
               {recentAchievements.map((achievement) => (
                 <AchievementCard
                   key={achievement.slug}
@@ -167,7 +169,9 @@ function Section({
       aria-labelledby={`${id}-title`}
       className="flex scroll-mt-8 flex-col gap-6"
     >
-      <div className="flex items-baseline justify-between gap-4">
+      {/* On narrow phones a long title and its link don't fit on one line:
+          the link moves under the title instead of both wrapping */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2
           id={`${id}-title`}
           className="text-2xl font-semibold tracking-tight"
