@@ -18,6 +18,22 @@ export const config = {
    */
   githubOidcRepo: "TheKingSnoop@138521589/casa-calderon@1456781007",
   deployBranch: "main",
+  /**
+   * The custom domain (ADR-0008). Switched on in three steps, because each
+   * value only exists after the step before it:
+   *   1. Register the domain in the Route 53 console (privacy protection,
+   *      auto-renew and transfer lock on). Registering creates the hosted zone.
+   *   2. Fill in `hostedZoneId`: the app then adds the CasaCalderonCertificate
+   *      stack (us-east-1). Deploy it; it prints the certificate ARN.
+   *   3. Fill in `certificateArn`: CloudFront then answers on the domain and
+   *      `www.`, and DNS points both at it. Deploy again.
+   * Empty strings mean "not yet". Zone IDs and ARNs are identifiers, not secrets.
+   */
+  domain: {
+    name: "casacalderon.dev",
+    hostedZoneId: "",
+    certificateArn: "",
+  },
   /** Applied to every taggable resource, for cost tracking in Cost Explorer. */
   tags: { project: "casa-calderon" },
 } as const;

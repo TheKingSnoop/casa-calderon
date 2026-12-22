@@ -26,3 +26,4 @@ An ADR is a short note that captures **one** significant decision: the context, 
 | 0005 | [Content pipeline: Markdown files, own loader, published flag](0005-content-pipeline.md) | Accepted                   |
 | 0006 | [Member hubs and spaces](0006-member-hubs-and-spaces.md)                                 | Accepted (amended by 0007) |
 | 0007 | [Standard member tabs and achievements](0007-standard-member-tabs-and-achievements.md)   | Accepted                   |
+| 0008 | [Custom domain: casacalderon.dev on Route 53](0008-custom-domain.md)                     | Accepted                   |

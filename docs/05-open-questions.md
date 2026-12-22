@@ -4,12 +4,11 @@
 
 ## Open
 
-| #   | Question                                                                                             | Blocking?  | Owner       | Notes                                                                                       |
-| --- | ---------------------------------------------------------------------------------------------------- | ---------- | ----------- | ------------------------------------------------------------------------------------------- |
-| Q4  | Custom domain: which one (e.g. `casacalderon.dev` / `.com`), and register via Route 53 or elsewhere? | No (M5)    | Israel      | Deferred to keep costs at $0; check availability early                                      |
-| Q8  | Contact: shared "work with us" email/alias, per-member links, or both?                               | No (M3)    | Family      | Both (2026-11-30): shared Gmail on /contact/, plus each member; a form with the domain (M5) |
-| Q9  | Privacy: what is each member comfortable publishing (photo, full name, location, email)?             | No (M5)    | Each member |                                                                                             |
-| Q10 | Design inspiration or brand colours? Keep the accent ("Calderón") in the logo?                       | No (later) | Family      | Current design kept for now (2026-11-30); after launch                                      |
+| #   | Question                                                                                 | Blocking?  | Owner       | Notes                                                                                       |
+| --- | ---------------------------------------------------------------------------------------- | ---------- | ----------- | ------------------------------------------------------------------------------------------- |
+| Q8  | Contact: shared "work with us" email/alias, per-member links, or both?                   | No (M3)    | Family      | Both (2026-11-30): shared Gmail on /contact/, plus each member; a form with the domain (M5) |
+| Q9  | Privacy: what is each member comfortable publishing (photo, full name, location, email)? | No (M5)    | Each member |                                                                                             |
+| Q10 | Design inspiration or brand colours? Keep the accent ("Calderón") in the logo?           | No (later) | Family      | Current design kept for now (2026-11-30); after launch                                      |
 
 ## Resolved
 
@@ -18,6 +17,7 @@
 | Q1       | Stack                | Next.js static export + TS + Tailwind + MDX in Git; no database                                             | ADR-0002                     |
 | Q2 / Q11 | Hosting              | AWS: S3 + CloudFront + CDK, cost kept at or near $0                                                         | ADR-0003                     |
 | Q3       | Brand name           | **Casa Calderon** (for now). Other candidates were Calderones, Caldera, Calderón Patiño & Co., Los Calderón | README, Vision               |
+| Q4       | Custom domain        | **casacalderon.dev** (chosen 2026-12-21), to be registered in Route 53; about $23/year with the hosted zone | ADR-0008                     |
 | Q5       | Members              | Israel, Cris, Marcy, Benjamin Calderon; all on board. Parents possibly later                                | README, content model `kind` |
 | Q6       | Who contributes      | Israel builds solo through M3, then showcases to siblings, who join from M4                                 | Roadmap, CONTRIBUTING        |
 | Q7       | Focus                | Leaning towards freelance clients, but also personal: who we are as people                                  | Vision ("Tone")              |

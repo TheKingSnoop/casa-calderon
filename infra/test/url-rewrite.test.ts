@@ -12,7 +12,11 @@ type QueryString = Record<
   string,
   { value: string; multiValue?: { value: string }[] }
 >;
-type Request = { uri: string; querystring?: QueryString };
+type Request = {
+  uri: string;
+  querystring?: QueryString;
+  headers?: { host?: { value: string } };
+};
 type Redirect = {
   statusCode: number;
   headers: { location: { value: string } };
@@ -63,6 +67,40 @@ describe("url-rewrite CloudFront Function", () => {
   it("doesn't add a '?' when there's no query string", () => {
     const res = run("/projects", {}) as Redirect;
     expect(res.headers.location.value).toBe("/projects/");
+  });
+
+  it("redirects www. to the apex, keeping the path and query (301)", () => {
+    const res = handler({
+      request: {
+        uri: "/members/israel/",
+        querystring: { tab: { value: "cv" } },
+        headers: { host: { value: "www.casacalderon.dev" } },
+      },
+    }) as Redirect;
+    expect(res.statusCode).toBe(301);
+    expect(res.headers.location.value).toBe(
+      "https://casacalderon.dev/members/israel/?tab=cv",
+    );
+  });
+
+  it("redirects www. before anything else, even for files", () => {
+    const res = handler({
+      request: {
+        uri: "/favicon.ico",
+        headers: { host: { value: "www.casacalderon.dev" } },
+      },
+    }) as Redirect;
+    expect(res.headers.location.value).toBe(
+      "https://casacalderon.dev/favicon.ico",
+    );
+  });
+
+  it("leaves the apex and the cloudfront.net address alone", () => {
+    for (const host of ["casacalderon.dev", "d2ea5d75wlmb93.cloudfront.net"]) {
+      expect(
+        handler({ request: { uri: "/", headers: { host: { value: host } } } }),
+      ).toEqual({ uri: "/index.html", headers: { host: { value: host } } });
+    }
   });
 
   it("leaves files with an extension untouched", () => {

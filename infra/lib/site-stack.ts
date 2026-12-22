@@ -7,9 +7,12 @@ import {
   Tags,
   type StackProps,
 } from "aws-cdk-lib";
+import * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
 import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
 import * as iam from "aws-cdk-lib/aws-iam";
+import * as route53 from "aws-cdk-lib/aws-route53";
+import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as s3 from "aws-cdk-lib/aws-s3";
 import type { Construct } from "constructs";
 import * as headers from "./security-headers";
@@ -23,11 +26,26 @@ export interface SiteStackProps extends StackProps {
   readonly deployBranch: string;
   /** Tags added to every taggable resource */
   readonly resourceTags: Record<string, string>;
+  /**
+   * The custom domain (ADR-0008). Leave out to serve only on the default
+   * *.cloudfront.net address.
+   */
+  readonly domain?: SiteDomain;
+}
+
+export interface SiteDomain {
+  /** The apex domain, e.g. "casacalderon.dev"; www.<name> redirects to it */
+  readonly name: string;
+  /** The hosted zone Route 53 created when the domain was registered */
+  readonly hostedZoneId: string;
+  /** ARN of the us-east-1 certificate from CertificateStack */
+  readonly certificateArn: string;
 }
 
 /**
  * Static hosting for the Casa Calderon site:
  *
+ *   Visitor --DNS (Route 53, once the domain is on)--> CloudFront
  *   Visitor --HTTPS--> CloudFront (+ URL function, security headers)
  *                         --OAC--> private S3 bucket  <--sync-- GitHub Actions (OIDC role)
  */
@@ -56,7 +74,8 @@ export class SiteStack extends Stack {
         filePath: path.join(__dirname, "functions", "url-rewrite.js"),
       }),
       runtime: cloudfront.FunctionRuntime.JS_2_0,
-      comment: "Map /path/ to /path/index.html; redirect /path to /path/",
+      comment:
+        "Redirect www. to the apex; map /path/ to /path/index.html; redirect /path to /path/",
     });
 
     // ── 3. Security headers added to every response ─────────────────────────
@@ -101,6 +120,8 @@ export class SiteStack extends Stack {
     );
 
     // ── 4. CloudFront distribution: HTTPS + global cache ────────────────────
+    const domain = props.domain;
+    const domainNames = domain ? [domain.name, `www.${domain.name}`] : [];
     const distribution = new cloudfront.Distribution(this, "SiteDistribution", {
       comment: "Casa Calderon static site",
       defaultRootObject: "index.html",
@@ -130,7 +151,37 @@ export class SiteStack extends Stack {
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
       httpVersion: cloudfront.HttpVersion.HTTP2_AND_3,
       enableLogging: false, // avoids log storage costs; revisit post-launch
+      // Custom domain: the apex and www (the URL function redirects www to
+      // the apex). The *.cloudfront.net address keeps working either way.
+      ...(domain && {
+        domainNames,
+        certificate: acm.Certificate.fromCertificateArn(
+          this,
+          "SiteCertificate",
+          domain.certificateArn,
+        ),
+      }),
     });
+
+    // ── 4b. DNS: point the domain at CloudFront ─────────────────────────────
+    // Alias records are Route 53's answer to "CNAME at the apex", and queries
+    // to them are free. A is for IPv4, AAAA for IPv6 (CloudFront serves both).
+    if (domain) {
+      const zone = route53.HostedZone.fromHostedZoneAttributes(this, "Zone", {
+        zoneName: domain.name,
+        hostedZoneId: domain.hostedZoneId,
+      });
+      const target = route53.RecordTarget.fromAlias(
+        new targets.CloudFrontTarget(distribution),
+      );
+      for (const [id, recordName] of [
+        ["Apex", undefined],
+        ["Www", "www"],
+      ] as const) {
+        new route53.ARecord(this, `${id}A`, { zone, recordName, target });
+        new route53.AaaaRecord(this, `${id}Aaaa`, { zone, recordName, target });
+      }
+    }
 
     // ── 5. GitHub Actions → AWS without stored keys (OIDC) ──────────────────
     // Account-wide: only ONE provider per URL can exist. Other projects in this
@@ -177,7 +228,7 @@ export class SiteStack extends Stack {
 
     // ── Outputs: values the deploy workflow (B6) needs ─────────────────────
     new CfnOutput(this, "SiteUrl", {
-      value: `https://${distribution.distributionDomainName}`,
+      value: `https://${domain ? domain.name : distribution.distributionDomainName}`,
     });
     new CfnOutput(this, "BucketName", { value: bucket.bucketName });
     new CfnOutput(this, "DistributionId", {
