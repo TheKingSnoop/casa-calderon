@@ -33,16 +33,17 @@ Priority uses **MoSCoW**: **M**ust / **S**hould / **C**ould / **W**on't (this re
 
 ### Member hub (pilot: Israel, [ADR-0006](decisions/0006-member-hubs-and-spaces.md))
 
-| ID    | Requirement                                                                                                                                                              | Priority |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| FR-40 | Creative CV on the member page: experience timeline with location and highlights, education, languages, certifications                                                   | S        |
-| FR-41 | "Download CV" and "View PDF" buttons for an ATS-friendly PDF the member uploads; a placeholder until they publish                                                        | S        |
-| FR-42 | A tab bar on every member page: standard tabs Profile, Projects, Achievements (ADR-0007), then optional spaces switched on per member (`/members/<slug>/<space>/`)       | S        |
-| FR-43 | Kitchen: recipe cards (ingredients, method, photos, date), own and family recipes. Tags, a servings scaler and recipe structured data later, once there are more recipes | C        |
-| FR-44 | Photos: a "photo of the week" series (metadata stripped, settings typed by hand)                                                                                         | C        |
-| FR-45 | Training: routine and progress charts, drawn at build time from a log in content                                                                                         | C        |
-| FR-46 | Family album: locked placeholder only; real access control later (no photos of the child in the repo or bucket)                                                          | C        |
-| FR-47 | English, Spanish and French versions of each page                                                                                                                        | W        |
+| ID    | Requirement                                                                                                                                                                        | Priority |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| FR-40 | Creative CV on the member page: experience timeline with location and highlights, education, languages, certifications                                                             | S        |
+| FR-41 | "Download CV" and "View PDF" buttons for an ATS-friendly PDF the member uploads; a placeholder until they publish                                                                  | S        |
+| FR-42 | A tab bar on every member page: standard tabs Profile, Projects, Achievements (ADR-0007), then optional spaces switched on per member (`/members/<slug>/<space>/`)                 | S        |
+| FR-43 | Kitchen: recipe cards (ingredients, method, photos, date), own and family recipes. Tags, a servings scaler and recipe structured data later, once there are more recipes           | C        |
+| FR-44 | Photos: a "photo of the week" series (metadata stripped, settings typed by hand)                                                                                                   | C        |
+| FR-45 | Training: routine and progress charts, drawn at build time from a log in content                                                                                                   | C        |
+| FR-46 | Family album: locked placeholder only; real access control later (no photos of the child in the repo or bucket)                                                                    | C        |
+| FR-47 | English, Spanish and French versions of each page                                                                                                                                  | W        |
+| FR-48 | Cellar: the wines a member has now, synced from a Google Sheet into content; no prices, quantities or where bought ([ADR-0009](decisions/0009-cellar-space-from-google-sheets.md)) | C        |
 
 ### Achievements ([ADR-0007](decisions/0007-standard-member-tabs-and-achievements.md))
 
