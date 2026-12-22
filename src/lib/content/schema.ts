@@ -45,7 +45,7 @@ const imageBasePath = z.string().regex(/^\/images\/[a-z0-9-]+\/[a-z0-9-]+$/, {
 export const CV_PATH_PATTERN = /^\/files\/[a-z0-9-]+\/[a-z0-9-]+\.pdf$/;
 
 /** Spaces a member can switch on (ADR-0006) */
-export const SPACES = ["kitchen", "photos", "training"] as const;
+export const SPACES = ["kitchen", "cellar", "photos", "training"] as const;
 export type Space = (typeof SPACES)[number];
 
 // ── Member ──────────────────────────────────────────────────────────────────
@@ -143,7 +143,8 @@ export const memberFrontmatterSchema = z.strictObject({
   /**
    * Optional extra tabs on this member's hub (FR-42, ADR-0006/0007), shown
    * after the standard ones (Profile, Projects) in the order listed:
-   * "kitchen" (recipes in content/members/<slug>/kitchen/), and "photos" and
+   * "kitchen" (recipes in content/members/<slug>/kitchen/), "cellar" (wines
+   * in content/members/<slug>/cellar/wines.json, ADR-0009), and "photos" and
    * "training", which are placeholder pages for now.
    */
   spaces: z.array(z.enum(SPACES)).optional(),
@@ -348,4 +349,89 @@ export type Achievement = AchievementFrontmatter & {
   slug: string;
   /** Markdown: the story (why, what was hard, what's next) */
   body: string;
+};
+
+// ── Cellar (content/members/<slug>/cellar/wines.json, ADR-0009) ─────────────
+//
+// Written by `npm run cellar:sync` from the member's Google Sheet; don't edit
+// the wines by hand (the next sync overwrites them). Only `published` is
+// yours to change. Prices, quantities, where a bottle was bought and who it
+// was shared with are never part of this file.
+
+export const WINE_TYPES = [
+  "red",
+  "white",
+  "rose",
+  "sparkling",
+  "fortified",
+  "dessert",
+] as const;
+export type WineType = (typeof WINE_TYPES)[number];
+
+const year = z
+  .number()
+  .int("Must be a whole year, e.g. 2026")
+  .min(1900, "Must be a year from 1900")
+  .max(2100, "Must be a year before 2100");
+
+export const wineSchema = z
+  .strictObject({
+    /** From the name and vintage, e.g. "baron-de-ley-reserva-2021" */
+    slug: z.string().regex(SLUG_PATTERN, "Must be a valid slug"),
+    name: nonEmpty,
+    producer: nonEmpty,
+    /** A year, or "NV" (non-vintage) */
+    vintage: z.union([year, z.literal("NV")]),
+    type: z.enum(WINE_TYPES),
+    /** The drinking window, in years */
+    drinkFrom: year.optional(),
+    drinkBy: year.optional(),
+    grapes: nonEmpty.optional(),
+    country: nonEmpty,
+    region: nonEmpty.optional(),
+    /** e.g. "750 ml" */
+    bottleSize: nonEmpty.optional(),
+    /** Alcohol by volume, in % */
+    alcohol: z.number().min(0).max(25).optional(),
+    styleNotes: nonEmpty.optional(),
+    foodPairing: nonEmpty.optional(),
+  })
+  .refine(
+    (wine) =>
+      wine.drinkFrom === undefined ||
+      wine.drinkBy === undefined ||
+      wine.drinkFrom <= wine.drinkBy,
+    { message: "drinkFrom must not be after drinkBy", path: ["drinkBy"] },
+  );
+
+export type Wine = z.infer<typeof wineSchema>;
+
+export const cellarSchema = z
+  .strictObject({
+    /** Privacy sign-off (NFR-6): only `true` appears on the live site */
+    published: z.boolean().default(false),
+    /** When the wines last changed, e.g. "2026-12-21" */
+    syncedAt: isoDate,
+    /** In the order of the sheet */
+    wines: z.array(wineSchema),
+  })
+  .superRefine((cellar, ctx) => {
+    const seen = new Set<string>();
+    cellar.wines.forEach((wine, index) => {
+      if (seen.has(wine.slug)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["wines", index, "slug"],
+          message: `"${wine.slug}" appears twice: one row per wine (and vintage)`,
+        });
+      }
+      seen.add(wine.slug);
+    });
+  });
+
+export type CellarFile = z.infer<typeof cellarSchema>;
+
+export type Cellar = CellarFile & {
+  /** The member whose cellar it is */
+  member: string;
 };

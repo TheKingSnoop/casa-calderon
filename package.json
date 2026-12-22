@@ -10,6 +10,7 @@
     "dev": "next dev",
     "content:check": "tsx scripts/check-content.ts",
     "content:status": "tsx scripts/content-status.ts",
+    "cellar:sync": "tsx scripts/cellar-sync.ts",
     "images": "tsx scripts/images.ts",
     "og-image": "tsx scripts/og-image.ts",
     "prebuild": "npm run content:check",

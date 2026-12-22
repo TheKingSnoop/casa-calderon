@@ -130,7 +130,7 @@ From the showcase feedback ([ADR-0007](decisions/0007-standard-member-tabs-and-a
 - [x] Contact, step 1: a `/contact/` page (header link) with the shared inbox `calderons.code@gmail.com` behind "Show email" + Copy, and each member with their LinkedIn. Hidden on the live site until the home page is published
 - [x] **Publish the home page** (`content/collective.md`): a whole-family decision, and the step that replaces "Coming soon" (published 2026-12-11)
 - [x] Phone menu (family feedback, 2026-12-18): below tablet width the header links move into a "Menu" button (hamburger) that opens them as a list under the header, so the bar isn't squashed; the site name shows on phones again
-- [ ] Israel: a Cellar space for his wine collection ([ADR-0009](decisions/0009-cellar-space-from-google-sheets.md), FR-48), synced from a Google Sheet with `npm run cellar:sync`. One PR per step: the ADR, then the schema and sync script, then the Cellar tab (drawn bottles, filters by type and country). Stays a draft until Israel publishes it
+- [ ] Israel: a Cellar space for his wine collection ([ADR-0009](decisions/0009-cellar-space-from-google-sheets.md), FR-48), synced from a Google Sheet with `npm run cellar:sync`. One PR per step: ~~the ADR~~, ~~the schema, `getCellar()` and the sync script (first sync: 13 wines, a draft)~~, then the Cellar tab (drawn bottles, filters by type and country). Stays a draft until Israel publishes it
 
 **Exit:** every member who wants to be on the site has signed off on their own page, and the home page is published (on the CloudFront URL).
 
