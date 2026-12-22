@@ -6,7 +6,8 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Published: Israel's page and the joint work (2026-12-11), then Cris's and
  * Marcy's pages and the home page (whole-family decision, 2026-12-11), then
  * Benjamin's page, projects and achievement (2026-12-11).
- * Israel published his "cellar" on 2026-12-21.
+ * Israel published his "cellar" on 2026-12-21, and his two Niaxo projects
+ * on 2026-12-22 (the Kitchen stays hidden until a recipe is published).
  * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
  * meatballs recipe. When members publish,
  * update these expectations on purpose.
@@ -29,6 +30,9 @@ const PUBLISHED_PROJECTS = {
   "cpp-platformer": "C++ Platformer",
   "minecraft-server": "Minecraft Server",
   "unity-shooter": "Unity Shooter",
+  "scenario-planning-platform": "Scenario Planning for Safer Public Spaces",
+  "rasso-evidence-analytics":
+    "Digital Evidence Analytics for RASSO Investigations",
 };
 const PUBLISHED_ACHIEVEMENTS = {
   "aws-ai-practitioner": "AWS Certified AI Practitioner",
@@ -152,6 +156,7 @@ for (const path of PUBLISHED_PAGES) {
 }
 
 for (const path of [
+  "/members/israel/kitchen/",
   "/members/israel/kitchen/korean-meatballs/",
   "/projects/my-gmz/",
   "/achievements/aws-solutions-architect-associate/",
@@ -175,7 +180,7 @@ test("Israel's cellar is published, with nothing private", async ({ page }) => {
     "Profile",
     "Projects",
     "Achievements",
-    "Kitchen",
+    // No Kitchen: it stays hidden until a recipe is published
     "Cellar",
   ]);
   await tabs.getByRole("link", { name: "Cellar" }).click();
