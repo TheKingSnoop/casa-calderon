@@ -66,7 +66,7 @@ experience:
       - Deployed and managed cloud infrastructure on AWS (S3, Lambda, EC2) for hosting, storage and operations; earned the AWS Cloud Practitioner certification.
       - Contributed to a climate-related data protection initiative in collaboration with UNESCO.
       - Developed a police evidence timeline prototype using Elastic and Kibana, then delivered a training workshop to headquarters staff.
-      - Supported a DASA-funded R&D project exploring simulation-based scenario tools, gaining working knowledge of Unreal Engine.
+      - Worked full stack on a DASA-funded scenario-planning platform from its first version, served as Tech Lead for several sprints, demoed it to national security stakeholders and at DSEI 2023, and gained working knowledge of Unreal Engine.
       - Presented regularly to technical and non-technical stakeholders, strengthening cross-functional communication.
       - Served as Tech Lead on multiple projects, guiding development priorities and partnering closely with the Scrum Master.
   - title: Quality Assurance Advisor
