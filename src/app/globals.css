@@ -33,6 +33,18 @@
   --dark-draft: #fcd34d;
   --dark-draft-background: #451a03;
 
+  /*
+   * Wine colours for the drawn bottles in the Cellar (ADR-0009). The same in
+   * both themes, like the wine itself. Decorative only: every card also
+   * names the type in text, so these need no contrast ratio.
+   */
+  --wine-red: #6d1a36;
+  --wine-white: #d8c36a;
+  --wine-rose: #e8a0ae;
+  --wine-sparkling: #e6d48f;
+  --wine-fortified: #5a2414;
+  --wine-dessert: #c98a2b;
+
   /* Light by default */
   --background: var(--light-background);
   --foreground: var(--light-foreground);

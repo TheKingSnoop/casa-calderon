@@ -12,6 +12,7 @@ test("the profile has tabs, and Kitchen opens the recipe list", async ({
     "Projects",
     "Achievements",
     "Kitchen",
+    "Cellar",
   ]);
   await expect(tabs.getByRole("link", { name: "Profile" })).toHaveAttribute(
     "aria-current",

@@ -6,8 +6,8 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Published: Israel's page and the joint work (2026-12-11), then Cris's and
  * Marcy's pages and the home page (whole-family decision, 2026-12-11), then
  * Benjamin's page, projects and achievement (2026-12-11).
- * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
- * meatballs recipe. When members publish,
+ * Still drafts: my-GMZ, Cris's Solutions Architect write-up, the Korean
+ * meatballs recipe and Israel's cellar. When members publish,
  * update these expectations on purpose.
  */
 
@@ -151,6 +151,7 @@ for (const path of PUBLISHED_PAGES) {
 
 for (const path of [
   "/members/israel/kitchen/korean-meatballs/",
+  "/members/israel/cellar/",
   "/projects/my-gmz/",
   "/achievements/aws-solutions-architect-associate/",
 ]) {
@@ -162,6 +163,20 @@ for (const path of [
     await expect(page.getByText("This page could not be found")).toBeVisible();
   });
 }
+
+// The Cellar (ADR-0009) has its own sign-off: until wines.json has
+// published: true there's no tab, no page and no wine on the live site.
+test("Israel's cellar stays hidden until he publishes it", async ({ page }) => {
+  await page.goto("/members/israel/");
+  const tabs = page.getByRole("navigation", { name: "Israel's spaces" });
+  await expect(tabs.getByRole("link")).toHaveText([
+    "Profile",
+    "Projects",
+    "Achievements",
+    "Kitchen",
+  ]);
+  expect(await page.content()).not.toContain("Baron de Ley");
+});
 
 // Files in public/ are deployed even while their page is a draft, so anyone
 // with the URL can download these CVs. Each was signed off by its owner: no
