@@ -37,7 +37,7 @@ export async function generateMetadata({
   const firstName = found.member.name.split(" ")[0];
   return pageMetadata({
     title: `${firstName}'s cellar`,
-    description: `The wines in ${firstName}'s cellar right now: ${found.cellar.wines.length} of them, with tasting notes and food pairings.`,
+    description: `The wines in ${firstName}'s "cellar" right now: ${found.cellar.wines.length} of them, with tasting notes and food pairings.`,
     path: `/members/${found.member.slug}/cellar/`,
   });
 }
