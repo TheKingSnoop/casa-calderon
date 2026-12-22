@@ -7,7 +7,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import * as path from "node:path";
-import type { Content } from "./loader";
+import { CELLAR_FILE, type Content } from "./loader";
 import type { Member } from "./schema";
 
 /**
@@ -42,6 +42,8 @@ export type MemberStatus = {
   projects: ItemStatus[];
   achievements: ItemStatus[];
   recipes: ItemStatus[];
+  /** The Cellar space's wines.json (ADR-0009), if the member has one */
+  cellar: ItemStatus | null;
 };
 
 export type ContentStatus = {
@@ -126,6 +128,19 @@ export function contentStatus(
         profile.todo.push(`the CV (public${cv}) is still the placeholder PDF`);
       }
     }
+    const cellarData = content.cellars.find((c) => c.member === member.slug);
+    const cellar = cellarData
+      ? item(
+          `Cellar (${cellarData.wines.length} ${plural(cellarData.wines.length, "wine")})`,
+          `members/${member.slug}/cellar/${CELLAR_FILE}`,
+          cellarData.published,
+        )
+      : null;
+    if (cellar && !member.spaces?.includes("cellar")) {
+      cellar.todo.push(
+        `not shown: add "cellar" to spaces in content/members/${member.slug}.md`,
+      );
+    }
     return {
       slug: member.slug,
       name: member.name,
@@ -162,6 +177,7 @@ export function contentStatus(
             r.published,
           ),
         ),
+      cellar,
     };
   });
 
@@ -178,6 +194,7 @@ function allItems(status: ContentStatus): ItemStatus[] {
       ...m.projects,
       ...m.achievements,
       ...m.recipes,
+      ...(m.cellar ? [m.cellar] : []),
     ]),
   ];
   for (const i of items) byFile.set(i.file, i);
@@ -240,6 +257,7 @@ export function formatStatus(status: ContentStatus): string {
       if (list.length) out.push(...list.map(describe));
       else if (name !== "recipes") out.push(`  ○ No ${name} yet`);
     }
+    if (m.cellar) out.push(describe(m.cellar));
     out.push("");
   }
   const left = allItems(status).filter(

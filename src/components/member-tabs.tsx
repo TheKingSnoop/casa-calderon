@@ -6,6 +6,7 @@ export type StandardTab = "profile" | "projects" | "achievements";
 
 const SPACE_LABELS: Record<Space, string> = {
   kitchen: "Kitchen",
+  cellar: "Cellar",
   photos: "Photos",
   training: "Training",
 };

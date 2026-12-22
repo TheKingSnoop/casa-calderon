@@ -139,7 +139,7 @@ building, what you're looking for.
 
 ### Recipes (the Kitchen space)
 
-Every member page has the standard tabs **Profile | Projects | Achievements**. You can add optional extra tabs ("spaces") after them, in the order you list them in `spaces:`: `kitchen` (recipes), plus `photos` and `training`, which are "coming soon" pages for now ([ADR-0006](docs/decisions/0006-member-hubs-and-spaces.md), [ADR-0007](docs/decisions/0007-standard-member-tabs-and-achievements.md)). To add a Kitchen:
+Every member page has the standard tabs **Profile | Projects | Achievements**. You can add optional extra tabs ("spaces") after them, in the order you list them in `spaces:`: `kitchen` (recipes), `cellar` (wines, see "Wines" below), plus `photos` and `training`, which are "coming soon" pages for now ([ADR-0006](docs/decisions/0006-member-hubs-and-spaces.md), [ADR-0007](docs/decisions/0007-standard-member-tabs-and-achievements.md)). To add a Kitchen:
 
 1. Add `spaces: [kitchen]` to your member file.
 2. Add one file per recipe in `content/members/<your-slug>/kitchen/`. The file name becomes the URL, e.g. `korean-meatballs.md` → `/members/<your-slug>/kitchen/korean-meatballs/`.
@@ -174,6 +174,16 @@ An optional story or tip.
 ```
 
 `## Ingredients` and `## Method` are required; they sit side by side on wide screens. Write both units for oven temperatures, e.g. 350°F (175°C). A recipe only appears on the live site when both it **and** your page are published.
+
+### Wines (the Cellar space)
+
+The Cellar shows the wines you have right now, synced from a Google Sheet rather than written by hand ([ADR-0009](docs/decisions/0009-cellar-space-from-google-sheets.md)). Israel's is set up; to add your own, ask Israel, as it needs a line in the sync script.
+
+1. Keep your collection in the sheet as usual. A **Public** tab in the same spreadsheet copies only the columns we publish (name, producer, vintage, type, drinking window, grapes, country, region, bottle size, alcohol, style notes, food pairing). Prices, quantities, where you bought it and who you drank it with stay on your private tab.
+2. Publish **only the Public tab** to the web as CSV (File > Share > Publish to web).
+3. Run `npm run cellar:sync` (or `npm run cellar:sync -- <your-slug>`). It writes `content/members/<your-slug>/cellar/wines.json` and lists what was added, removed or changed. Open a PR with it; merging updates the site.
+
+Don't edit the wines in `wines.json` by hand: the next sync overwrites them. Only `published` is yours to change, and the sync keeps it as it is. The sync **stops** if the Public tab has a column that isn't on the list (that column is already visible to anyone with the link, so take it out of the tab), or if a column was renamed. The Cellar appears on the live site when `wines.json` **and** your page are published and `cellar` is in your `spaces:`.
 
 ### Achievements
 

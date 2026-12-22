@@ -3,6 +3,7 @@ import { loadContent, type Content } from "./loader";
 import type {
   Achievement,
   AchievementType,
+  Cellar,
   Collective,
   Member,
   Project,
@@ -14,12 +15,15 @@ export { ContentError, type ContentIssue } from "./loader";
 export type {
   Achievement,
   AchievementType,
+  Cellar,
   Collective,
   Member,
   Project,
   ProjectType,
   Recipe,
   Space,
+  Wine,
+  WineType,
 } from "./schema";
 
 /**
@@ -111,6 +115,17 @@ export function createContentStore(options: {
     getRecipe(member: string, slug: string): Recipe | undefined {
       return this.getRecipes(member).find((r) => r.slug === slug);
     },
+
+    /**
+     * A member's cellar (ADR-0009), or null unless the member is visible,
+     * has the cellar space switched on (spaces: [cellar]) and the cellar
+     * itself is visible (its own `published` flag).
+     */
+    getCellar(member: string): Cellar | null {
+      if (!this.getMember(member)?.spaces?.includes("cellar")) return null;
+      const cellar = content().cellars.find((c) => c.member === member);
+      return cellar && visible(cellar) ? cellar : null;
+    },
   };
 }
 
@@ -133,4 +148,5 @@ export const getAchievements = (filter?: {
   type?: AchievementType;
 }) => store.getAchievements(filter);
 export const getAchievement = (slug: string) => store.getAchievement(slug);
+export const getCellar = (member: string) => store.getCellar(member);
 export const showDrafts = store.showDrafts;

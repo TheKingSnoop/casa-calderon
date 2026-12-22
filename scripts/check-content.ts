@@ -11,7 +11,8 @@ import { contentStatus, publishProblems } from "../src/lib/content/status";
 try {
   const rootDir = path.join(process.cwd(), "content");
   const content = loadContent(rootDir);
-  const { collective, members, projects, recipes, achievements } = content;
+  const { collective, members, projects, recipes, cellars, achievements } =
+    content;
 
   // Published = live: no placeholder text may slip through (NFR-6)
   const problems = publishProblems(contentStatus(rootDir, content));
@@ -29,6 +30,7 @@ try {
     ...members,
     ...projects,
     ...recipes,
+    ...cellars,
     ...achievements,
   ];
   const drafts = items.filter((item) => !item.published).length;
@@ -36,7 +38,7 @@ try {
     ? `home page${collective.published ? "" : " (draft)"}`
     : "no home page yet";
   console.log(
-    `✔ Content OK: ${home}, ${members.length} members, ${projects.length} projects, ${recipes.length} recipe${recipes.length === 1 ? "" : "s"}, ${achievements.length} achievement${achievements.length === 1 ? "" : "s"} (${drafts} unpublished drafts, hidden on the live site)`,
+    `✔ Content OK: ${home}, ${members.length} members, ${projects.length} projects, ${recipes.length} recipe${recipes.length === 1 ? "" : "s"}, ${achievements.length} achievement${achievements.length === 1 ? "" : "s"}${cellars.length ? `, ${cellars.length} cellar${cellars.length === 1 ? "" : "s"}` : ""} (${drafts} unpublished drafts, hidden on the live site)`,
   );
 } catch (error) {
   if (error instanceof ContentError) {

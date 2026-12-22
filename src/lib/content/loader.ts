@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import type { z } from "zod";
 import {
   achievementFrontmatterSchema,
+  cellarSchema,
   collectiveFrontmatterSchema,
   CV_PATH_PATTERN,
   memberFrontmatterSchema,
@@ -11,6 +12,7 @@ import {
   recipeFrontmatterSchema,
   SLUG_PATTERN,
   type Achievement,
+  type Cellar,
   type Collective,
   type Member,
   type Project,
@@ -54,6 +56,8 @@ export type Content = {
   projects: Project[];
   /** Every member's recipes (Kitchen space), sorted newest first */
   recipes: Recipe[];
+  /** Every member's cellar (Cellar space, ADR-0009), at most one each */
+  cellars: Cellar[];
   /** Newest first; undated ones last */
   achievements: Achievement[];
 };
@@ -162,7 +166,7 @@ export function loadContent(rootDir: string): Content {
     });
   }
 
-  const recipes = readSpaces(rootDir, members, issues, label);
+  const { recipes, cellars } = readSpaces(rootDir, members, issues, label);
 
   const achievementFiles = new Map<string, string>(); // slug → file
   const achievements = readCollection(
@@ -238,6 +242,7 @@ export function loadContent(rootDir: string): Content {
     ),
     projects: projects.sort((a, b) => b.date.localeCompare(a.date)),
     recipes: recipes.sort((a, b) => b.date.localeCompare(a.date)),
+    cellars,
     achievements: achievements.sort(
       (a, b) =>
         (b.date ?? "").localeCompare(a.date ?? "") ||
@@ -246,20 +251,25 @@ export function loadContent(rootDir: string): Content {
   };
 }
 
+/** The one file in content/members/<slug>/cellar/ (ADR-0009) */
+export const CELLAR_FILE = "wines.json";
+
 /**
- * Reads content/members/<slug>/: each member's spaces (ADR-0006). Today the
- * only space is kitchen/, with one Markdown file per recipe.
+ * Reads content/members/<slug>/: each member's spaces (ADR-0006): kitchen/,
+ * with one Markdown file per recipe, and cellar/, with the wines.json that
+ * `npm run cellar:sync` writes (ADR-0009).
  */
 function readSpaces(
   rootDir: string,
   members: { slug: string; spaces?: readonly string[] }[],
   issues: ContentIssue[],
   label: (folder: string, file: string) => string,
-): Recipe[] {
-  const membersDir = path.join(rootDir, "members");
-  if (!existsSync(membersDir)) return [];
-
+): { recipes: Recipe[]; cellars: Cellar[] } {
   const recipes: Recipe[] = [];
+  const cellars: Cellar[] = [];
+  const membersDir = path.join(rootDir, "members");
+  if (!existsSync(membersDir)) return { recipes, cellars };
+
   for (const slug of readdirSync(membersDir).sort()) {
     if (slug.startsWith(".") || slug.startsWith("_")) continue;
     if (!statSync(path.join(membersDir, slug)).isDirectory()) continue;
@@ -275,10 +285,16 @@ function readSpaces(
 
     for (const space of readdirSync(path.join(membersDir, slug)).sort()) {
       if (space.startsWith(".") || space.startsWith("_")) continue;
+      if (space === "cellar") {
+        const cellar = readCellar(rootDir, slug, issues, label);
+        if (cellar) cellars.push(cellar);
+        continue;
+      }
       if (space !== "kitchen") {
         issues.push({
           file: label("members", `${slug}/${space}`),
-          message: 'unknown space: only "kitchen/" is supported so far',
+          message:
+            'unknown space: only "kitchen/" and "cellar/" are supported so far',
         });
         continue;
       }
@@ -328,7 +344,63 @@ function readSpaces(
       }
     }
   }
-  return recipes;
+  return { recipes, cellars };
+}
+
+/**
+ * Reads content/members/<slug>/cellar/wines.json. Unlike the kitchen, a
+ * cellar without "cellar" in the member's spaces isn't an error: the file is
+ * synced, not hand-written, so it can land before the tab is switched on.
+ * `content:status` lists it as a to-do instead.
+ */
+function readCellar(
+  rootDir: string,
+  member: string,
+  issues: ContentIssue[],
+  label: (folder: string, file: string) => string,
+): Cellar | null {
+  const folder = `members/${member}/cellar`;
+  if (!statSync(path.join(rootDir, folder)).isDirectory()) {
+    issues.push({
+      file: label("members", `${member}/cellar`),
+      message: `must be a folder holding ${CELLAR_FILE}`,
+    });
+    return null;
+  }
+  for (const name of readdirSync(path.join(rootDir, folder)).sort()) {
+    if (name.startsWith(".") || name === CELLAR_FILE) continue;
+    issues.push({
+      file: label(folder, name),
+      message: `unexpected file: a cellar only holds ${CELLAR_FILE} (made by npm run cellar:sync)`,
+    });
+  }
+
+  const file = label(folder, CELLAR_FILE);
+  const fullPath = path.join(rootDir, folder, CELLAR_FILE);
+  if (!existsSync(fullPath)) {
+    issues.push({
+      file: label(folder, ""),
+      message: `missing ${CELLAR_FILE}. Run: npm run cellar:sync -- ${member}`,
+    });
+    return null;
+  }
+
+  let data: unknown;
+  try {
+    data = JSON.parse(readFileSync(fullPath, "utf8"));
+  } catch (error) {
+    issues.push({
+      file,
+      message: `not valid JSON: ${(error as Error).message}. Run npm run cellar:sync -- ${member} again`,
+    });
+    return null;
+  }
+  const parsed = cellarSchema.safeParse(data);
+  if (!parsed.success) {
+    addZodIssues(issues, file, parsed.error);
+    return null;
+  }
+  return { ...parsed.data, member };
 }
 
 /** public/ sits next to content/: "/files/a.pdf" → <root>/../public/files/a.pdf */
