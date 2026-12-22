@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Member, Space } from "@/lib/content";
+import { getCellar, type Member, type Space } from "@/lib/content";
 
 /** Tabs every member has (ADR-0007); Projects only for developer members */
 export type StandardTab = "profile" | "projects" | "achievements";
@@ -14,7 +14,8 @@ const SPACE_LABELS: Record<Space, string> = {
 /**
  * Tabs across a member's hub (FR-42, ADR-0006/0007): the standard tabs
  * (Profile, Projects, Achievements), then any optional spaces they've
- * switched on. Real links (each tab is its own page), so they work without
+ * switched on. The Cellar tab only appears once there is a cellar to show
+ * (its own sign-off, ADR-0009), so it never leads to a missing page. Real links (each tab is its own page), so they work without
  * JavaScript and can be shared. On narrow screens, when the tabs don't fit,
  * the bar scrolls sideways and a shadow at the edge hints at more
  * (.scroll-hint-x in globals.css).
@@ -38,11 +39,13 @@ export function MemberTabs({
       label: "Achievements",
       href: `${base}/achievements/`,
     },
-    ...(member.spaces ?? []).map((space) => ({
-      id: space,
-      label: SPACE_LABELS[space],
-      href: `${base}/${space}/`,
-    })),
+    ...(member.spaces ?? [])
+      .filter((space) => space !== "cellar" || getCellar(member.slug))
+      .map((space) => ({
+        id: space,
+        label: SPACE_LABELS[space],
+        href: `${base}/${space}/`,
+      })),
   ];
   const firstName = member.name.split(" ")[0];
 

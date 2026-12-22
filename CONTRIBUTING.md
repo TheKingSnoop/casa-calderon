@@ -183,7 +183,7 @@ The Cellar shows the wines you have right now, synced from a Google Sheet rather
 2. Publish **only the Public tab** to the web as CSV (File > Share > Publish to web).
 3. Run `npm run cellar:sync` (or `npm run cellar:sync -- <your-slug>`). It writes `content/members/<your-slug>/cellar/wines.json` and lists what was added, removed or changed. Open a PR with it; merging updates the site.
 
-Don't edit the wines in `wines.json` by hand: the next sync overwrites them. Only `published` is yours to change, and the sync keeps it as it is. The sync **stops** if the Public tab has a column that isn't on the list (that column is already visible to anyone with the link, so take it out of the tab), or if a column was renamed. The Cellar appears on the live site when `wines.json` **and** your page are published and `cellar` is in your `spaces:`.
+Don't edit the wines in `wines.json` by hand: the next sync overwrites them. Only `published` is yours to change, and the sync keeps it as it is. The sync **stops** if the Public tab has a column that isn't on the list (that column is already visible to anyone with the link, so take it out of the tab), or if a column was renamed. The Cellar tab and page (`/members/<your-slug>/cellar/`) appear on the live site only when `wines.json` **and** your page are published and `cellar` is in your `spaces:`. Until then they exist only in local development, with a Draft badge. When you publish it, update the live e2e test that checks it stays hidden (`tests/e2e/live/live-site.spec.ts`) in the same PR.
 
 ### Achievements
 
