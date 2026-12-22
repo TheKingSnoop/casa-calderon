@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCellar, type Member, type Space } from "@/lib/content";
+import { getCellar, getRecipes, type Member, type Space } from "@/lib/content";
 
 /** Tabs every member has (ADR-0007); Projects only for developer members */
 export type StandardTab = "profile" | "projects" | "achievements";
@@ -12,10 +12,21 @@ const SPACE_LABELS: Record<Space, string> = {
 };
 
 /**
+ * Whether a space has anything to show. Drafts count in `npm run dev` and the
+ * drafts build (getRecipes/getCellar decide), so members can preview them.
+ */
+export function hasContent(slug: string, space: Space): boolean {
+  if (space === "kitchen") return getRecipes(slug).length > 0;
+  if (space === "cellar") return Boolean(getCellar(slug));
+  return true;
+}
+
+/**
  * Tabs across a member's hub (FR-42, ADR-0006/0007): the standard tabs
  * (Profile, Projects, Achievements), then any optional spaces they've
- * switched on. The Cellar tab only appears once there is a cellar to show
- * (its own sign-off, ADR-0009), so it never leads to a missing page. Real links (each tab is its own page), so they work without
+ * switched on. The Kitchen tab only appears once there's a recipe to show,
+ * and the Cellar tab once there's a cellar (its own sign-off, ADR-0009), so
+ * a tab never leads to an empty or missing page. Real links (each tab is its own page), so they work without
  * JavaScript and can be shared. On narrow screens, when the tabs don't fit,
  * the bar scrolls sideways and a shadow at the edge hints at more
  * (.scroll-hint-x in globals.css).
@@ -40,7 +51,7 @@ export function MemberTabs({
       href: `${base}/achievements/`,
     },
     ...(member.spaces ?? [])
-      .filter((space) => space !== "cellar" || getCellar(member.slug))
+      .filter((space) => hasContent(member.slug, space))
       .map((space) => ({
         id: space,
         label: SPACE_LABELS[space],

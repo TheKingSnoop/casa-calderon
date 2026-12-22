@@ -2,27 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DraftBadge } from "@/components/badges";
-import { MemberMasthead, MemberTabs } from "@/components/member-tabs";
+import {
+  hasContent,
+  MemberMasthead,
+  MemberTabs,
+} from "@/components/member-tabs";
 import { ResponsivePicture } from "@/components/responsive-picture";
 import { getMember, getMembers, getRecipes } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
-// Only members with the kitchen space have this page (static export).
+// Only members with the kitchen space and at least one recipe to show have
+// this page (static export). Until a recipe is published, the live site has
+// no Kitchen page or tab; drafts still show in dev and the drafts build.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return withPlaceholder(
     getMembers()
-      .filter((m) => m.spaces?.includes("kitchen"))
+      .filter(
+        (m) => m.spaces?.includes("kitchen") && hasContent(m.slug, "kitchen"),
+      )
       .map((m) => ({ slug: m.slug })),
   );
 }
 
 function kitchenOwner(slug: string) {
   const member = getMember(slug);
-  return member?.spaces?.includes("kitchen") ? member : undefined;
+  return member?.spaces?.includes("kitchen") && hasContent(slug, "kitchen")
+    ? member
+    : undefined;
 }
 
 export async function generateMetadata({

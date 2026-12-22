@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/site";
 import { withPlaceholder } from "@/lib/static-params";
 
-// Only members with a cellar to show have this page (static export). Unlike
+// Only members with a cellar to show have this page (static export). Like
 // the Kitchen, there's no empty page: until the member publishes their
 // cellar (published: true in wines.json), the page and tab don't exist.
 export const dynamicParams = false;
