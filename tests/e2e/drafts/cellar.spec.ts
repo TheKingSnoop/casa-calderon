@@ -3,8 +3,8 @@ import { expect, test } from "../fixtures";
 
 /**
  * The Cellar space on Israel's hub (ADR-0009, FR-48): his 13 wines from
- * content/members/israel/cellar/wines.json, still a draft (so only in the
- * drafts build). If the sheet changes, update the counts here.
+ * content/members/israel/cellar/wines.json, published 2026-12-21. If the
+ * sheet changes, update the counts here.
  */
 
 const status = (page: Page) => page.getByRole("status");
@@ -12,9 +12,7 @@ const status = (page: Page) => page.getByRole("status");
 const cards = (page: Page) =>
   page.locator("main").getByRole("listitem").getByRole("article");
 
-test("the Cellar tab opens the wine list, marked as a draft", async ({
-  page,
-}) => {
+test("the Cellar tab opens the wine list", async ({ page }) => {
   await page.goto("/members/israel/");
   await page
     .getByRole("navigation", { name: "Israel's spaces" })
@@ -22,7 +20,7 @@ test("the Cellar tab opens the wine list, marked as a draft", async ({
     .click();
   await expect(page).toHaveURL(/\/members\/israel\/cellar\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cellar");
-  await expect(page.getByText("Draft", { exact: true })).toBeVisible();
+  await expect(page.getByText("Draft", { exact: true })).toHaveCount(0);
   await expect(status(page)).toHaveText("Showing 13 of 13 wines");
   await expect(cards(page)).toHaveCount(13);
 });
