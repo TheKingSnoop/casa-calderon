@@ -36,7 +36,7 @@ export async function generateMetadata({
   if (!found) return {};
   const firstName = found.member.name.split(" ")[0];
   return pageMetadata({
-    title: `${firstName}'s cellar`,
+    title: `${firstName}'s "cellar"`,
     description: `The wines in ${firstName}'s "cellar" right now: ${found.cellar.wines.length} of them, with tasting notes and food pairings.`,
     path: `/members/${found.member.slug}/cellar/`,
   });
@@ -66,7 +66,7 @@ export default async function CellarPage({
           Cellar
         </h1>
         <p className="text-muted">
-          The wines in {firstName}&apos;s cellar right now. Updated{" "}
+          The wines in {firstName}&apos;s &quot;cellar&quot; right now. Updated{" "}
           <time dateTime={cellar.syncedAt}>{formatDate(cellar.syncedAt)}</time>.
         </p>
       </header>
