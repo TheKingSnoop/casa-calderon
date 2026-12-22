@@ -6,8 +6,9 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Published: Israel's page and the joint work (2026-12-11), then Cris's and
  * Marcy's pages and the home page (whole-family decision, 2026-12-11), then
  * Benjamin's page, projects and achievement (2026-12-11).
- * Still drafts: my-GMZ, Cris's Solutions Architect write-up, the Korean
- * meatballs recipe and Israel's cellar. When members publish,
+ * Israel published his "cellar" on 2026-12-21.
+ * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
+ * meatballs recipe. When members publish,
  * update these expectations on purpose.
  */
 
@@ -130,6 +131,7 @@ const PUBLISHED_PAGES = [
     `/members/${slug}/projects/`,
     `/members/${slug}/achievements/`,
   ]),
+  "/members/israel/cellar/",
   ...Object.keys(PUBLISHED_PROJECTS).map((slug) => `/projects/${slug}/`),
   ...Object.keys(PUBLISHED_ACHIEVEMENTS).map(
     (slug) => `/achievements/${slug}/`,
@@ -151,7 +153,6 @@ for (const path of PUBLISHED_PAGES) {
 
 for (const path of [
   "/members/israel/kitchen/korean-meatballs/",
-  "/members/israel/cellar/",
   "/projects/my-gmz/",
   "/achievements/aws-solutions-architect-associate/",
 ]) {
@@ -164,9 +165,10 @@ for (const path of [
   });
 }
 
-// The Cellar (ADR-0009) has its own sign-off: until wines.json has
-// published: true there's no tab, no page and no wine on the live site.
-test("Israel's cellar stays hidden until he publishes it", async ({ page }) => {
+// The Cellar (ADR-0009) has its own sign-off: Israel published it on
+// 2026-12-21. Only the 13 public columns may reach the page: never prices,
+// quantities, SAQ codes (they reveal the province) or who with.
+test("Israel's cellar is published, with nothing private", async ({ page }) => {
   await page.goto("/members/israel/");
   const tabs = page.getByRole("navigation", { name: "Israel's spaces" });
   await expect(tabs.getByRole("link")).toHaveText([
@@ -174,8 +176,20 @@ test("Israel's cellar stays hidden until he publishes it", async ({ page }) => {
     "Projects",
     "Achievements",
     "Kitchen",
+    "Cellar",
   ]);
-  expect(await page.content()).not.toContain("Baron de Ley");
+  await tabs.getByRole("link", { name: "Cellar" }).click();
+  await expect(page).toHaveURL(/\/members\/israel\/cellar\/$/);
+  await expect(page.getByRole("status")).toHaveText("Showing 13 of 13 wines");
+  await expect(
+    page.getByRole("heading", { name: "Baron de Ley Reserva" }),
+  ).toBeVisible();
+  const html = await page.content();
+  for (const secret of ["SAQ", "868729", "Price", "Quantity"]) {
+    expect(html, `"${secret}" is on the live Cellar page`).not.toContain(
+      secret,
+    );
+  }
 });
 
 // Files in public/ are deployed even while their page is a draft, so anyone
