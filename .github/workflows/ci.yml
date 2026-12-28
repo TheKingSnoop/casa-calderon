@@ -153,7 +153,8 @@ jobs:
 
       # Exchanges the OIDC token for short-lived credentials (1h) for the
       # casa-calderon-github-deploy role. No AWS keys are stored in GitHub.
-      # Third-party action receiving credentials: pinned to a commit SHA (v6.3.0).
+      # Third-party action receiving credentials: pinned to a commit SHA (the version is in
+      # the comment after it, which Dependabot updates along with the SHA).
       - name: Get temporary AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
