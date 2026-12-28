@@ -33,6 +33,7 @@ const PUBLISHED_PROJECTS = {
   "scenario-planning-platform": "Scenario Planning for Safer Public Spaces",
   "rasso-evidence-analytics":
     "Digital Evidence Analytics for RASSO Investigations",
+  "unesco-climate-heritage": "Climate and Heritage Dashboards for UNESCO Sites",
 };
 const PUBLISHED_ACHIEVEMENTS = {
   "aws-ai-practitioner": "AWS Certified AI Practitioner",

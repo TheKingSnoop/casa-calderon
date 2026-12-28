@@ -64,7 +64,7 @@ experience:
     highlights:
       - Built and maintained CI/CD pipelines in Azure DevOps to automate build, test and deployment for client projects.
       - Deployed and managed cloud infrastructure on AWS (S3, Lambda, EC2) for hosting, storage and operations; earned the AWS Cloud Practitioner certification.
-      - Contributed to a climate-related data protection initiative in collaboration with UNESCO.
+      - Built a bilingual (English and Welsh) survey platform for the UK National Commission for UNESCO, including multi-factor sign-in and role-based access, to gather climate evidence from UNESCO sites.
       - Developed a police evidence timeline prototype using Elastic and Kibana with a small team, then delivered a hands-on training workshop to headquarters staff.
       - Worked full stack on a DASA-funded scenario-planning platform from its first version, served as Tech Lead for several sprints, demoed it to national security stakeholders and at DSEI 2023, and gained working knowledge of Unreal Engine.
       - Presented regularly to technical and non-technical stakeholders, strengthening cross-functional communication.
