@@ -28,6 +28,13 @@ updates:
         update-types: ["version-update:semver-minor"]
       - dependency-name: eslint-config-next
         update-types: ["version-update:semver-minor"]
+      # On hold (2026-12-29): typescript-eslint (used by eslint-config-next)
+      # doesn't support TypeScript 7 yet, so linting fails on it (see
+      # typescript-eslint issue #10940). TypeScript 6 can still come. Remove
+      # this entry once typescript-eslint supports 7. infra/ has no ESLint
+      # and is already on 7.
+      - dependency-name: typescript
+        versions: [">=7"]
 
   # The CDK app (separate package in infra/)
   - package-ecosystem: npm
