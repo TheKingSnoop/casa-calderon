@@ -19,6 +19,15 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # On hold (2026-12-28): with Next.js 16.5, two client-side navigation
+    # e2e tests fail intermittently (3 in 30 runs; 0 in 20 on 16.4). Stay on
+    # 16.4.x, patches still come, until that is looked into. Remove both
+    # entries to get 16.5+ again; next and eslint-config-next move together.
+    ignore:
+      - dependency-name: next
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: eslint-config-next
+        update-types: ["version-update:semver-minor"]
 
   # The CDK app (separate package in infra/)
   - package-ecosystem: npm
