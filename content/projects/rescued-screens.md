@@ -13,6 +13,10 @@ tech:
   - Google Calendar API
   - Open-Meteo
   - ES5 JavaScript
+# Screenshot from demo mode (DEMO_TASKS=true): made-up tasks and weather.
+images:
+  - src: /images/israel/rescued-screens-today-1280.webp
+    alt: "The today list on a dark screen: Wednesday, December 30, 5 to do, a large clock and a weather line. Below are five unticked tasks, the first marked overdue since December 28, and one ticked task, crossed out, with an Undo button."
 ---
 
 ### Problem
