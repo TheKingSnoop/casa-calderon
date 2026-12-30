@@ -13,8 +13,11 @@ tech:
   - Google Calendar API
   - Open-Meteo
   - ES5 JavaScript
-# Screenshot from demo mode (DEMO_TASKS=true): made-up tasks and weather.
+# The photo is cropped to the tablet. The screenshot is from demo mode
+# (DEMO_TASKS=true): made-up tasks and weather.
 images:
+  - src: /images/israel/rescued-screens-before-1280.webp
+    alt: "The Nexus 7 lying on a table among loose cables before the project, on its lock screen with the battery at 8% and the clock reset to 00:02 on Saturday 1 January."
   - src: /images/israel/rescued-screens-today-1280.webp
     alt: "The today list on a dark screen: Wednesday, December 30, 5 to do, a large clock and a weather line. Below are five unticked tasks, the first marked overdue since December 28, and one ticked task, crossed out, with an Undo button."
 ---
