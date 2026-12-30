@@ -8,6 +8,7 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Benjamin's page, projects and achievement (2026-12-11).
  * Israel published his "cellar" on 2026-12-21, and his two Niaxo projects
  * on 2026-12-22 (the Kitchen stays hidden until a recipe is published).
+ * Israel published Rescued Screens on 2026-12-30.
  * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
  * meatballs recipe. When members publish,
  * update these expectations on purpose.
@@ -34,6 +35,7 @@ const PUBLISHED_PROJECTS = {
   "rasso-evidence-analytics":
     "Digital Evidence Analytics for RASSO Investigations",
   "unesco-climate-heritage": "Climate and Heritage Dashboards for UNESCO Sites",
+  "rescued-screens": "Rescued Screens",
 };
 const PUBLISHED_ACHIEVEMENTS = {
   "aws-ai-practitioner": "AWS Certified AI Practitioner",

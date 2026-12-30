@@ -5,7 +5,7 @@ members: [israel]
 type: personal
 # Started December 2026; the move to a Raspberry Pi is next.
 date: 2026-12
-published: false
+published: true
 tech:
   - Node.js
   - Express
