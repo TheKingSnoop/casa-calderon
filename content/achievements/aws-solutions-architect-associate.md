@@ -4,8 +4,9 @@ members: [cris]
 type: certification
 issuer: Amazon Web Services
 date: 2026-10
-# PLACEHOLDER: add his Credly badge link as url, and the badge image (via
-# npm run images) if he wants one, like the Cloud Practitioner page.
+url: https://www.credly.com/badges/08dae01f-c7f0-4681-9da6-7e2d688b87d6
+# PLACEHOLDER: add the badge image (via npm run images), like the Cloud
+# Practitioner page.
 summary: My third AWS certification, on building and maintaining cloud systems that balance security, performance and cost.
 published: false
 ---
@@ -28,4 +29,4 @@ Designing deployments across multiple Availability Zones, and configuring Applic
 
 ## What next?
 
-I'm now working through the AWS developer course, to go deeper on building applications on AWS, not just designing the architecture around them.
+I'm now preparing for the AWS Certified Developer - Associate exam, to go deeper on building applications on AWS, not just designing the architecture around them.
