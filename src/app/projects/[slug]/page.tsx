@@ -131,7 +131,7 @@ export default async function ProjectPage({
                 src={image.src}
                 alt={image.alt}
                 loading="lazy"
-                className="w-full rounded-lg border border-border"
+                className="mx-auto h-auto max-h-[36rem] w-auto max-w-full rounded-lg border border-border"
               />
             </figure>
           ))}
