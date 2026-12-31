@@ -8,9 +8,9 @@ import { expect, MEMBER_NAMES, test } from "../fixtures";
  * Benjamin's page, projects and achievement (2026-12-11).
  * Israel published his "cellar" on 2026-12-21, and his two Niaxo projects
  * on 2026-12-22 (the Kitchen stays hidden until a recipe is published).
- * Israel published Rescued Screens on 2026-12-30.
- * Still drafts: my-GMZ, Cris's Solutions Architect write-up and the Korean
- * meatballs recipe. When members publish,
+ * Israel published Rescued Screens on 2026-12-30, and Cris his Solutions
+ * Architect achievement on 2026-12-30.
+ * Still drafts: my-GMZ and the Korean meatballs recipe. When members publish,
  * update these expectations on purpose.
  */
 
@@ -40,6 +40,8 @@ const PUBLISHED_PROJECTS = {
 const PUBLISHED_ACHIEVEMENTS = {
   "aws-ai-practitioner": "AWS Certified AI Practitioner",
   "aws-cloud-practitioner": "AWS Certified Cloud Practitioner",
+  "aws-solutions-architect-associate":
+    "AWS Certified Solutions Architect - Associate",
   "senior-maths-challenge-bronze":
     "Bronze award, Senior Mathematical Challenge",
 };
@@ -63,16 +65,27 @@ test("home page shows all four members", async ({ page }) => {
   }
 });
 
-// Exactly 3 are published today, so all of them show. When a 4th is
-// published, this becomes "the latest 3": update it in the same PR.
-test("home page shows only published achievements", async ({ page }) => {
+// The home page shows the latest 3 published achievements: newest first,
+// then by title when two share a month. Since the 4th was published
+// (2026-12-30), the oldest one, Cloud Practitioner, is only on /achievements/.
+// Update this list on purpose when another is published.
+const HOME_ACHIEVEMENTS = [
+  PUBLISHED_ACHIEVEMENTS["senior-maths-challenge-bronze"],
+  PUBLISHED_ACHIEVEMENTS["aws-ai-practitioner"],
+  PUBLISHED_ACHIEVEMENTS["aws-solutions-architect-associate"],
+];
+test("home page shows the latest 3 published achievements", async ({
+  page,
+}) => {
   await page.goto("/");
   const cards = page.locator("#achievements").getByRole("article");
-  await expect(cards).toHaveCount(Object.keys(PUBLISHED_ACHIEVEMENTS).length);
-  for (const title of Object.values(PUBLISHED_ACHIEVEMENTS)) {
-    await expect(cards.filter({ hasText: title })).toHaveCount(1);
+  await expect(cards).toHaveCount(HOME_ACHIEVEMENTS.length);
+  for (const [index, title] of HOME_ACHIEVEMENTS.entries()) {
+    await expect(cards.nth(index)).toContainText(title);
   }
-  await expect(page.getByText("Solutions Architect")).toHaveCount(0);
+  await expect(
+    cards.filter({ hasText: PUBLISHED_ACHIEVEMENTS["aws-cloud-practitioner"] }),
+  ).toHaveCount(0);
 });
 
 test("the browser tab icon is the site's own, not the Next.js default", async ({
@@ -162,7 +175,6 @@ for (const path of [
   "/members/israel/kitchen/",
   "/members/israel/kitchen/korean-meatballs/",
   "/projects/my-gmz/",
-  "/achievements/aws-solutions-architect-associate/",
 ]) {
   test(`draft page ${path} doesn't exist on the live site`, async ({
     page,

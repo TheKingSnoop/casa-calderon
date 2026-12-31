@@ -4,21 +4,23 @@ members: [cris]
 type: certification
 issuer: Amazon Web Services
 date: 2026-10
-# PLACEHOLDER: add his Credly badge link as url, and the badge image (via
-# npm run images) if he wants one, like the Cloud Practitioner page.
-summary: My third AWS certification, on designing secure, resilient and cost-effective architectures on AWS.
-published: false
+url: https://www.credly.com/badges/08dae01f-c7f0-4681-9da6-7e2d688b87d6
+summary: My third AWS certification, on building and maintaining cloud systems that balance security, performance and cost.
+published: true
+image:
+  src: /images/cris/aws-solutions-architect-badge
+  alt: AWS Certified Solutions Architect - Associate badge
 ---
-
-DRAFT for Cris to edit, from his CV and profile. Rewrite it in your own words; nothing here is final.
 
 ## Why I took it
 
-After the Cloud Practitioner and AI Practitioner exams, I wanted to go beyond knowing what AWS offers and learn how to design with it. At Scale Factory's cloud academy I was already building highly available infrastructure with CloudFormation, so the Solutions Architect Associate was the natural next step: it covers the decisions behind that kind of work.
+After the Cloud Practitioner and AI Practitioner exams, I wanted to understand how modern cloud systems are actually built and maintained, not just what AWS offers. The Solutions Architect Associate is about the decisions behind that work: how to balance security, performance and cost optimisation in one design.
 
 ## The most challenging part
 
-PLACEHOLDER: what was hardest? For example, the scenario questions where several answers work and you have to pick the one that best balances availability, security and cost.
+The overlapping services. AWS often has several services that do similar things, and the differences between them are subtle, so you have to know exactly when to pick one over another.
+
+Reading fatigue was real too. Many questions are long case studies, and staying focused through a full exam of them took practice.
 
 ## What I use it for
 
@@ -26,4 +28,4 @@ Designing deployments across multiple Availability Zones, and configuring Applic
 
 ## What next?
 
-PLACEHOLDER: the next certification or project Cris has in mind, if any.
+I'm now preparing for the AWS Certified Developer - Associate exam, to go deeper on building applications on AWS, not just designing the architecture around them.
