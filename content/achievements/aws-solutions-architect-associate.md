@@ -5,13 +5,12 @@ type: certification
 issuer: Amazon Web Services
 date: 2026-10
 url: https://www.credly.com/badges/08dae01f-c7f0-4681-9da6-7e2d688b87d6
-# PLACEHOLDER: add the badge image (via npm run images), like the Cloud
-# Practitioner page.
 summary: My third AWS certification, on building and maintaining cloud systems that balance security, performance and cost.
-published: false
+published: true
+image:
+  src: /images/cris/aws-solutions-architect-badge
+  alt: AWS Certified Solutions Architect - Associate badge
 ---
-
-_Placeholder: Cris to review this draft, written from his notes, then delete this line._
 
 ## Why I took it
 
